@@ -214,6 +214,8 @@ dialog fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:
 <p id="se" role="alert"></p><div class="reihe"><button class="btn ja" id="ss">Speichern</button><button class="btn" type="button" id="sx">Abbrechen</button></div></form></dialog>
 <dialog id="td" aria-labelledby="th"><form id="tf"><h2 id="th"></h2><fieldset id="tg"><legend>Gilt ab heute für alle Übungen in diesem Feld</legend></fieldset>
 <p id="te" role="alert"></p><div class="reihe"><button class="btn ja" id="ts">Speichern</button><button class="btn" type="button" id="tx">Abbrechen</button></div></form></dialog>
+<dialog id="kd" aria-labelledby="kh"><form id="kf"><h2 id="kh"></h2><label for="kq">Von welchem Spieler?</label><select id="kq"></select><p id="kt"></p>
+<p id="ke" role="alert"></p><div class="reihe"><button class="btn ja" id="ks">Übernehmen</button><button class="btn" type="button" id="kx">Abbrechen</button></div></form></dialog>
 <dialog id="rd" aria-labelledby="rh"><form id="rf"><h2 id="rh">Positionen zuordnen</h2><table id="rt"><thead><tr><th scope="col">Spieler</th><th scope="col">Position Player</th><th scope="col">Pitcher</th></tr></thead><tbody></tbody></table>
 <p id="re" role="alert"></p><div class="reihe"><button class="btn ja" id="rs">Speichern</button><button class="btn" type="button" id="rx">Abbrechen</button></div></form></dialog>
 <dialog id="pd" aria-labelledby="pt"><form id="pf"><h2 id="pt">Passwort ändern</h2><input id="pu" name="username" autocomplete="username" hidden>
@@ -399,7 +401,7 @@ function list(){
  const haken=u=>`<li><label><input type="checkbox" id="u-${esc(u.id)}" value="${esc(u.id)}" ${s.includes(u.id)?'checked':''} ${mode==='laden'||!darf()||iso(day)>iso(today)?'disabled':''}><span><b>${esc(u.name)}</b><i>${esc(u.menge)}</i><small>${esc(u.info)}</small></span></label></li>`;
  $('felder').innerHTML=FELDER.map(([a,n])=>{const l=(admin?laufend(cur):plan(cur,day)).filter(u=>u.art===a),auf=offen===a;
   return a==='gym'&&gymBereit()?`<button class="feld auf" id="f-gym" data-a="gym"><b>${n}</b><svg viewBox="0 0 22 14" aria-hidden="true"><path d="M2 3l9 8 9-8"/></svg><span class="z"></span><span class="bar"><i></i></span></button><div class="inhalt" id="i-gym" hidden></div>`:`<button class="feld" id="f-${a}" data-a="${a}" aria-expanded="${auf}" aria-controls="i-${a}"><b>${n}</b><svg viewBox="0 0 22 14" aria-hidden="true"><path d="M2 3l9 8 9-8"/></svg><span class="z"></span><span class="bar"><i></i></span></button>
-<div class="inhalt" id="i-${a}" ${auf?'':'hidden'}>${admin?`${l.length?`<ul class="list">${nachEinheit(l,u=>`<li class="adm"><div><b>${esc(u.name)}</b><i>${esc(u.menge)}</i><small>${esc(u.info)}</small><em>${(u.tage||WOCHE[a]).map(x=>TAGE[x-1]).join(', ')}</em></div><button class="btn edit" data-u="${esc(u.id)}">Bearbeiten</button>${a==='gym'?verlaufHtml(u):''}</li>`)}</ul>`:'<p class="leer">Hier sind noch keine Übungen eingetragen.</p>'}<div class="oben"><button class="btn plus" data-a="${a}">Übung hinzufügen</button>${l.length?`<button class="btn tagebtn" data-a="${a}">Trainingstage ändern</button>`:''}</div>`:a==='gym'&&ohneWahl(cur,day)?wahlHtml()+(l.some(u=>!u.einheit)?`<ul class="list">${gruppiert(l.filter(u=>!u.einheit),haken)}</ul>`:''):l.length?`<ul class="list">${nachEinheit(l,haken)}</ul>`:`<p class="leer">${dran(cur,day).includes(a)?'Hier sind noch keine Übungen eingetragen.':a==='gym'&&E(cur).verlegt[iso(day)]?'Dieser Gym-Tag ist auf '+wtag(E(cur).verlegt[iso(day)])+' verlegt.':n+' steht an diesem Tag nicht auf dem Plan. Trainingstage: '+tageVon(cur,a,day).map(x=>TAGE[x-1]).join(', ')+'.'}</p>`}${a==='gym'?admin?'':`<div class="oben">${kannVerlegen()?'<button type="button" class="btn verlegen">Gym-Tag verlegen</button>':''}</div>`:eigenHtml(a,haken)}</div>`}).join('');
+<div class="inhalt" id="i-${a}" ${auf?'':'hidden'}>${admin?`${l.length?`<ul class="list">${nachEinheit(l,u=>`<li class="adm"><div><b>${esc(u.name)}</b><i>${esc(u.menge)}</i><small>${esc(u.info)}</small><em>${(u.tage||WOCHE[a]).map(x=>TAGE[x-1]).join(', ')}</em></div><button class="btn edit" data-u="${esc(u.id)}">Bearbeiten</button>${a==='gym'?verlaufHtml(u):''}</li>`)}</ul>`:'<p class="leer">Hier sind noch keine Übungen eingetragen.</p>'}<div class="oben"><button class="btn plus" data-a="${a}">Übung hinzufügen</button>${l.length?`<button class="btn tagebtn" data-a="${a}">Trainingstage ändern</button>`:''}${TEAM.some(p=>p.id!==cur.id&&laufend(p).some(u=>u.art===a))?`<button class="btn kopie" data-a="${a}">Von anderem Spieler übernehmen</button>`:''}</div>`:a==='gym'&&ohneWahl(cur,day)?wahlHtml()+(l.some(u=>!u.einheit)?`<ul class="list">${gruppiert(l.filter(u=>!u.einheit),haken)}</ul>`:''):l.length?`<ul class="list">${nachEinheit(l,haken)}</ul>`:`<p class="leer">${dran(cur,day).includes(a)?'Hier sind noch keine Übungen eingetragen.':a==='gym'&&E(cur).verlegt[iso(day)]?'Dieser Gym-Tag ist auf '+wtag(E(cur).verlegt[iso(day)])+' verlegt.':n+' steht an diesem Tag nicht auf dem Plan. Trainingstage: '+tageVon(cur,a,day).map(x=>TAGE[x-1]).join(', ')+'.'}</p>`}${a==='gym'?admin?'':`<div class="oben">${kannVerlegen()?'<button type="button" class="btn verlegen">Gym-Tag verlegen</button>':''}</div>`:eigenHtml(a,haken)}</div>`}).join('');
  $('msg').textContent='Zum Einfügen in eine Nachricht an deinen Trainer.';draw();board();if(gymOffen)gymRender();
 }
 function route(tag){
@@ -677,6 +679,16 @@ $('tf').addEventListener('submit',async e=>{e.preventDefault();const t=gewaehlt(
   if(u.art!==tagArt||(u.bis&&u.bis<h)||(u.tage||WOCHE[u.art]).join()===t.join())return[u];
   const {tage,...n}=u;if(t.join()!==std)n.tage=t;
   return u.ab===h?[n]:[...beenden([u],u.id),{...n,id:neueId(),ab:h}]}))))$('td').close()});
+/* Laufende Übungen eines Felds von einem anderen Spieler übernehmen. Ergänzt nur, was fehlt. Haken und Gewichte werden nicht kopiert. */
+let kopArt='';
+const kopNeu=(ziel,q)=>{const k=u=>[u.name.trim().toLowerCase(),u.einheit||''].join('|'),da=laufend({uebungen:ziel}).filter(u=>u.art===kopArt).map(k);return laufend(q).filter(u=>u.art===kopArt&&!da.includes(k(u)))};
+const kopText=()=>{const q=TEAM.find(p=>p.id===$('kq').value),l=q?kopNeu(cur.uebungen,q):[],e=einheiten(l);$('ks').disabled=!l.length;
+ $('kt').textContent=l.length?`${l.length===1?'1 Übung kommt':l.length+' Übungen kommen'} dazu${e.length?', Pläne: '+e.join(', '):''}. Tage: ${[1,2,3,4,5,6,7].filter(t=>l.some(u=>(u.tage||WOCHE[kopArt]).includes(t))).map(t=>TAGE[t-1]).join(', ')}. Gewichte werden nicht kopiert.`:cur.name+' hat diese Übungen schon.'};
+$('felder').addEventListener('click',e=>{const b=e.target.closest('.kopie');if(!b||!admin)return;kopArt=b.dataset.a;$('ke').textContent='';$('kh').textContent=FELDER.find(x=>x[0]===kopArt)[1]+' für '+cur.name;
+ $('kq').innerHTML=TEAM.filter(p=>p.id!==cur.id&&laufend(p).some(u=>u.art===kopArt)).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');kopText();$('kd').showModal()});
+$('kq').addEventListener('change',kopText);$('kx').addEventListener('click',()=>$('kd').close());
+$('kf').addEventListener('submit',async e=>{e.preventDefault();const q=TEAM.find(p=>p.id===$('kq').value),h=iso(new Date());
+ if(q&&await sichern($('ks'),'ke',()=>aendern(cur.id,l=>[...l,...kopNeu(l,q).map(({bis,...u})=>({...u,id:l.some(x=>x.id===u.id)?neueId():u.id,ab:h}))])))$('kd').close()});
 $('neuSp').addEventListener('click',()=>{$('sf').reset();$('se').textContent='';
  $('sq').innerHTML='<option value="">Noch keine Übungen</option>'+TEAM.map(p=>{const l=laufend(p),f=FELDER.filter(([a])=>l.some(u=>u.art===a));return(f.length>1?`<option value="${p.id}">Alle Übungen von ${esc(p.name)}</option>`:'')+f.map(([a,t])=>`<option value="${p.id}|${a}">${t} von ${esc(p.name)}</option>`).join('')}).join('');
  $('sd').showModal()});
@@ -716,7 +728,7 @@ async function start(){
   stopp?.();rows={};server={};TEAM=[];eigen={};planDa=standDa=eigenDa=eigenGeht=false;mode='laden';hint='';$('ud').close();$('sd').close();$('pd').close();$('rd').close();filter='';$('admsg').textContent='';
   /* Nur Vorname.DDWN und der Admin: ältere Konten kommen nicht mehr hinein. */
   if(u&&u.email!==ADMIN&&!/^[a-z][a-z0-9-]*\.ddwn@/.test(u.email||'')){alt=true;auth.signOut();return}
-  trainAb?.();trainAb=trainVon=null;training={};trainDa=false;nachgesendet=null;$('gs').textContent='';$('td').close();$('vd').close();$('ed').close();
+  trainAb?.();trainAb=trainVon=null;training={};trainDa=false;nachgesendet=null;$('gs').textContent='';$('td').close();$('vd').close();$('ed').close();$('kd').close();
   gast=!u;ich=u?(u.email||'').split('@')[0].split('.')[0]:null;admin=!!u&&u.email===ADMIN;
   if(admin)paketLaden();
   if(u){$('login').reset();$('pw').type='password';$('fehler').textContent='';verbinden()}
