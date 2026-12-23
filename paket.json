@@ -1,0 +1,90 @@
+{
+ "kennung": "stretch1-",
+ "titel": "12 Stretching-Übungen",
+ "uebungen": [
+  {
+   "art": "stretching",
+   "name": "Single-Leg Wide-Spread Stretch",
+   "menge": "1 × 1 Minute",
+   "info": "",
+   "gruppe": "Unterkörper: Supersatz, 1 Durchgang, je 1 Minute mit 10 Sekunden Pause"
+  },
+  {
+   "art": "stretching",
+   "name": "Couch Stretch",
+   "menge": "1 × 1 Minute",
+   "info": "",
+   "gruppe": "Unterkörper: Supersatz, 1 Durchgang, je 1 Minute mit 10 Sekunden Pause"
+  },
+  {
+   "art": "stretching",
+   "name": "Calf Stretch",
+   "menge": "1 × 1 Minute",
+   "info": "",
+   "gruppe": "Unterkörper: Supersatz, 1 Durchgang, je 1 Minute mit 10 Sekunden Pause"
+  },
+  {
+   "art": "stretching",
+   "name": "Butterfly Stretch",
+   "menge": "1 × 1 Minute",
+   "info": "",
+   "gruppe": "Unterkörper: Supersatz, 1 Durchgang, je 1 Minute mit 10 Sekunden Pause"
+  },
+  {
+   "art": "stretching",
+   "name": "Wide-Spread Leg Stretch",
+   "menge": "1 × 1 Minute",
+   "info": "",
+   "gruppe": "Unterkörper: Supersatz, 1 Durchgang, je 1 Minute mit 10 Sekunden Pause"
+  },
+  {
+   "art": "stretching",
+   "name": "Single-Arm Lying Chest Stretch",
+   "menge": "2 × 40 Sekunden",
+   "info": "",
+   "gruppe": "Arme: 2 Durchgänge, je 40 Sekunden mit 10 Sekunden Pause"
+  },
+  {
+   "art": "stretching",
+   "name": "Single-Arm 45° Stretch",
+   "menge": "2 × 40 Sekunden",
+   "info": "",
+   "gruppe": "Arme: 2 Durchgänge, je 40 Sekunden mit 10 Sekunden Pause"
+  },
+  {
+   "art": "stretching",
+   "name": "Rotated Shoulder Stretch",
+   "menge": "2 × 40 Sekunden",
+   "info": "",
+   "gruppe": "Arme: 2 Durchgänge, je 40 Sekunden mit 10 Sekunden Pause"
+  },
+  {
+   "art": "stretching",
+   "name": "Single-Arm Lat Stretch",
+   "menge": "2 × 40 Sekunden",
+   "info": "",
+   "gruppe": "Arme: 2 Durchgänge, je 40 Sekunden mit 10 Sekunden Pause"
+  },
+  {
+   "art": "stretching",
+   "name": "Lat/Triceps Stretch",
+   "menge": "2 × 40 Sekunden",
+   "info": "",
+   "gruppe": "Arme: 2 Durchgänge, je 40 Sekunden mit 10 Sekunden Pause"
+  },
+  {
+   "art": "stretching",
+   "name": "Single-Arm Rotator Cuff Stretch",
+   "menge": "2 × 40 Sekunden",
+   "info": "",
+   "gruppe": "Arme: 2 Durchgänge, je 40 Sekunden mit 10 Sekunden Pause"
+  },
+  {
+   "art": "stretching",
+   "name": "Around the World",
+   "menge": "2 × 40 Sekunden",
+   "info": "",
+   "gruppe": "Arme: 2 Durchgänge, je 40 Sekunden mit 10 Sekunden Pause"
+  }
+ ]
+}
