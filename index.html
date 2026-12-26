@@ -185,6 +185,20 @@ dialog fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:
 /* Handy: erst die Übungen, dann das Scoreboard */
 #platz:not(:has(.mini)){display:none}#platz{margin-top:40px}#platz .mini{margin-top:14px}#platz .tabs button{background:var(--k9);color:var(--ink)}#platz .tabs button[aria-pressed=true]{background:var(--k10);color:var(--k11)}#platz .sb{color:#fff}
 @media(max-width:760px){.hero .prog #count{margin-top:18px}#player .field h1{margin-top:0}#player .field .in{padding-block:20px 24px}.oben:has(#wechsel:not([hidden])){margin-bottom:18px}}
+/* Kalender des Admins: alle Spieler auf einen Blick */
+#kal .kopf{margin-bottom:14px}#kwer{font:inherit;font-weight:600;min-height:48px;width:100%;max-width:340px;padding:8px 12px;border:2px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.kmon{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px;align-items:center;margin-bottom:10px;max-width:760px}.kmon h3{margin:0;text-align:center;font:700 28px/1.1 "Barlow Condensed",Barlow,Arial,sans-serif}
+.kmon button{min-height:48px;border:1.5px solid currentColor;border-radius:6px;background:none;color:inherit;display:grid;place-items:center}.kmon svg{width:12px;fill:none;stroke:currentColor;stroke-width:2.5}.kmon button:disabled{opacity:.35;cursor:default}
+#kgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:760px}#kgrid>span{text-align:center;font-weight:600;color:var(--soft);font-size:15px}
+#kgrid button{min-height:74px;padding:7px 0;border:2px solid transparent;border-radius:6px;background:var(--k7);color:#fff;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:2px}
+#kgrid button:hover{background:#3a3d41}#kgrid button.leertag{background:var(--k9);color:var(--soft)}#kgrid button.heute{border-color:#8b9096}#kgrid button[aria-pressed=true]{border-color:var(--red)}
+#kgrid b{font:700 25px/1 "Barlow Condensed",Barlow,Arial,sans-serif;font-variant-numeric:tabular-nums}#kgrid small{font-size:14px}#kgrid .dots{gap:3px}#kgrid .dot{width:9px;height:9px}
+#kal .legende{max-width:760px;margin-top:8px}#kal .legende b{font-weight:700}#ktag{max-width:760px;margin-top:26px}#ktag>h3{margin:0 0 10px;font:700 30px/1.1 "Barlow Condensed",Barlow,Arial,sans-serif}#ktag>p{margin-top:10px;color:var(--soft)}
+.kp{background:var(--card);border-radius:6px;margin-bottom:8px}.kp summary{list-style:none;cursor:pointer;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center}.kp summary::-webkit-details-marker{display:none}
+.kp summary b{font:700 27px/1.05 "Barlow Condensed",Barlow,Arial,sans-serif;overflow-wrap:anywhere}.kp summary svg{width:20px;fill:none;stroke:currentColor;stroke-width:2.5;transition:transform .15s}.kp[open] summary svg{transform:rotate(180deg)}
+.kf{grid-column:1/-1;display:grid;grid-template-columns:13px minmax(0,1fr);gap:9px;align-items:baseline}.kf .dot{border:1px solid var(--soft)}.kf strong{font-weight:700}
+.kd{padding:0 18px 16px}.kd h4{margin:0;padding:12px 0 4px;border-top:1px solid var(--line);font:700 21px/1.1 "Barlow Condensed",Barlow,Arial,sans-serif}.kd ul{list-style:none;margin:0 0 10px;padding:0}.kd li{padding:5px 0}.kd li span{display:block;color:var(--soft)}
+@media(max-width:350px){#kgrid{gap:3px}#kgrid .dot{width:8px;height:8px}#kgrid .dots{gap:2px}}
 </style></head><body>
 <header><div class="in"><a href="#start"><img src="logo.png" width="72" alt="Logo der Diving Ducks"><span><b>Diving Ducks</b><small>Übungsplan<span class="ort"> · Wiener Neustadt</span></small></span></a><button class="btn" id="raus" hidden>Abmelden</button></div></header>
 <main id="start" class="field"><svg id="seam" viewBox="0 0 1000 700" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"></svg><div class="in">
@@ -192,7 +206,7 @@ dialog fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:
 <form id="login" hidden><label for="user">Username</label><input id="user" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
 <label for="pw">Passwort</label><input id="pw" name="password" type="password" autocomplete="current-password" required>
 <label class="zeig"><input type="checkbox" id="pwz"> Passwort anzeigen</label>
-<button class="btn" id="rein">Anmelden</button><p id="fehler" role="alert"></p></form><div class="admin" id="admin" hidden><button class="btn" id="neuSp">Spieler hinzufügen</button><button class="btn" id="rollen">Positionen zuordnen</button><button class="btn" id="pwadmin">Passwort ändern</button><button class="btn" id="seed" hidden>Startplan laden</button><button class="btn" id="paket" hidden></button><p id="admsg" role="status"></p></div><div class="tabs" id="filter" role="group" aria-label="Spieler filtern" hidden></div></div><div id="team"></div></main>
+<button class="btn" id="rein">Anmelden</button><p id="fehler" role="alert"></p></form><div class="admin" id="admin" hidden><button class="btn" id="zumKal">Kalender</button><button class="btn" id="neuSp">Spieler hinzufügen</button><button class="btn" id="rollen">Positionen zuordnen</button><button class="btn" id="pwadmin">Passwort ändern</button><button class="btn" id="seed" hidden>Startplan laden</button><button class="btn" id="paket" hidden></button><p id="admsg" role="status"></p></div><div class="tabs" id="filter" role="group" aria-label="Spieler filtern" hidden></div></div><div id="team"></div></main>
 <main id="player" hidden>
 <section class="field"><div class="in">
 <div class="oben"><a class="btn" href="#start" id="wechsel">Alle Spieler</a></div>
@@ -207,6 +221,10 @@ dialog fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:
 </section>
 </main>
 <main id="gymview" hidden><div class="gbar"><div><button type="button" class="btn" id="gz">Zurück</button><h1 id="gt" tabindex="-1"></h1><p><span id="gn"></span><span id="gs" role="status"></span></p><div class="bar"><i id="gb"></i></div></div></div><div id="gym"></div><div id="uhr" hidden><div><div class="uz"><span id="uhrt">Pause</span><b id="uhrz" role="timer"></b></div><button type="button" id="uhrm" aria-label="15 Sekunden weniger">−15</button><button type="button" id="uhrp" aria-label="15 Sekunden mehr">+15</button><button type="button" id="uhrs">Starten</button><label><input type="checkbox" id="uhra"> Nach jeder Runde automatisch starten</label><span id="uhrl" class="nurton" role="status"></span></div></div></main>
+<section id="kal" class="in" hidden><div class="kopf"><h2 id="kalt" tabindex="-1">Kalender</h2><select id="kwer" aria-label="Spieler im Kalender"></select></div>
+<div class="kmon"><button type="button" id="kv" aria-label="Voriger Monat"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2 10l8 8"/></svg></button><h3 id="kmt" aria-live="polite"></h3><button type="button" id="kn" aria-label="Nächster Monat"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg></button></div>
+<div id="kgrid"></div><div class="legende"><span id="kzahl"><b>3</b>Anzahl der Spieler</span><span><i class="dot gym"></i>Gym</span><span><i class="dot stretching"></i>Stretching</span><span><i class="dot baseball"></i>Baseballtraining</span></div>
+<div id="ktag"></div></section>
 <section id="board"><div class="in"><h2>Scoreboard</h2><div id="boards"></div><p id="state" role="status"></p></div></section>
 <dialog id="ud" aria-labelledby="ut"><form id="uf"><h2 id="ut"></h2>
 <label for="un">Übung</label><input id="un" maxlength="80" required>
@@ -429,8 +447,49 @@ function route(tag){
  $('filter').hidden=!admin||!TEAM.length;$('filter').innerHTML=[['','Alle'],...ROLLEN].map(([k,t])=>`<button data-r="${k}" aria-pressed="${filter===k}">${t} (${TEAM.filter(p=>!k||p.rollen.includes(k)).length})</button>`).join('');
  $('start').hidden=!!cur;$('start').scrollLeft=0;gymOffen=location.hash==='#gym'&&gymBereit();$('player').hidden=!cur||gymOffen;$('gymview').hidden=!gymOffen;
  if(cur)list();else $('team').className=TEAM.length>6?'viele':'',$('team').innerHTML=TEAM.filter(p=>!admin||!filter||p.rollen.includes(filter)).map(p=>{const m=plan(p,today).length,k=done(p,today);return `<a class="p" href="#${p.id}" ><b>${esc(p.name)}</b><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6"/></svg><span>${m?`Heute ${k} von ${m} erledigt`:felderVon(p,today).length?'Heute eingetragen':laufend(p).length?'Heute noch nichts eingetragen':'Noch keine Übungen'}<span class="bar"><i style="width:${m?k/m*100:0}%"></i></span></span></a>`}).join('');
- board();trainHoeren();
+ board();kalender();trainHoeren();
 }
+/* ===== Kalender des Admins, nur zum Ansehen: Wer hat an welchem Tag was gemacht? ===== */
+let kalMonat=null,kalTag='',kalWer='';const kalOffen=new Set();
+/* Was ein Spieler an einem Tag gemacht hat: [{a, name, kurz, l:[[Übung, Sätze]]}]. Nur Vorgemerktes zählt nicht. */
+function gemacht(p,d){
+ const h=rows[key(p,d)]||[],t=training[key(p,d)],soll=plan(p,d),t0=iso(d);
+ return FELDER.flatMap(([a,name])=>{
+  const im=soll.filter(u=>u.art===a),l=[];let kurz='';
+  if(a==='gym'){
+   const s=t?.saetze||{},ok=i=>(s[i]||[]).filter(x=>x.ok),ids=[...new Set([...p.uebungen.filter(u=>u.art==='gym').map(u=>u.id),...Object.keys(s)])].filter(i=>ok(i).length||h.includes(i)&&p.uebungen.some(u=>u.id===i));
+   for(const i of ids){const u=p.uebungen.find(x=>x.id===i)||{name:'Gelöschte Übung',menge:''};l.push([u.name,ok(i).map(x=>satzText(x,u)).filter(x=>x!=='–').join(' · ')||(ok(i).length?ok(i).length+(ok(i).length===1?' Satz':' Sätze'):'erledigt')])}
+   const n=ids.reduce((x,i)=>x+ok(i).length,0),von=im.reduce((x,u)=>x+satzAnz(p,u,d),0),kg=volumen(p,t0,t0),w=wahl(p,d)||t?.plan;
+   if(!l.length&&!(t?.felder?.includes('gym')&&!w&&t0<=iso(today)))return[];
+   kurz=[w,n?`${n} von ${Math.max(n,von)} Sätzen`:l.length?`${l.length} von ${im.length} Übungen`:'',kg?inKg(kg).replace(' ','\u00a0'):''].filter(Boolean).join(', ')||'war im Gym';
+  }else{
+   const g=[...new Set(im.map(u=>(u.gruppe||'').split(':')[0].trim()).filter(Boolean))],k=im.filter(u=>h.includes(u.id)),e=eigenHaken(p,d).filter(u=>u.art===a);
+   if(!k.length&&!e.length)return[];
+   k.forEach(u=>l.push([u.name,u.menge]));e.forEach(u=>l.push([u.name+' (eigene Übung)',u.menge]));
+   kurz=[a==='baseball'?g.join(', '):'',k.length?`${k.length} von ${im.length} Übungen`:'',e.length?`${e.length} ${e.length===1?'eigene Übung':'eigene Übungen'}`:''].filter(Boolean).join(', ')}
+  return[{a,name,kurz,l}]})}
+function kalender(){
+ const da=!!fb&&admin&&!cur&&planDa&&TEAM.length>0;$('kal').hidden=$('zumKal').hidden=!da;if(!da)return;
+ if(!standDa||!trainDa||!eigenDa){$('kgrid').innerHTML='';$('ktag').innerHTML='<p>Der Kalender wird geladen.</p>';return}
+ const heute=iso(today),fokus=document.activeElement?.closest?.('#kgrid button')?.dataset.d;if(!kalMonat)kalMonat=heute.slice(0,7);if(!kalTag)kalTag=heute;
+ if(!TEAM.some(p=>p.id===kalWer))kalWer='';
+ $('kwer').innerHTML=`<option value="">Alle Spieler</option>`+TEAM.map(p=>`<option value="${p.id}" ${p.id===kalWer?'selected':''}>${esc(p.name)}</option>`).join('');
+ const wer=TEAM.filter(p=>!kalWer||p.id===kalWer),[j,m]=kalMonat.split('-').map(Number),erster=new Date(j,m-1,1),tage=new Date(j,m,0).getDate();
+ $('kmt').textContent=tag(erster,{month:'long',year:'numeric'});$('kn').disabled=kalMonat>=heute.slice(0,7);$('kzahl').hidden=!!kalWer;
+ $('kgrid').innerHTML=['Mo','Di','Mi','Do','Fr','Sa','So'].map((x,i)=>`<span aria-hidden="true">${x}</span>`).join('')+Array.from({length:tage},(_,i)=>{
+  const d=new Date(j,m-1,i+1),t=iso(d),l=t>heute?[]:wer.map(p=>gemacht(p,d)).filter(x=>x.length),f=FELDER.filter(([a])=>l.some(x=>x.some(y=>y.a===a)));
+  return `<button type="button" data-d="${t}" ${i?'':`style="grid-column:${wd(d)}"`} ${t>heute?'disabled':''} class="${l.length?'':'leertag'}${t===heute?' heute':''}" aria-pressed="${t===kalTag}" aria-label="${long(d)}: ${l.length?(kalWer?'':l.length+' Spieler, ')+f.map(x=>x[1]).join(', '):'nichts eingetragen'}"><small>${i+1}.</small>${kalWer?'':`<b>${l.length||''}</b>`}<span class="dots">${f.map(([a])=>`<i class="dot ${a}"></i>`).join('')}</span></button>`}).join('');
+ if(fokus)$('kgrid').querySelector(`[data-d="${fokus}"]`)?.focus({preventScroll:true});
+ const d=new Date(kalTag+'T12:00'),l=wer.map(p=>[p,gemacht(p,d)]),ja=l.filter(x=>x[1].length),nein=l.filter(x=>!x[1].length).map(x=>x[0].name);
+ $('ktag').innerHTML=`<h3>${kalTag===heute?'Heute, ':''}${long(d)}</h3>`+ja.map(([p,x])=>`<details class="kp" data-p="${p.id}" ${kalOffen.has(p.id)?'open':''}><summary><b>${esc(p.name)}</b><svg viewBox="0 0 22 14" aria-hidden="true"><path d="M2 3l9 8 9-8"/></svg>${x.map(f=>`<span class="kf"><i class="dot ${f.a}"></i><span><strong>${f.name}</strong>: ${esc(f.kurz)}</span></span>`).join('')}</summary><div class="kd">${x.map(f=>`<h4>${f.name}</h4>${f.l.length?`<ul>${f.l.map(([n,s])=>`<li>${esc(n)}${s?`<span>${esc(s)}</span>`:''}</li>`).join('')}</ul>`:'<p>Keine einzelnen Übungen eingetragen.</p>'}`).join('')}</div></details>`).join('')+
+  (nein.length?`<p>${ja.length?'Nichts abgehakt: '+esc(nein.join(', ')):kalWer?esc(nein[0])+' hat an diesem Tag nichts abgehakt.':'An diesem Tag hat noch niemand etwas abgehakt.'}</p>`:'');
+}
+{const blatt=n=>{const[j,m]=kalMonat.split('-').map(Number),x=iso(new Date(j,m-1+n,1)).slice(0,7),h=iso(today);kalMonat=x;kalTag=x===h.slice(0,7)?h:n<0?iso(new Date(j,m-1,0)):x+'-01';kalender()};
+$('kv').addEventListener('click',()=>blatt(-1));$('kn').addEventListener('click',()=>blatt(1));
+$('kgrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;kalTag=b.dataset.d;kalOffen.clear();kalender();const k=$('ktag').getBoundingClientRect();if(k.top>innerHeight-140)$('ktag').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+$('kwer').addEventListener('change',e=>{kalWer=e.target.value;kalender()});
+$('ktag').addEventListener('toggle',e=>{const p=e.target.dataset?.p;if(p)kalOffen[e.target.open?'add':'delete'](p)},true);
+$('zumKal').addEventListener('click',()=>{$('kal').scrollIntoView({block:'start'});$('kalt').focus({preventScroll:true})})}
 /* Anmeldung (nur online): Username Vorname.DDWN, der Teil vor dem Punkt ist die id des Spielers. */
 let ich=null,gast=false;
 const MAIL='@youth-program.example';
@@ -463,7 +522,7 @@ function trainHoeren(){
   const n={};q.docs.forEach(x=>{const v=x.data();for(const t in v.tage||{})if(/^\d{4}-\d\d-\d\d$/.test(t))if(x.id===v.spieler+'_'+v.monat)n[v.spieler+'_'+t]=tagRein(v.tage[t])});
   if(q.metadata.fromCache&&!trainDa&&!q.docs.length)return;
   const neu=!trainDa||!gleich(n,training);trainDa=true;training=n;if(!q.metadata.fromCache)trainAlles=true;
-  if(neu&&!cur)board();else if(neu&&!document.activeElement?.matches?.('#gym input'))list();
+  if(neu&&!cur){board();kalender()}else if(neu&&!document.activeElement?.matches?.('#gym input'))list();
   nachsenden();punkteSpaeter();
  },()=>{trainVon=null;trainAb=null;trainDa=trainAlles=false;{hint='Die Gewichte sind gerade nicht verfügbar. Lade die Seite neu.';paint();if(cur&&gymOffen)gymRender()}});
 }
@@ -602,8 +661,8 @@ function verbinden(){
   punkteSpaeter();
  },weg);
  const von=iso(new Date(Math.min(month(-1)[0],week(-1)[0]))).slice(0,7);
- const m=(nurIch?db.collection('monate').where('spieler','==',ich):db.collection('monate').where('monat','>=',von)).onSnapshot(LIVE,q=>{
-  const n={};q.docs.forEach(x=>{const v=x.data();if(v.monat>=von&&x.id===v.spieler+'_'+v.monat)for(const t in v.tage||{})if(/^\d{4}-\d\d-\d\d$/.test(t)&&t.startsWith(v.monat))n[v.spieler+'_'+t]=clean(v.tage[t])});
+ const m=(nurIch?db.collection('monate').where('spieler','==',ich):admin?db.collection('monate'):db.collection('monate').where('monat','>=',von)).onSnapshot(LIVE,q=>{
+  const n={};q.docs.forEach(x=>{const v=x.data();if((admin||v.monat>=von)&&x.id===v.spieler+'_'+v.monat)for(const t in v.tage||{})if(/^\d{4}-\d\d-\d\d$/.test(t)&&t.startsWith(v.monat))n[v.spieler+'_'+t]=clean(v.tage[t])});
   if(!q.metadata.hasPendingWrites)server={...n};
   for(const m in saving)for(const k in rows)if(k.startsWith(m+'-'))n[k]=rows[k];
   rows=n;if(!q.metadata.fromCache){standDa=true;da()}
