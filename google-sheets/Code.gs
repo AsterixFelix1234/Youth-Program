@@ -13,8 +13,6 @@ const PROJEKT = 'youth-program-ea907';
 const FELDER = { stretching: 'Stretching', gym: 'Gym', baseball: 'Baseballtraining' };
 const EIGENE = ', eigene';
 const ANSICHT = 'Spieler ansehen';
-const TAGE = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
-const WOCHE = { stretching: [1, 2, 4, 5, 6], gym: [1, 3, 5], baseball: [2, 4, 6] };
 
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('Diving Ducks')
@@ -262,11 +260,11 @@ function zeilen(plan, training, monate, eigen) {
   plan.forEach(p => Object.keys(FELDER).forEach(art =>
     (p.uebungen || []).filter(u => u.art === art && (!u.bis || u.bis >= heute)).forEach(u =>
       plaene.push([wer(p.id), FELDER[art], text(u.einheit), text(u.gruppe), text(u.name), text(u.menge), text(u.info),
-        (u.tage || WOCHE[art]).map(t => TAGE[t - 1]).join(', ')]))));
+        'frei wählbar']))));
   plan.forEach(p => (eigenes[p.id] || []).forEach(q =>
     (q.uebungen || []).filter(u => !u.bis || u.bis >= heute).forEach(u =>
       plaene.push([wer(p.id), (FELDER[q.art] || '') + EIGENE, text(q.name), '', text(u.name), text(u.menge), text(u.info),
-        (q.tage || []).map(t => TAGE[t - 1]).join(', ')]))));
+        'frei wählbar']))));
 
   return { gewichte, fortschritt, erledigt, plaene };
 }
