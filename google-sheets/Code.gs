@@ -6,6 +6,7 @@
  *
  * Einmal die Funktion "einrichten" ausführen. Danach aktualisiert sich die Tabelle alle zwei Stunden.
  * Im Blatt "Spieler ansehen" wählst du oben Spieler und Übung aus. Die Auswahl bleibt beim Aktualisieren erhalten.
+ * Im Blatt "Spieler vergleichen" stellst du bis zu vier Spieler nebeneinander, mit Zeitraum und Übung.
  * Die Blätter Gewichte, Fortschritt, Erledigt und Pläne werden jedes Mal neu geschrieben.
  * Eigene Notizen und Diagramme deshalb bitte in ein eigenes Blatt.
  */
@@ -13,6 +14,10 @@ const PROJEKT = 'youth-program-ea907';
 const FELDER = { stretching: 'Stretching', gym: 'Gym', baseball: 'Baseballtraining' };
 const EIGENE = ', eigene';
 const ANSICHT = 'Spieler ansehen';
+const VERGLEICH = 'Spieler vergleichen';
+const ZEITRAEUME = ['Diese Woche', 'Dieser Monat', 'Letzte 30 Tage', 'Letzte 90 Tage', 'Gesamt'];
+// Wie auf der Website: Darüber ist es ein Tippfehler und zählt im Vergleich nicht.
+const MAX_KG = 500, MAX_WDH = 100;
 
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('Diving Ducks')
@@ -32,7 +37,7 @@ function aktualisieren() {
   // Erst alles laden, dann schreiben: Bei einem Fehler bleibt der alte Stand in der Tabelle stehen.
   const daten = zeilen(laden('plan'), laden('training'), laden('monate'), laden('eigen'));
 
-  schreiben('Gewichte', ['Datum', 'Spieler', 'Plan', 'Übung', 'Satz', 'Gewicht (kg)', 'Wiederholungen', 'Sekunden'],
+  schreiben('Gewichte', ['Datum', 'Spieler', 'Plan', 'Übung', 'Satz', 'Gewicht (kg)', 'Wiederholungen', 'Sekunden', 'Abgehakt'],
     daten.gewichte, { 1: 'dd.mm.yyyy', 5: '0', 6: '0.0', 7: '0', 8: '0' });
   schreiben('Fortschritt', ['Spieler', 'Plan', 'Übung', 'Erstes Mal', 'Höchstes Gewicht damals (kg)', 'Letztes Mal', 'Höchstes Gewicht zuletzt (kg)', 'Veränderung (kg)'],
     daten.fortschritt, { 4: 'dd.mm.yyyy', 5: '0.0', 6: 'dd.mm.yyyy', 7: '0.0', 8: '+0.0;-0.0;0' });
@@ -41,25 +46,35 @@ function aktualisieren() {
   schreiben('Pläne', ['Spieler', 'Feld', 'Plan', 'Abschnitt', 'Übung', 'Sätze und Wiederholungen', 'Erklärung', 'Tage'],
     daten.plaene, {});
   ansicht();
+  vergleich();
 
   SpreadsheetApp.getActiveSpreadsheet().toast('Alle Daten sind aktuell.', 'Diving Ducks');
 }
 
 /** Läuft automatisch, sobald in der Tabelle etwas geändert wird */
 function onEdit(e) {
-  if (e.range.getSheet().getName() !== ANSICHT) return;
-  if (['B3', 'B4'].indexOf(e.range.getA1Notation()) >= 0) ansicht();
+  const name = e.range.getSheet().getName(), feld = e.range.getA1Notation();
+  if (name === ANSICHT && ['B3', 'B4'].indexOf(feld) >= 0) ansicht();
+  if (name === VERGLEICH && ['B3', 'C3', 'D3', 'E3', 'B4', 'B5'].indexOf(feld) >= 0) vergleich();
+}
+
+function lesen(name, spalten) {
+  const b = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(name);
+  return b && b.getLastRow() > 1 ? b.getRange(2, 1, b.getLastRow() - 1, spalten).getValues() : [];
+}
+
+function einmalig(l) {
+  return l.filter((x, i) => x !== '' && l.indexOf(x) === i);
+}
+
+function auswahl(l) {
+  return SpreadsheetApp.newDataValidation().requireValueInList(l, true).setAllowInvalid(false).build();
 }
 
 /** Blatt "Spieler ansehen": Auswahl, Diagramm, Fortschritt je Übung und Verlauf der gewählten Übung */
 function ansicht() {
   const datei = SpreadsheetApp.getActiveSpreadsheet();
-  const lesen = name => {
-    const b = datei.getSheetByName(name);
-    return b && b.getLastRow() > 1 ? b.getRange(2, 1, b.getLastRow() - 1, 8).getValues() : [];
-  };
-  const einmalig = l => l.filter((x, i) => x !== '' && l.indexOf(x) === i);
-  const plaene = lesen('Pläne'), alle = lesen('Gewichte'), erledigt = lesen('Erledigt');
+  const plaene = lesen('Pläne', 8), alle = lesen('Gewichte', 8), erledigt = lesen('Erledigt', 5);
   const spieler = einmalig(plaene.map(z => String(z[0])));
   if (!spieler.length) return;
 
@@ -71,12 +86,11 @@ function ansicht() {
     blatt.getRange('A3:A4').setValues([['Spieler'], ['Übung']]).setFontWeight('bold');
     blatt.getRange('B3:B4').setBackground('#fde8e9').setFontWeight('bold').setNumberFormat('@');
   }
-  const liste = l => SpreadsheetApp.newDataValidation().requireValueInList(l, true).setAllowInvalid(false).build();
 
   // Auswahl übernehmen, sonst den ersten Spieler mit Gewichten nehmen
   let wer = String(blatt.getRange('B3').getValue());
   if (spieler.indexOf(wer) < 0) wer = spieler.filter(n => alle.some(z => z[1] === n))[0] || spieler[0];
-  blatt.getRange('B3').setDataValidation(liste(spieler)).setValue(text(wer));
+  blatt.getRange('B3').setDataValidation(auswahl(spieler)).setValue(text(wer));
 
   // Übungen des Spielers. Ohne Gewicht zählen Wiederholungen oder Sekunden.
   const uebungen = {};
@@ -101,7 +115,7 @@ function ansicht() {
   let was = String(feld.getValue());
   if (namen.indexOf(was) < 0) was = namen[0] || '';
   feld.clearDataValidations().setValue(text(was));
-  if (namen.length) feld.setDataValidation(liste(namen));
+  if (namen.length) feld.setDataValidation(auswahl(namen));
 
   // Alles unter der Auswahl neu schreiben
   const start = 24, u = uebungen[was];
@@ -143,12 +157,149 @@ function ansicht() {
   diagramm(blatt, blatt.getRange(start - 1, 8, Math.max(verlauf.length, 1) + 1, 2), was ? wer + ', ' + was : 'Noch keine Gewichte');
 }
 
-function diagramm(blatt, bereich, titel) {
+/**
+ * Blatt "Spieler vergleichen": bis zu vier Spieler nebeneinander.
+ * Übungen werden über ihren Namen verglichen, auch wenn sie in verschiedenen Plänen stehen.
+ */
+function vergleich() {
+  const datei = SpreadsheetApp.getActiveSpreadsheet();
+  const spieler = einmalig(lesen('Pläne', 1).map(z => String(z[0])));
+  if (!spieler.length) return;
+  const alle = lesen('Gewichte', 9), erledigt = lesen('Erledigt', 5);
+
+  let blatt = datei.getSheetByName(VERGLEICH);
+  if (!blatt) {
+    blatt = datei.insertSheet(VERGLEICH, 1);
+    [250, 130, 130, 130, 130, 30, 100, 110, 110, 110, 110].forEach((b, i) => blatt.setColumnWidth(i + 1, b));
+    blatt.getRange('A1').setValue('Spieler vergleichen').setFontSize(18).setFontWeight('bold');
+    blatt.getRange('A3:A5').setValues([['Spieler (bis zu vier)'], ['Zeitraum'], ['Übung im Diagramm']]).setFontWeight('bold');
+    blatt.getRange('B3:E3').setBackground('#fde8e9').setFontWeight('bold').setNumberFormat('@');
+    blatt.getRange('B4:B5').setBackground('#fde8e9').setFontWeight('bold').setNumberFormat('@');
+  }
+
+  // Auswahl übernehmen. Leere Felder bleiben leer, doppelte Namen zählen einmal.
+  let wahl = blatt.getRange('B3:E3').getValues()[0].map(String).map((n, i, l) => spieler.indexOf(n) >= 0 && l.indexOf(n) === i ? n : '');
+  if (!wahl.some(n => n)) {
+    const mit = spieler.filter(n => alle.some(z => z[1] === n));
+    wahl = mit.concat(spieler.filter(n => mit.indexOf(n) < 0)).slice(0, 2);
+    while (wahl.length < 4) wahl.push('');
+  }
+  wahl.forEach((n, i) => {
+    const feld = blatt.getRange(3, 2 + i);
+    feld.setDataValidation(auswahl(spieler));
+    if (n) feld.setValue(text(n)); else feld.clearContent();
+  });
+  const wer = wahl.filter(n => n);
+
+  let zeitraum = String(blatt.getRange('B4').getValue());
+  if (ZEITRAEUME.indexOf(zeitraum) < 0) zeitraum = 'Letzte 30 Tage';
+  blatt.getRange('B4').setDataValidation(auswahl(ZEITRAEUME)).setValue(zeitraum);
+  const ab = zeitraumAb(zeitraum);
+
+  const saetze = alle.map(z => ({ wer: z[1], tag: tagText(z[0]), datum: z[0], plan: z[2], name: String(z[3]), kg: z[5], wdh: z[6], ok: z[8] === 'ja' }))
+    .filter(x => x.tag >= ab && wer.indexOf(x.wer) >= 0 && !(x.kg > MAX_KG));
+  const haken = erledigt.map(z => ({ wer: z[1], tag: tagText(z[0]), feld: String(z[2]) }))
+    .filter(x => x.tag >= ab && wer.indexOf(x.wer) >= 0);
+
+  // Bestwert je Übung und Spieler. Gleicher Name in anderer Schreibweise ist dieselbe Übung.
+  const uebungen = {};
+  saetze.filter(x => typeof x.kg === 'number' && x.kg > 0).forEach(x => {
+    const k = x.name.trim().toLowerCase(), u = uebungen[k] = uebungen[k] || { name: x.name, max: {}, tage: {} };
+    u.max[x.wer] = Math.max(u.max[x.wer] || 0, x.kg);
+    const d = u.tage[x.tag] = u.tage[x.tag] || { datum: x.datum, max: {} };
+    d.max[x.wer] = Math.max(d.max[x.wer] || 0, x.kg);
+  });
+  // Übungen, die mehrere der gewählten Spieler machen, stehen oben
+  const anzahl = u => Object.keys(u.max).length;
+  const liste = Object.keys(uebungen).map(k => uebungen[k]).sort((a, b) => anzahl(b) - anzahl(a) || a.name.localeCompare(b.name));
+
+  const feld = blatt.getRange('B5');
+  let was = String(feld.getValue());
+  if (!liste.some(u => u.name === was)) was = liste.length ? liste[0].name : '';
+  feld.clearDataValidations().setValue(text(was));
+  if (liste.length) feld.setDataValidation(auswahl(liste.map(u => u.name)));
+  const u = liste.filter(x => x.name === was)[0];
+  const tage = u ? Object.keys(u.tage).sort().map(t => u.tage[t]) : [];
+
+  // Alles unter der Auswahl neu schreiben
+  const start = 34, n = wer.length, laenge = Math.max(liste.length, tage.length, 1);
+  if (blatt.getMaxRows() < start + laenge) blatt.insertRowsAfter(blatt.getMaxRows(), start + laenge - blatt.getMaxRows());
+  blatt.getRange(6, 1, blatt.getMaxRows() - 5, 11).clearContent().setBackground(null).setFontColor(null).setFontWeight('normal');
+  const kopf = (z, s, t) => blatt.getRange(z, s, 1, t.length).setNumberFormat('@').setValues([t.map(text)]).setFontWeight('bold').setBackground('#be1622').setFontColor('#ffffff');
+  // Höchster Wert der Zeile fett, wenn es etwas zu vergleichen gibt
+  const fett = (z, werte) => {
+    const da = werte.filter(x => typeof x === 'number' && x > 0), max = Math.max.apply(null, da);
+    if (da.length > 1) werte.forEach((x, i) => { if (x === max) blatt.getRange(z, 2 + i).setFontWeight('bold').setFontColor('#1e7b34'); });
+  };
+
+  kopf(7, 1, ['Überblick'].concat(wer));
+  const zaehle = (l, name) => einmalig(l.filter(x => x.wer === name).map(x => x.tag)).length;
+  const zeilen = [
+    ['Bewegtes Gewicht (kg)', '#,##0', name => Math.round(saetze.filter(x => x.wer === name && x.ok && x.kg > 0 && x.wdh > 0 && x.kg <= MAX_KG && x.wdh <= MAX_WDH).reduce((a, x) => a + x.kg * x.wdh, 0))],
+    ['Trainingstage', '0', name => zaehle(haken.concat(saetze), name)],
+    ['Tage im Gym', '0', name => zaehle(haken.filter(x => x.feld === FELDER.gym).concat(saetze), name)],
+    ['Erledigte Übungen', '0', name => haken.filter(x => x.wer === name && x.feld.slice(-EIGENE.length) !== EIGENE).length],
+    ['Steigerung im Schnitt (%)', '+0.0;-0.0;0', name => steigerung(saetze.filter(x => x.wer === name))]
+  ];
+  zeilen.forEach((z, i) => {
+    const werte = wer.map(z[2]);
+    blatt.getRange(8 + i, 1).setNumberFormat('@').setValue(z[0]);
+    blatt.getRange(8 + i, 2, 1, n).setNumberFormat(z[1]).setValues([werte]);
+    fett(8 + i, werte);
+  });
+  blatt.getRange('A13').setNumberFormat('@').setValue('Steigerung: erstes gegen letztes Höchstgewicht je Übung und Plan im Zeitraum. Leer, solange es keine Übung mit zwei Trainingstagen gibt.').setFontColor('#6b6e73');
+
+  kopf(start - 1, 1, ['Höchstes Gewicht (kg)'].concat(wer));
+  if (liste.length) {
+    blatt.getRange(start, 1, liste.length, 1).setNumberFormat('@');
+    blatt.getRange(start, 2, liste.length, n).setNumberFormat('0.0');
+    const werte = liste.map(x => wer.map(name => x.max[name] || ''));
+    blatt.getRange(start, 1, liste.length, n + 1).setValues(liste.map((x, i) => [text(x.name)].concat(werte[i])));
+    werte.forEach((w, i) => fett(start + i, w));
+  } else {
+    blatt.getRange(start, 1).setNumberFormat('@').setValue('Im Zeitraum sind noch keine Gewichte eingetragen.');
+  }
+
+  kopf(start - 1, 7, ['Datum'].concat(wer));
+  if (tage.length) {
+    blatt.getRange(start, 7, tage.length, 1).setNumberFormat('dd.mm.yyyy');
+    blatt.getRange(start, 8, tage.length, n).setNumberFormat('0.0');
+    blatt.getRange(start, 7, tage.length, n + 1).setValues(tage.map(d => [d.datum].concat(wer.map(name => d.max[name] || ''))));
+  }
+  diagramm(blatt, blatt.getRange(start - 1, 7, Math.max(tage.length, 1) + 1, n + 1), was ? was + ', höchstes Gewicht in kg' : 'Noch keine Gewichte', 15,
+    ['#be1622', '#1a1b1d', '#8a8d91', '#e8858c'], 'top');
+}
+
+/** Erster Tag des Zeitraums als Text. Woche und Monat wie im Scoreboard der Website. */
+function zeitraumAb(name) {
+  const d = new Date(), tag = n => tagText(new Date(d.getFullYear(), d.getMonth(), n, 12));
+  if (name === 'Diese Woche') return tag(d.getDate() - (d.getDay() + 6) % 7);
+  if (name === 'Dieser Monat') return tag(1);
+  if (name === 'Letzte 30 Tage') return tag(d.getDate() - 29);
+  if (name === 'Letzte 90 Tage') return tag(d.getDate() - 89);
+  return '';
+}
+
+/** Durchschnittliche Veränderung in Prozent, leer ohne Übung mit mindestens zwei Trainingstagen */
+function steigerung(saetze) {
+  const g = {};
+  saetze.filter(x => typeof x.kg === 'number' && x.kg > 0).forEach(x => {
+    const k = JSON.stringify([x.plan, x.name]), t = g[k] = g[k] || {};
+    t[x.tag] = Math.max(t[x.tag] || 0, x.kg);
+  });
+  const l = Object.keys(g).map(k => g[k]).filter(t => Object.keys(t).length > 1).map(t => {
+    const tage = Object.keys(t).sort();
+    return (t[tage[tage.length - 1]] / t[tage[0]] - 1) * 100;
+  });
+  return l.length ? Math.round(l.reduce((a, x) => a + x, 0) / l.length * 10) / 10 : '';
+}
+
+function diagramm(blatt, bereich, titel, zeile, farben, legende) {
   const da = blatt.getCharts()[0];
   const bau = (da ? da.modify().clearRanges() : blatt.newChart())
-    .asLineChart().addRange(bereich).setNumHeaders(1).setPosition(7, 1, 0, 0)
-    .setOption('title', titel).setOption('width', 860).setOption('height', 320)
-    .setOption('pointSize', 7).setOption('colors', ['#be1622']).setOption('legend', { position: 'none' });
+    .asLineChart().addRange(bereich).setNumHeaders(1).setPosition(zeile || 7, 1, 0, 0)
+    .setOption('title', titel).setOption('width', 860).setOption('height', 320).setOption('interpolateNulls', true)
+    .setOption('pointSize', 7).setOption('colors', farben || ['#be1622']).setOption('legend', { position: legende || 'none' });
   if (da) blatt.updateChart(bau.build()); else blatt.insertChart(bau.build());
 }
 
@@ -233,7 +384,7 @@ function zeilen(plan, training, monate, eigen) {
       l.forEach((s, i) => {
         const kg = zahl((s || {}).kg), w = zahl((s || {}).wdh);
         if (kg === '' && w === '') return;
-        gewichte.push([datum(e.tag), wer(e.spieler), text(planName), text(u.name), i + 1, kg, sek ? '' : w, sek ? w : '']);
+        gewichte.push([datum(e.tag), wer(e.spieler), text(planName), text(u.name), i + 1, kg, sek ? '' : w, sek ? w : '', (s || {}).ok ? 'ja' : '']);
       });
       const kgs = l.map(s => zahl((s || {}).kg)).filter(x => x !== '');
       if (!kgs.length) return;
