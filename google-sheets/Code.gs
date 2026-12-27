@@ -36,7 +36,7 @@ function einrichten() {
 function aktualisieren() {
   // Erst alles laden, dann schreiben: Bei einem Fehler bleibt der alte Stand in der Tabelle stehen.
   // Vorlagen für Trainingspläne sind keine Spieler.
-  const daten = zeilen(laden('plan').filter(p => !/^vorlage-/.test(p.id)), laden('training'), laden('monate'), laden('eigen'));
+  const daten = zeilen(laden('plan').filter(p => !/^vorlage-/.test(p.id) && p.reihe !== 9998), laden('training'), laden('monate'), laden('eigen'));
 
   schreiben('Gewichte', ['Datum', 'Spieler', 'Plan', 'Übung', 'Satz', 'Gewicht (kg)', 'Wiederholungen', 'Sekunden', 'Abgehakt'],
     daten.gewichte, { 1: 'dd.mm.yyyy', 5: '0', 6: '0.0', 7: '0', 8: '0' });
