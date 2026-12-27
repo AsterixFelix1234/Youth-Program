@@ -1,9 +1,11 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function admin() {
+    // Admin und Trainer: beide verwalten Spieler und Pläne.
+    // Der Trainer hat keinen Zugriff auf das Admin-Konto, Konten verwaltet nur die Firebase-Konsole.
+    function leitung() {
       return request.auth != null
-        && request.auth.token.email.lower() == 'admin.00@youth-program.example';
+        && mail() in ['admin.00@youth-program.example', 'trainer.00@youth-program.example'];
     }
     // Spieler melden sich mit Vorname.DDWN an und brauchen ein Profil im Trainingsplan
     function mail() {
@@ -14,10 +16,10 @@ service cloud.firestore {
         && mail().matches('[a-z][a-z0-9-]{1,29}[.]ddwn@youth-program[.]example')
         && exists(/databases/$(database)/documents/plan/$(mail().split('[.]')[0]));
     }
-    // Trainingsplan: Jeder Spieler liest nur den eigenen, der Admin alle. Nur der Admin ändert.
+    // Trainingsplan: Jeder Spieler liest nur den eigenen, Admin und Trainer alle. Nur diese beiden ändern.
     match /plan/{id} {
-      allow read: if admin() || selbst(id);
-      allow create, update: if admin()
+      allow read: if leitung() || selbst(id);
+      allow create, update: if leitung()
         && id.matches('[a-z][a-z0-9-]{1,29}')
         && request.resource.data.keys().hasOnly(['name', 'reihe', 'uebungen', 'rollen'])
         && request.resource.data.name is string && request.resource.data.name.size() <= 40
@@ -45,7 +47,7 @@ service cloud.firestore {
     }
     // Haken: pro Spieler und Monat ein Eintrag, zum Beispiel monate/vorname_2026-12
     match /monate/{id} {
-      allow read: if admin() || selbst(resource.data.spieler);
+      allow read: if leitung() || selbst(resource.data.spieler);
       allow create: if gueltig(id);
       allow update: if gueltig(id)
         && request.resource.data.tage.keys().hasAll(resource.data.tage.keys());
@@ -53,20 +55,20 @@ service cloud.firestore {
     }
     // Scoreboard: Nur Punkte pro Tag und Namen, für alle angemeldeten Spieler sichtbar
     match /punkte/{id} {
-      allow read: if admin() || spieler();
-      allow create, update: if gueltig(id) || (admin() && form(id));
+      allow read: if leitung() || spieler();
+      allow create, update: if gueltig(id) || (leitung() && form(id));
       allow delete: if false;
     }
     match /liste/{id} {
-      allow read: if admin() || spieler();
-      allow create, update: if admin() && id == 'namen'
+      allow read: if leitung() || spieler();
+      allow create, update: if leitung() && id == 'namen'
         && request.resource.data.keys().hasOnly(['namen'])
         && request.resource.data.namen is map && request.resource.data.namen.size() <= 200;
       allow delete: if false;
     }
-    // Eigene Übungen und verlegte Gym-Tage: Jeder Spieler nur bei sich, der Admin liest mit
+    // Eigene Übungen und verlegte Gym-Tage: Jeder Spieler nur bei sich, Admin und Trainer lesen mit
     match /eigen/{id} {
-      allow read: if admin() || selbst(id);
+      allow read: if leitung() || selbst(id);
       allow create, update: if selbst(id) && spieler()
         && request.resource.data.keys().hasOnly(['plaene', 'verlegt'])
         && request.resource.data.keys().hasAll(['plaene', 'verlegt'])
@@ -74,9 +76,9 @@ service cloud.firestore {
         && request.resource.data.verlegt is map && request.resource.data.verlegt.size() <= 1000;
       allow delete: if false;
     }
-    // Gewichte im Gym: Lesen nur der Spieler selbst und der Admin
+    // Gewichte im Gym: Lesen nur der Spieler selbst, Admin und Trainer
     match /training/{id} {
-      allow read: if admin() || selbst(resource.data.spieler);
+      allow read: if leitung() || selbst(resource.data.spieler);
       allow create: if gueltig(id);
       allow update: if gueltig(id)
         && request.resource.data.tage.keys().hasAll(resource.data.tage.keys());

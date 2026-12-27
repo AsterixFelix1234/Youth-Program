@@ -272,6 +272,7 @@ dialog fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:
 /* Ein Spieler kann beides sein. Ohne Zuordnung zählt er zu beiden Gruppen. */
 const ROLLEN=[['position','Position Player'],['pitcher','Pitcher']];let filter='';
 const FELDER=[['stretching','Stretching'],['gym','Gym'],['baseball','Baseballtraining']];
+let ARCHIV=[]; /* Kennungen mit reihe 9998: nicht mehr als Spieler angezeigt, alle Einträge bleiben in der Datenbank */
 let VORLAGEN=[]; /* Trainingspläne zum Verteilen, plan/vorlage-… , sieht nur der Admin */
 let TEAM=[]; /* kommt nach der Anmeldung aus der Datenbank (plan/…) */
 const $=i=>document.getElementById(i),KEY='uebungsplan-v2';
@@ -452,7 +453,7 @@ function list(){
 function route(tag){
  today=new Date();day=tag||today;offen=null;kw=0;neuWahl=false;cur=gast?null:TEAM.find(p=>fb&&!admin?p.id===ich:'#'+p.id===location.hash)||null; /* Spieler landen immer im eigenen Profil */
  $('pwich').hidden=!fb||gast||!cur||cur.id!==ich;$('wechsel').hidden=!!fb&&!admin;$('wechsel').textContent=admin?'Alle Spieler':'Profil wechseln';
- $('login').hidden=!gast;$('intro').textContent=gast?'Melde dich mit deinem Username und Passwort an.':'Wähle dein Profil und starte mit deinem Tagesprogramm.';$('team').hidden=gast;$('raus').hidden=!fb||gast;$('admin').hidden=!admin;$('seed').hidden=!planDa||TEAM.length>0;paketKnopf();if(admin)$('intro').textContent='Wähle einen Spieler, um seinen Plan zu bearbeiten.';else if(fb&&!gast)$('intro').textContent=!planDa?'Dein Profil wird geladen.':'Für dich ist noch kein Profil angelegt. Melde dich bei deinem Trainer.';
+ $('login').hidden=!gast;$('intro').textContent=gast?'Melde dich mit deinem Username und Passwort an.':'Wähle dein Profil und starte mit deinem Tagesprogramm.';$('team').hidden=gast;$('raus').hidden=!fb||gast;$('admin').hidden=!admin;$('seed').hidden=!planDa||TEAM.length>0;paketKnopf();if(admin)$('intro').textContent=`Angemeldet als ${trainer?'Trainer':'Admin'}. Wähle einen Spieler, um seinen Plan zu bearbeiten.`;else if(fb&&!gast)$('intro').textContent=!planDa?'Dein Profil wird geladen.':'Für dich ist noch kein Profil angelegt. Melde dich bei deinem Trainer.';
  $('filter').hidden=!admin||!TEAM.length;$('filter').innerHTML=[['','Alle'],...ROLLEN].map(([k,t])=>`<button data-r="${k}" aria-pressed="${filter===k}">${t} (${TEAM.filter(p=>!k||p.rollen.includes(k)).length})</button>`).join('');
  $('start').hidden=!!cur;$('start').scrollLeft=0;gymOffen=location.hash==='#gym'&&gymBereit();$('player').hidden=!cur||gymOffen;$('gymview').hidden=!gymOffen;
  if(cur)list();else $('team').className=TEAM.length>6?'viele':'',$('team').innerHTML=TEAM.filter(p=>!admin||!filter||p.rollen.includes(filter)).map(p=>{const m=plan(p,today).length,k=done(p,today);return `<a class="p" href="#${p.id}" ><b>${esc(p.name)}</b><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6"/></svg><span>${m?`Heute ${k} von ${m} erledigt`:felderVon(p,today).length?'Heute eingetragen':laufend(p).length?'Heute noch nichts eingetragen':'Noch keine Übungen'}<span class="bar"><i style="width:${m?k/m*100:0}%"></i></span></span></a>`}).join('');
@@ -503,7 +504,8 @@ $('zumKal').addEventListener('click',()=>{$('kal').scrollIntoView({block:'start'
 let ich=null,gast=false;
 const MAIL='@youth-program.example';
 let admin=false,planDa=false,standDa=false;
-const ADMIN='admin.00'+MAIL;
+/* Der Trainer darf bei den Spielern dasselbe wie der Admin: admin gilt auf der Seite für beide. Die Rechte prüft firestore.rules. */
+const ADMIN='admin.00'+MAIL,TRAINER='trainer.00'+MAIL,LEITUNG=[ADMIN,TRAINER];let trainer=false;
 const laufend=p=>p.uebungen.filter(u=>!u.bis||u.bis>=iso(today));
 const darf=()=>!fb||(ich&&cur&&ich===cur.id);
 const paint=()=>{if(!cur){route();return}
@@ -665,7 +667,8 @@ function verbinden(){
  const p=(nurIch?db.doc('plan/'+ich):db.collection('plan')).onSnapshot(LIVE,q=>{
   const erst=!planDa,l=[],vorher=TEAM;(nurIch?q.exists?[q]:[]:q.docs).forEach(x=>{if(/^[a-z][a-z0-9-]{1,29}$/.test(x.id))l.push(pruef(x.id,x.data()))});
   VORLAGEN=l.filter(p=>p.id.startsWith('vorlage-')&&p.uebungen.length).sort((a,b)=>a.name.localeCompare(b.name));
-  TEAM=l.filter(p=>!p.id.startsWith('vorlage-')).sort((a,b)=>a.reihe-b.reihe||a.name.localeCompare(b.name));
+  ARCHIV=l.filter(p=>p.reihe===9998).map(p=>p.id);
+  TEAM=l.filter(p=>!p.id.startsWith('vorlage-')&&p.reihe!==9998).sort((a,b)=>a.reihe-b.reihe||a.name.localeCompare(b.name));
   if(!q.metadata.fromCache){planDa=true;da()}
   if(cur&&gleich(vorher,TEAM))paint();else if(cur&&!erst&&TEAM.some(p=>p.id===cur.id)){cur=TEAM.find(p=>p.id===cur.id);list()}else route();
   punkteSpaeter();
@@ -790,7 +793,7 @@ const aendern=(id,f)=>db.runTransaction(async t=>{const d=db.doc('plan/'+id),x=a
 const gestern=()=>iso(add(new Date(),-1));
 /* Beenden statt löschen: Einträge früherer Tage bleiben erhalten */
 const beenden=(l,id)=>l.flatMap(u=>u.id!==id?[u]:u.ab&&u.ab>gestern()?[]:[{...u,bis:gestern()}]);
-async function sichern(knopf,meldung,f){knopf.disabled=true;$(meldung).textContent='';try{await f();return true}catch(e){$(meldung).textContent=/permission/.test(e.code)?admin?'Dafür fehlen die Admin-Rechte. Prüfe die Rules in Firebase.':'Das ist noch nicht freigeschaltet. Sag deinem Trainer Bescheid.':'Speichern hat nicht geklappt. Prüfe deine Verbindung.';return false}finally{knopf.disabled=false}}
+async function sichern(knopf,meldung,f){knopf.disabled=true;$(meldung).textContent='';try{await f();return true}catch(e){$(meldung).textContent=/permission/.test(e.code)?admin?'Dafür fehlen die Rechte. Prüfe die Rules in Firebase.':'Das ist noch nicht freigeschaltet. Sag deinem Trainer Bescheid.':'Speichern hat nicht geklappt. Prüfe deine Verbindung.';return false}finally{knopf.disabled=false}}
 $('felder').addEventListener('click',e=>{const b=e.target.closest('.edit,.plus');if(!b||!admin)return;b.classList.contains('plus')?formular(null,b.dataset.a):formular(cur.uebungen.find(u=>u.id===b.dataset.u))});
 $('ua').addEventListener('change',abschnitte);
 $('ux').addEventListener('click',()=>$('ud').close());$('sx').addEventListener('click',()=>$('sd').close());
@@ -823,8 +826,8 @@ $('neuSp').addEventListener('click',()=>{$('sf').reset();$('se').textContent='';
 const kennung=n=>n.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').normalize('NFD').replace(/[^a-z0-9-]/g,'');
 $('sf').addEventListener('submit',async e=>{e.preventDefault();
  const neu=[...new Set($('sn').value.split(/[\n,;]+/).map(n=>n.trim()).filter(Boolean))].map(name=>({name,id:kennung(name)}));
- const falsch=neu.filter(n=>n.name.length>30||!/^[a-z][a-z0-9-]{1,29}$/.test(n.id)||n.id==='admin').map(n=>n.name);
- const doppelt=neu.filter((n,i)=>TEAM.some(p=>p.id===n.id)||neu.findIndex(x=>x.id===n.id)<i).map(n=>n.name);
+ const falsch=neu.filter(n=>n.name.length>30||!/^[a-z][a-z0-9-]{1,29}$/.test(n.id)||['admin','trainer'].includes(n.id)).map(n=>n.name);
+ const doppelt=neu.filter((n,i)=>TEAM.some(p=>p.id===n.id)||ARCHIV.includes(n.id)||neu.findIndex(x=>x.id===n.id)<i).map(n=>n.name);
  if(!neu.length||falsch.length){$('se').textContent=`Bitte Vornamen mit 2 bis 30 Zeichen eingeben${falsch.length?`. Nicht möglich: ${falsch.join(', ')}`:''}.`;return}
  if(doppelt.length){$('se').textContent=`Schon vergeben: ${doppelt.join(', ')}. Lösche die Zeile oder häng den ersten Buchstaben des Nachnamens an.`;return}
  const [von,art]=$('sq').value.split('|'),q=TEAM.find(p=>p.id===von),h=iso(new Date()),start=Math.max(0,...TEAM.map(p=>p.reihe).filter(n=>n<999))+1;
@@ -854,10 +857,10 @@ async function start(){
  let alt=false;
  auth.onAuthStateChanged(u=>{
   stopp?.();rows={};server={};TEAM=[];eigen={};planDa=standDa=eigenDa=eigenGeht=false;mode='laden';hint='';$('ud').close();$('sd').close();$('pd').close();$('rd').close();filter='';$('admsg').textContent='';
-  /* Nur Vorname.DDWN und der Admin: ältere Konten kommen nicht mehr hinein. */
-  if(u&&u.email!==ADMIN&&!/^[a-z][a-z0-9-]*\.ddwn@/.test(u.email||'')){alt=true;auth.signOut();return}
+  /* Nur Vorname.DDWN, Admin und Trainer: ältere Konten kommen nicht mehr hinein. */
+  if(u&&!LEITUNG.includes(u.email)&&!/^[a-z][a-z0-9-]*\.ddwn@/.test(u.email||'')){alt=true;auth.signOut();return}
   trainAb?.();trainAb=trainVon=null;training={};trainDa=trainAlles=false;nachgesendet=null;$('gs').textContent='';uhrAus();$('ed').close();$('kd').close();$('vd').close();VORLAGEN=[];$('vd').close();
-  gast=!u;ich=u?(u.email||'').split('@')[0].split('.')[0]:null;admin=!!u&&u.email===ADMIN;
+  gast=!u;ich=u?(u.email||'').split('@')[0].split('.')[0]:null;admin=!!u&&LEITUNG.includes(u.email);trainer=!!u&&u.email===TRAINER;
   if(admin)paketLaden();
   if(u){$('login').reset();$('pw').type='password';$('fehler').textContent='';verbinden()}
   route();if(alt){alt=false;$('fehler').textContent='Dieser Username gilt nicht mehr. Melde dich mit Vorname.DDWN an.'}
