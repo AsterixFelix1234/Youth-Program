@@ -185,6 +185,7 @@ dialog fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:
 /* Handy: erst die Übungen, dann das Scoreboard */
 #platz:not(:has(.mini)){display:none}#platz{margin-top:40px}#platz .mini{margin-top:14px}#platz .tabs button{background:var(--k9);color:var(--ink)}#platz .tabs button[aria-pressed=true]{background:var(--k10);color:var(--k11)}#platz .sb{color:#fff}
 @media(max-width:760px){.hero .prog #count{margin-top:18px}#player .field h1{margin-top:0}#player .field .in{padding-block:20px 24px}.oben:has(#wechsel:not([hidden])){margin-bottom:18px}}
+#vd h2{margin-bottom:12px}#vd .hinweis{color:var(--soft);font-size:16px}#vd .eub{margin-top:18px}#vm{margin-top:12px}#vw label:has(:disabled){color:var(--soft)}
 /* Kalender des Admins: alle Spieler auf einen Blick */
 #kal .kopf{margin-bottom:14px}#kwer{font:inherit;font-weight:600;min-height:48px;width:100%;max-width:340px;padding:8px 12px;border:2px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
 .kmon{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px;align-items:center;margin-bottom:10px;max-width:760px}.kmon h3{margin:0;text-align:center;font:700 28px/1.1 "Barlow Condensed",Barlow,Arial,sans-serif}
@@ -206,7 +207,7 @@ dialog fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:
 <form id="login" hidden><label for="user">Username</label><input id="user" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
 <label for="pw">Passwort</label><input id="pw" name="password" type="password" autocomplete="current-password" required>
 <label class="zeig"><input type="checkbox" id="pwz"> Passwort anzeigen</label>
-<button class="btn" id="rein">Anmelden</button><p id="fehler" role="alert"></p></form><div class="admin" id="admin" hidden><button class="btn" id="zumKal">Kalender</button><button class="btn" id="neuSp">Spieler hinzufügen</button><button class="btn" id="rollen">Positionen zuordnen</button><button class="btn" id="pwadmin">Passwort ändern</button><button class="btn" id="seed" hidden>Startplan laden</button><button class="btn" id="paket" hidden></button><p id="admsg" role="status"></p></div><div class="tabs" id="filter" role="group" aria-label="Spieler filtern" hidden></div></div><div id="team"></div></main>
+<button class="btn" id="rein">Anmelden</button><p id="fehler" role="alert"></p></form><div class="admin" id="admin" hidden><button class="btn" id="zumKal">Kalender</button><button class="btn" id="neuSp">Spieler hinzufügen</button><button class="btn" id="vorl">Trainingspläne verteilen</button><button class="btn" id="rollen">Positionen zuordnen</button><button class="btn" id="pwadmin">Passwort ändern</button><button class="btn" id="seed" hidden>Startplan laden</button><button class="btn" id="paket" hidden></button><p id="admsg" role="status"></p></div><div class="tabs" id="filter" role="group" aria-label="Spieler filtern" hidden></div></div><div id="team"></div></main>
 <main id="player" hidden>
 <section class="field"><div class="in">
 <div class="oben"><a class="btn" href="#start" id="wechsel">Alle Spieler</a></div>
@@ -240,6 +241,13 @@ dialog fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:
 <p id="se" role="alert"></p><div class="reihe"><button class="btn ja" id="ss">Speichern</button><button class="btn" type="button" id="sx">Abbrechen</button></div></form></dialog>
 <dialog id="kd" aria-labelledby="kh"><form id="kf"><h2 id="kh"></h2><label for="kq">Von welchem Spieler?</label><select id="kq"></select><p id="kt"></p>
 <p id="ke" role="alert"></p><div class="reihe"><button class="btn ja" id="ks">Übernehmen</button><button class="btn" type="button" id="kx">Abbrechen</button></div></form></dialog>
+<dialog id="vd" aria-labelledby="vh"><h2 id="vh">Trainingspläne verteilen</h2><form id="vf"><label for="vq">Plan</label><select id="vq"></select><p id="vt"></p>
+<fieldset id="vw"><legend>Für wen?</legend></fieldset>
+<fieldset id="ve"><label><input type="checkbox" id="vers"> Bisherige Pläne ersetzen</label></fieldset><p class="hinweis">Ohne Haken kommt der Plan zu den bisherigen dazu. Eingetragene Gewichte und Haken bleiben immer erhalten.</p>
+<div class="reihe"><button class="btn ja" id="vs">Verteilen</button><button class="btn" type="button" id="vl">Plan löschen</button></div></form>
+<p id="vm" role="alert"></p>
+<form id="vn" class="eub"><h3>Neuen Plan speichern</h3><p class="hinweis">Übernimmt Gym und Baseballtraining eines Spielers als Vorlage, ohne die Gewichte.</p><label for="vp">Von welchem Spieler?</label><select id="vp"></select><label for="vb">Name des Plans</label><input id="vb" maxlength="40" autocomplete="off" required><div class="reihe"><button class="btn" id="vo">Als Plan speichern</button></div></form>
+<div class="reihe"><button class="btn" type="button" id="vx">Schließen</button></div></dialog>
 <dialog id="rd" aria-labelledby="rh"><form id="rf"><h2 id="rh">Positionen zuordnen</h2><table id="rt"><thead><tr><th scope="col">Spieler</th><th scope="col">Position Player</th><th scope="col">Pitcher</th></tr></thead><tbody></tbody></table>
 <p id="re" role="alert"></p><div class="reihe"><button class="btn ja" id="rs">Speichern</button><button class="btn" type="button" id="rx">Abbrechen</button></div></form></dialog>
 <dialog id="pd" aria-labelledby="pt"><form id="pf"><h2 id="pt">Passwort ändern</h2><input id="pu" name="username" autocomplete="username" hidden>
@@ -264,6 +272,7 @@ dialog fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:
 /* Ein Spieler kann beides sein. Ohne Zuordnung zählt er zu beiden Gruppen. */
 const ROLLEN=[['position','Position Player'],['pitcher','Pitcher']];let filter='';
 const FELDER=[['stretching','Stretching'],['gym','Gym'],['baseball','Baseballtraining']];
+let VORLAGEN=[]; /* Trainingspläne zum Verteilen, plan/vorlage-… , sieht nur der Admin */
 let TEAM=[]; /* kommt nach der Anmeldung aus der Datenbank (plan/…) */
 const $=i=>document.getElementById(i),KEY='uebungsplan-v2';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -655,7 +664,8 @@ function verbinden(){
  const nurIch=fb&&!admin;
  const p=(nurIch?db.doc('plan/'+ich):db.collection('plan')).onSnapshot(LIVE,q=>{
   const erst=!planDa,l=[],vorher=TEAM;(nurIch?q.exists?[q]:[]:q.docs).forEach(x=>{if(/^[a-z][a-z0-9-]{1,29}$/.test(x.id))l.push(pruef(x.id,x.data()))});
-  TEAM=l.sort((a,b)=>a.reihe-b.reihe||a.name.localeCompare(b.name));
+  VORLAGEN=l.filter(p=>p.id.startsWith('vorlage-')&&p.uebungen.length).sort((a,b)=>a.name.localeCompare(b.name));
+  TEAM=l.filter(p=>!p.id.startsWith('vorlage-')).sort((a,b)=>a.reihe-b.reihe||a.name.localeCompare(b.name));
   if(!q.metadata.fromCache){planDa=true;da()}
   if(cur&&gleich(vorher,TEAM))paint();else if(cur&&!erst&&TEAM.some(p=>p.id===cur.id)){cur=TEAM.find(p=>p.id===cur.id);list()}else route();
   punkteSpaeter();
@@ -681,7 +691,7 @@ function verbinden(){
    const d={};q.docs.forEach(x=>{const v=x.data();if(x.id===v.spieler+'_'+v.monat)d[x.id]=v.tage||{}});
    standDocs=d;if(!q.metadata.fromCache)punkteDa=true;board();punkteSpaeter()},ohne));
   ab.push(db.doc('liste/namen').onSnapshot(LIVE,q=>{
-   const v=q.exists?q.data().namen||{}:{};namen={};for(const k in v)if(/^[a-z][a-z0-9-]{1,29}$/.test(k))namen[k]=text(v[k],40)||k;
+   const v=q.exists?q.data().namen||{}:{};namen={};for(const k in v)if(/^[a-z][a-z0-9-]{1,29}$/.test(k)&&!k.startsWith('vorlage-'))namen[k]=text(v[k],40)||k;
    if(!q.metadata.fromCache)namenDa=true;board();punkteSpaeter()},ohne))}
  stopp=()=>{clearTimeout(slow);clearTimeout(punkteUhr);ab.forEach(x=>x());namen={};standDocs={};punkteDa=namenDa=false;stopp=null};
 }
@@ -745,6 +755,30 @@ $('rollen').addEventListener('click',()=>{$('re').textContent='';$('rt').tBodies
 $('rx').addEventListener('click',()=>$('rd').close());
 $('rf').addEventListener('submit',async e=>{e.preventDefault();
  if(await sichern($('rs'),'re',()=>{const b=db.batch();TEAM.forEach(p=>{const k=[...$('rt').querySelectorAll(`input[data-p="${p.id}"]`)];if(k.length)b.update(db.doc('plan/'+p.id),{rollen:k.filter(x=>x.checked).map(x=>x.value)})});return b.commit()})){$('rd').close();$('admsg').textContent='Positionen gespeichert.'}});
+/* ===== Trainingspläne verteilen: Vorlagen aus Gym und Baseballtraining ===== */
+const vKey=u=>[u.art,u.name.trim().toLowerCase(),u.einheit||'',u.art==='baseball'?u.gruppe||'':''].join('|');
+const vFehlt=(l,v)=>{const da=laufend({uebungen:l}).map(vKey);return v.uebungen.filter(u=>!da.includes(vKey(u)))};
+const vInhalt=l=>{const e=einheiten(l),b=l.filter(u=>u.art==='baseball').length,g=l.length-b;return[g?`${g} Gym-Übungen${e.length?` in ${e.length} ${e.length===1?'Plan':'Plänen'}: ${e.join(', ')}`:''}`:'',b?`${b} Übungen im Baseballtraining`:''].filter(Boolean).join('. ')+'.'};
+let vSicher=false;
+function vZeigen(id){
+ const v=VORLAGEN.find(x=>x.id===(id??$('vq').value))||VORLAGEN[0];vSicher=false;$('vl').textContent='Plan löschen';$('vf').hidden=!v;
+ $('vq').innerHTML=VORLAGEN.map(x=>`<option value="${x.id}" ${x===v?'selected':''}>${esc(x.name)}</option>`).join('');$('vers').checked=false;
+ if(v){$('vt').textContent=vInhalt(v.uebungen);
+  $('vw').innerHTML='<legend>Für wen?</legend>'+TEAM.map(p=>{const da=!vFehlt(p.uebungen,v).length;return `<label><input type="checkbox" value="${p.id}" ${da?'disabled':''}> ${esc(p.name)}${da?' (hat ihn schon)':''}</label>`}).join('')}
+ $('vp').innerHTML=TEAM.filter(p=>laufend(p).some(u=>u.art!=='stretching')).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}
+$('vorl').addEventListener('click',()=>{$('vm').textContent='';$('vb').value='';vZeigen();$('vd').showModal()});
+$('vx').addEventListener('click',()=>$('vd').close());$('vq').addEventListener('change',()=>{$('vm').textContent='';vZeigen()});
+$('vf').addEventListener('submit',async e=>{e.preventDefault();const v=VORLAGEN.find(x=>x.id===$('vq').value),ids=gewaehlt('vw'),neu=$('vers').checked,h=iso(new Date());if(!v)return;if(!ids.length){$('vm').textContent='Wähle mindestens einen Spieler aus.';return}
+ const arten=new Set(v.uebungen.map(u=>u.art)),soll=v.uebungen.map(vKey);
+ if(await sichern($('vs'),'vm',()=>db.runTransaction(async t=>{const d=ids.map(i=>db.doc('plan/'+i)),x=[];for(const y of d)x.push(await t.get(y));if(x.some(y=>!y.exists))throw Error('weg');
+  x.forEach((y,i)=>{const w=y.data();let l=w.uebungen||[];if(neu)for(const u of laufend({uebungen:l}))if(arten.has(u.art)&&!soll.includes(vKey(u)))l=beenden(l,u.id);
+   t.set(d[i],{...w,uebungen:[...l,...vFehlt(l,v).map(({bis,...u})=>({...u,id:l.some(z=>z.id===u.id)?neueId():u.id,ab:h}))]})})}))){
+  const n=ids.map(i=>TEAM.find(p=>p.id===i)?.name||i);vZeigen(v.id);$('vm').textContent=`${v.name} ist eingetragen bei ${n.join(', ')}.`}});
+$('vl').addEventListener('click',async()=>{const v=VORLAGEN.find(x=>x.id===$('vq').value);if(!v)return;if(!vSicher){vSicher=true;$('vl').textContent='Wirklich löschen?';$('vm').textContent='Gelöscht wird nur die Vorlage. Spieler, die den Plan haben, behalten ihn.';return}
+ if(await sichern($('vl'),'vm',()=>db.doc('plan/'+v.id).set({name:v.name,reihe:9999,uebungen:[]}))){VORLAGEN=VORLAGEN.filter(x=>x.id!==v.id);vZeigen();$('vm').textContent=v.name+' ist gelöscht.'}});
+$('vn').addEventListener('submit',async e=>{e.preventDefault();const p=TEAM.find(x=>x.id===$('vp').value),name=$('vb').value.trim();if(!p||!name)return;if(VORLAGEN.some(x=>x.name.toLowerCase()===name.toLowerCase())){$('vm').textContent='Einen Plan mit diesem Namen gibt es schon.';return}
+ const id='vorlage-'+Date.now().toString(36),l=laufend(p).filter(u=>u.art!=='stretching').map(({ab,bis,...u})=>u);
+ if(await sichern($('vo'),'vm',()=>db.doc('plan/'+id).set({name,reihe:9999,uebungen:l}))){if(!VORLAGEN.some(x=>x.id===id))VORLAGEN=[...VORLAGEN,{id,name,uebungen:l}];$('vb').value='';vZeigen(id);$('vm').textContent=name+' ist gespeichert und kann verteilt werden.'}});
 let edit=null;
 const abschnitte=()=>{const a=$('ua').value;$('uo').placeholder=a==='baseball'?'Arm Care':'Unterkörper: Supersatz, 1 Durchgang';$('ugl').innerHTML=[...new Set([...(a==='baseball'?BASEBALL:[]),...TEAM.flatMap(laufend).filter(x=>x.art===a).map(x=>x.gruppe).filter(Boolean)])].map(g=>`<option value="${esc(g)}">`).join('')};
 function formular(u,art){
@@ -822,7 +856,7 @@ async function start(){
   stopp?.();rows={};server={};TEAM=[];eigen={};planDa=standDa=eigenDa=eigenGeht=false;mode='laden';hint='';$('ud').close();$('sd').close();$('pd').close();$('rd').close();filter='';$('admsg').textContent='';
   /* Nur Vorname.DDWN und der Admin: ältere Konten kommen nicht mehr hinein. */
   if(u&&u.email!==ADMIN&&!/^[a-z][a-z0-9-]*\.ddwn@/.test(u.email||'')){alt=true;auth.signOut();return}
-  trainAb?.();trainAb=trainVon=null;training={};trainDa=trainAlles=false;nachgesendet=null;$('gs').textContent='';uhrAus();$('ed').close();$('kd').close();
+  trainAb?.();trainAb=trainVon=null;training={};trainDa=trainAlles=false;nachgesendet=null;$('gs').textContent='';uhrAus();$('ed').close();$('kd').close();$('vd').close();VORLAGEN=[];$('vd').close();
   gast=!u;ich=u?(u.email||'').split('@')[0].split('.')[0]:null;admin=!!u&&u.email===ADMIN;
   if(admin)paketLaden();
   if(u){$('login').reset();$('pw').type='password';$('fehler').textContent='';verbinden()}
