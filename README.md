@@ -5,6 +5,8 @@
 - `index.html`: die ganze Seite. Feste Wochentage gibt es nicht, jeder Spieler trägt selbst ein, was er an einem Tag macht. Spieler und Übungen liegen in der Datenbank und werden als Admin oder Trainer auf der Seite bearbeitet.
 - Für Admin und Trainer zeigt sie zusätzlich die Gym-Woche, den Fortschritt pro Spieler und gespeicherte Trainingspläne. Eine Änderung am gespeicherten Plan gilt gleich bei allen Spielern, die ihn haben.
 - Spieler wählen jeden Monat ein Wochenziel fürs Gym. Es steht in `training` beim Ersten des Monats als `ziel`.
+- „Felix Übungen“: die 12 Stretching-Übungen aus `paket.json`. Der Plan wird einmal automatisch als gespeicherter Plan angelegt, danach gilt nur noch die Fassung in der Datenbank. Der Name eines Stretching-Plans steht bei jeder Übung im Feld `plan`.
+- Kalender für Admin und Trainer: Gym-Woche, Stretching-Woche (wer hat sein Stretching gemacht?) und Monat.
 - Testing: Admin und Trainer starten einen Testing-Tag, wählen die Anwesenden und tragen die Ergebnisse ein. Zu den zehn festen Tests können sie eigene ergänzen. Alle Spieler sehen alle Ergebnisse, ändern können sie nichts. Ein Dokument pro Testing in `testing`.
 - Aufbau: Es ist immer nur ein Bereich sichtbar, gewählt über das Menü (Handy: Knopf links oben, Computer: Leiste oben). Spieler: Heute, Kalender, Scoreboard, Testing. Admin und Trainer: Start, Spieler, Kalender, Testing, Mehr. Zuständig ist `bereichMalen` in `index.html`.
 - `sw.js`: speichert Bibliotheken, Schriften und Bilder auf dem Gerät, damit die App schneller startet. Änderungen an der Seite selbst kommen sofort an.

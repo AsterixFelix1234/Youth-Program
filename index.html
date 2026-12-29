@@ -287,18 +287,18 @@ dialog fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:
 </section>
 </main>
 <main id="gymview" hidden><div class="gbar"><div><button type="button" class="btn" id="gz">Zurück</button><h1 id="gt" tabindex="-1"></h1><p><span id="gn"></span><span id="gs" role="status"></span></p><div class="bar"><i id="gb"></i></div></div></div><div id="gym"></div><div id="uhr" hidden><div><div class="uz"><span id="uhrt">Pause</span><b id="uhrz" role="timer"></b></div><button type="button" id="uhrm" aria-label="15 Sekunden weniger">−15</button><button type="button" id="uhrp" aria-label="15 Sekunden mehr">+15</button><button type="button" id="uhrs">Starten</button><label><input type="checkbox" id="uhra"> Nach jeder Runde automatisch starten</label><span id="uhrl" class="nurton" role="status"></span></div></div></main>
-<div class="unter weg" id="ansicht"><div class="tabs" role="group" aria-label="Ansicht"><button type="button" data-k="wo">Gym-Woche</button><button type="button" data-k="kal">Monat</button></div></div>
+<div class="unter weg" id="ansicht"><div class="tabs" role="group" aria-label="Ansicht"><button type="button" data-k="wo">Gym-Woche</button><button type="button" data-k="st">Stretching</button><button type="button" data-k="kal">Monat</button></div></div>
 <section id="wo" class="in" hidden><h2 id="wot" tabindex="-1">Wer war im Gym?</h2>
 <div class="kmon"><button type="button" id="wv" aria-label="Vorige Woche"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2 10l8 8"/></svg></button><h3 id="wmt" aria-live="polite"></h3><button type="button" id="wn" aria-label="Nächste Woche"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg></button></div>
 <p id="wz"></p><ul id="wol"></ul>
-<div class="legende"><span><i class="wbox ja"></i>Im Gym</span><span id="wleg"><i class="wbox halb"></i>Sätze eingetragen, aber nicht abgehakt. Zählt hier mit, im Scoreboard nicht.</span></div></section>
+<div class="legende"><span><i class="wbox ja"></i><span id="wlj"></span></span><span id="wleg"><i class="wbox halb"></i><span id="wlh"></span></span></div></section>
 <section id="kal" class="in" hidden><div class="kopf"><h2 id="kalt" tabindex="-1">Kalender</h2><select id="kwer" aria-label="Spieler im Kalender"></select></div>
 <div class="kmon"><button type="button" id="kv" aria-label="Voriger Monat"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2 10l8 8"/></svg></button><h3 id="kmt" aria-live="polite"></h3><button type="button" id="kn" aria-label="Nächster Monat"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg></button></div>
 <div id="kgrid"></div><div class="legende"><span id="kzahl"><b>3</b>Anzahl der Spieler</span><span><i class="dot gym"></i>Gym</span><span><i class="dot stretching"></i>Stretching</span><span><i class="dot baseball"></i>Baseballtraining</span></div>
 <div id="ktag"></div></section>
 <section id="tst" class="in" hidden><h2 id="tsh" tabindex="-1">Testing</h2><div class="tsw" id="tswahl"><label>Spieler<select id="tsp"></select></label><label>Testing<select id="tsd"></select></label></div>
 <div id="tserg"></div><div id="tsdab"></div><div class="reihe" id="tstun" hidden><button type="button" class="btn ja" id="tsneu">Testing-Tag starten</button><button type="button" class="btn" id="tsaend">Testing bearbeiten</button></div><p id="tsmsg" role="status"></p></section>
-<section id="mehr" class="in weg"><h2>Mehr</h2><div id="admin" hidden><a class="zeile" href="#_scoreboard">Scoreboard</a><button class="zeile" id="vorl">Trainingspläne</button><button class="zeile" id="rollen">Positionen zuordnen</button><button class="zeile" id="neuSp">Spieler hinzufügen</button><button class="zeile" id="pwadmin">Passwort ändern</button><button class="zeile" id="seed" hidden>Startplan laden</button><button class="zeile" id="paket" hidden></button><p id="admsg" role="status"></p></div></section>
+<section id="mehr" class="in weg"><h2>Mehr</h2><div id="admin" hidden><a class="zeile" href="#_scoreboard">Scoreboard</a><button class="zeile" id="vorl">Trainingspläne</button><button class="zeile" id="rollen">Positionen zuordnen</button><button class="zeile" id="neuSp">Spieler hinzufügen</button><button class="zeile" id="pwadmin">Passwort ändern</button><button class="zeile" id="seed" hidden>Startplan laden</button><p id="admsg" role="status"></p></div></section>
 <section id="board"><div class="in"><h2>Scoreboard</h2><div id="boards"></div><p id="state" role="status"></p></div></section>
 <dialog id="ud" aria-labelledby="ut"><form id="uf"><h2 id="ut"></h2>
 <label for="un">Übung</label><input id="un" maxlength="80" required>
@@ -317,7 +317,7 @@ dialog fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:
 <dialog id="vd" aria-labelledby="vh"><h2 id="vh">Trainingspläne</h2><form id="vf"><label for="vq">Plan</label><select id="vq"></select><p id="vt"></p><div class="reihe"><button class="btn" type="button" id="vbe">Plan bearbeiten</button></div>
 <fieldset id="vw"><legend>Für wen?</legend></fieldset>
 <label for="vab">Gilt ab</label><input type="date" id="vab" required>
-<fieldset id="ve"><label><input type="checkbox" id="vers"> Bisherige Pläne ersetzen</label></fieldset><p class="hinweis">Mit Haken enden die bisherigen Pläne am Tag vor dem Start. Ohne Haken kommt der Plan dazu. Eingetragene Gewichte und Haken bleiben immer erhalten.</p>
+<fieldset id="ve"><label><input type="checkbox" id="vers"> <span id="verst"></span></label></fieldset><p class="hinweis" id="versh"></p>
 <div class="reihe"><button class="btn ja" id="vs">Verteilen</button><button class="btn" type="button" id="vl">Plan löschen</button></div></form>
 <p id="vm" role="alert"></p>
 <form id="vn" class="eub"><h3>Neuen Plan speichern</h3><p class="hinweis">Übernimmt Gym und Baseballtraining eines Spielers als Vorlage, ohne die Gewichte.</p><label for="vp">Von welchem Spieler?</label><select id="vp"></select><label for="vb">Name des Plans</label><input id="vb" maxlength="40" autocomplete="off" required><div class="reihe"><button class="btn" id="vo">Als Plan speichern</button></div></form>
@@ -361,11 +361,15 @@ dialog fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:
 <script src="firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
 <script>{
-/* Eine Übung: {id, art: 'stretching'|'gym'|'baseball', name, menge, info, ab?, bis?, gruppe?, einheit?}
+/* Eine Übung: {id, art: 'stretching'|'gym'|'baseball', name, menge, info, ab?, bis?, gruppe?, einheit?, plan?}
+   plan: Name des Stretching-Plans, zum Beispiel "Felix Übungen". Nur Überschrift, ausgewählt werden muss er nicht.
    einheit: Name des Gym-Plans, zum Beispiel "Upper Body 1". Gibt es mehrere, wählt der Spieler für jeden Tag einen aus.
    Feste Wochentage gibt es nicht, ein altes Feld tage wird nicht mehr beachtet. ab / bis: erster / letzter Tag. Beendete Übungen bleiben gespeichert, damit alte Einträge ihren Namen behalten. */
 /* Bis zu drei Positionen pro Spieler. Der frühere Eintrag 'position' war keine genaue Position, wer ihn hat, gilt als noch nicht zugeordnet. */
 const ROLLEN=[['pitcher','Pitcher','P'],['infield','Infield','IF'],['outfield','Outfield','OF'],['catcher','Catcher','C'],['utility','Utility','UTL']],MAXROLLEN=3,rollenKurz=p=>ROLLEN.filter(x=>p?.rollen.includes(x[0])).map(x=>x[2]).join('/');let filter='';
+/* Die 12 Stretching-Übungen aus paket.json (Kennung stretch1-…) heißen "Felix Übungen", auch wenn beim Spieler noch kein Name gespeichert ist */
+const FELIX='Felix Übungen',FELIXID='vorlage-felix-uebungen',benannt=u=>u.art==='stretching'&&!u.plan&&/^stretch1-/.test(u.id)?{...u,plan:FELIX}:u;
+const mitPlan=(l,name)=>l.map(u=>u.art==='stretching'?{...u,plan:name}:u),plaeneVon=l=>[...new Set(l.map(u=>u.plan).filter(Boolean))];
 const FELDER=[['stretching','Stretching'],['gym','Gym'],['baseball','Baseballtraining']];
 let ARCHIV=[]; /* Kennungen mit reihe 9998: nicht mehr als Spieler angezeigt, alle Einträge bleiben in der Datenbank */
 let VORLAGEN=[]; /* Trainingspläne zum Verteilen, plan/vorlage-… , sieht nur der Admin */
@@ -513,8 +517,8 @@ function draw(){
  $('name').textContent=cur.name;$('date').textContent=(isT?'Heute, ':'')+long(day);
  $('count').textContent=l.length?(zk?(l.length===1?'1 Übung geplant':l.length+' Übungen geplant'):`${n} von ${l.length} erledigt`):offenGym?'Gym-Plan wählen':fe.length?(zk?'Training geplant':eg.length?'Eigenes Training':fe.map(a=>FELDER.find(x=>x[0]===a)[1]).join(', ')):zk?'Noch nichts geplant':isT&&darf()?'Was machst du heute?':'Nichts eingetragen';
  $('cheer').textContent=offenGym&&n===l.length?(darf()?'Öffne Gym und wähle deinen Plan.':'Noch kein Gym-Plan gewählt.'):!l.length?(eg.length?`Eigene Übungen: ${eg.length} von ${eigenSoll(cur,day).length} erledigt.`:fe.length?'':darf()&&!admin?(zk?'Du kannst unten schon etwas einplanen.':'Wähle unten Stretching, Gym oder Baseballtraining.'):''):zk?'':f===1?'Alles erledigt.':n?`Noch ${l.length-n} offen.`:'Noch nichts abgehakt.';
- {const h=rows[key(cur,day)]||[],w=wahl(cur,day),ez=eigene(cur,day);FELDER.forEach(([a])=>{const x=l.filter(u=>u.art===a),k=x.filter(u=>h.includes(u.id)).length,b=$('f-'+a),da=alle(cur,day).filter(u=>u.art===a),ek=eg.filter(u=>u.art===a).length,es=eigenSoll(cur,day).filter(u=>u.art===a).length,zahl=da.length+ez.filter(u=>u.art===a).length;
-  b.querySelector('.z').textContent=[x.length?(a==='gym'&&w?w+': ':'')+(zk?`${x.length} Übungen geplant`:`${k} von ${x.length} erledigt`):fe.includes(a)?(a==='gym'&&offenGym?'Plan auswählen':ek?'':zk?'Geplant':'Eingetragen'):a==='gym'?(einheiten(da).length?'Plan auswählen':da.length?`${da.length} Übungen`:'Noch kein Plan'):zahl?(zahl===1?'1 Übung':zahl+' Übungen')+' zur Auswahl':'Übungen eintragen',ek?`eigene: ${ek} von ${es} erledigt`:''].filter(Boolean).join(', ').replace(/^e/,'E');
+ {const h=rows[key(cur,day)]||[],w=wahl(cur,day),ez=eigene(cur,day);FELDER.forEach(([a])=>{const x=l.filter(u=>u.art===a),k=x.filter(u=>h.includes(u.id)).length,b=$('f-'+a),da=alle(cur,day).filter(u=>u.art===a),ek=eg.filter(u=>u.art===a).length,es=eigenSoll(cur,day).filter(u=>u.art===a).length,zahl=da.length+ez.filter(u=>u.art===a).length,pn=a==='stretching'?plaeneVon(da):[],vorn=a==='gym'&&w?w+': ':pn.length===1?pn[0]+': ':'';
+  b.querySelector('.z').textContent=[x.length?vorn+(zk?`${x.length} Übungen geplant`:`${k} von ${x.length} erledigt`):fe.includes(a)?(a==='gym'&&offenGym?'Plan auswählen':ek?'':zk?'Geplant':'Eingetragen'):a==='gym'?(einheiten(da).length?'Plan auswählen':da.length?`${da.length} Übungen`:'Noch kein Plan'):zahl?vorn+(zahl===1?'1 Übung':zahl+' Übungen')+' zur Auswahl':'Übungen eintragen',ek?`eigene: ${ek} von ${es} erledigt`:''].filter(Boolean).join(', ').replace(/^e/,'E');
   b.classList.toggle('voll',!zk&&!(a==='gym'&&offenGym)&&(x.length?k===x.length:ek>0&&ek===es));b.querySelector('.bar i').style.width=(x.length?k/x.length*100:ek?ek/es*100:0)+'%'})}
  $('seg').className=fertig(cur,day)?'voll':'';$('seg').innerHTML=l.map((u,i)=>`<i class="${i<n?'on':''}"></i>`).join('');
  $('week').innerHTML=[0,1,2,3,4,5,6].map(i=>{const d=add(week(kw)[0],i),m=plan(cur,d).length,k=done(cur,d),z=iso(d)>iso(today),g=felderVon(cur,d),e=eigenHaken(cur,d).length,ok=fertig(cur,d);
@@ -587,7 +591,7 @@ function wahlHtml(){
  return `<div class="wahl"><p>${zk?'Welchen Plan willst du an diesem Tag machen? Du kannst dich später noch umentscheiden.':w?'Welchen Plan machst du stattdessen? Haken vom bisherigen Plan werden entfernt, eingetragene Gewichte bleiben gespeichert.':'Welchen Plan machst du?'}</p>${einheiten(l).map(e=>{const x=l.filter(u=>u.einheit===e),h=x.filter(u=>/top-?set/i.test(u.info)).map(u=>u.name),z=Object.keys(training).filter(k=>k.startsWith(cur.id+'_')&&training[k].plan===e&&k.slice(-10)<iso(day)).sort().pop();
   return `<button type="button" class="pw" data-e="${esc(e)}" ${zk?`aria-pressed="${e===w}"`:''} ${ich?'':'disabled'}><b>${esc(e)}</b>${h.length?`<span>${esc(h.join(' und '))}</span>`:''}<small>${x.length} Übungen, ${x.reduce((n,u)=>n+satzAnz(cur,u,day),0)} Sätze${zk&&e===w?'. Eingeplant':z?'. Zuletzt am '+datum(z.slice(-10)):''}</small></button>`}).join('')}</div>`}
 /* Pfeile zum Verschieben. Verschoben wird innerhalb von Feld, Gym-Plan und Abschnitt. */
-const block=u=>[u.art,u.einheit||'',u.gruppe||''].join('|');
+const block=u=>[u.art,u.einheit||u.plan||'',u.gruppe||''].join('|');
 const nachbar=(l,id,n)=>{const u=l.find(x=>x.id===id),b=u?l.filter(x=>block(x)===block(u)):[];return b[b.findIndex(x=>x.id===id)+n]};
 const tausche=(l,a,b)=>{const i=l.findIndex(x=>x.id===a),j=l.findIndex(x=>x.id===b);if(i<0||j<0)return l;const r=[...l];[r[i],r[j]]=[r[j],r[i]];return r};
 const pfeile=(l,u)=>[[-1,'hoch','nach oben','M2 11l8-8 8 8'],[1,'runter','nach unten','M2 3l8 8 8-8']].map(([n,k,t,d])=>`<button type="button" class="btn ${k}" data-u="${esc(u.id)}" data-n="${n}" ${nachbar(l,u.id,n)?'':'disabled'} aria-label="${esc(u.name)} ${t}"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="${d}"/></svg></button>`).join('');
@@ -595,7 +599,7 @@ const gilt=u=>{const h=iso(today),t=[u.ab>h?'ab '+datum(u.ab):'',u.bis?'bis '+da
 let zurueck=null;
 const pfeilFokus=ziel=>{if(!zurueck)return;const x=[...$(ziel).querySelectorAll('.hoch,.runter')].filter(b=>b.dataset.u===zurueck[0]),b=x.find(b=>b.dataset.n===zurueck[1]&&!b.disabled)||x.find(b=>!b.disabled);zurueck=null;b?.focus({preventScroll:true})};
 /* Übungen eines Felds, nach Gym-Plan getrennt */
-const nachEinheit=(l,f)=>gruppiert(l.filter(u=>!u.einheit),f)+einheiten(l).map(e=>`<li class="ein"><div><h3>${esc(e)}</h3></div></li>`+gruppiert(l.filter(u=>u.einheit===e),f)).join('');
+const nachEinheit=(l,f)=>{const n=u=>u.einheit||u.plan;return gruppiert(l.filter(u=>!n(u)),f)+[...new Set(l.map(n).filter(Boolean))].map(e=>`<li class="ein"><div><h3>${esc(e)}</h3></div></li>`+gruppiert(l.filter(u=>n(u)===e),f)).join('')};
 function eigenHtml(a,haken){
  const l=E(cur).plaene.filter(q=>q.art===a),kopf=t=>`<li class="gr"><h3>Eigene Übungen${admin?' von '+esc(cur.name):''}</h3><p>${t}</p></li>`;
  if(admin){const x=l.filter(q=>eigenLauf(q).length);return x.length?`<ul class="list">${kopf('Selbst angelegt.')}${x.map(q=>(q.name?`<li class="ein"><div><h3>${esc(q.name)}</h3></div></li>`:'')+eigenLauf(q).map(u=>`<li class="adm"><div><b>${esc(u.name)}</b><i>${esc(u.menge)}</i><small>${esc(u.info)}</small></div></li>`).join('')).join('')}</ul>`:''}
@@ -686,12 +690,12 @@ function heimMalen(){
  if(!planDa||TEAM.length&&(!standDa||!trainDa))h+=hint?'':'<p>Wird geladen.</p>';
  else if(!TEAM.length)h+='<p>Es gibt noch keine Spieler. Unter „Mehr“ kannst du sie hinzufügen.</p>';
  else{
-  const l=TEAM.map(p=>({p,n:gymTage(p,0).filter(Boolean).length,z:zielWoche(p,0)})),hier=TEAM.filter(p=>imGym(p,today)),mit=l.filter(x=>x.z),f=l.filter(x=>!x.n),war=l.length-f.length,c=table(...week(0)).filter(x=>x.platz===1);
-  h+=`<div class="kacheln">${kachel('kalender','Heute im Gym',`${hier.length} von ${TEAM.length}`,hier.length?hier.slice(0,3).map(p=>esc(p.name)).join(', ')+(hier.length>3?` und noch ${hier.length-3}`:''):'Noch niemand','','monat')}${kachel('kalender','Ziel erreicht',mit.length?`${mit.filter(x=>x.n>=x.z).length} von ${mit.length}`:'Noch offen',`${war} Spieler ${war===1?'war':'waren'} diese Woche im Gym`,'','woche')}${kachel('scoreboard','Champion',c.length>1?`${c.length} gleichauf`:c.length?esc(c[0].name):'Noch offen',c.length?`diese Woche, ${inKg(c[0].punkte).replace(' ','\u00a0')}`:'diese Woche')}${testKachel()}</div>`;
+  const l=TEAM.map(p=>({p,n:gymTage(p,0).filter(Boolean).length,z:zielWoche(p,0)})),hier=TEAM.filter(p=>imGym(p,today)),dehn=TEAM.filter(p=>imStretch(p,today)),wer=(l,leer)=>l.length?l.slice(0,3).map(p=>esc(p.name)).join(', ')+(l.length>3?` und noch ${l.length-3}`:''):leer,mit=l.filter(x=>x.z),f=l.filter(x=>!x.n),war=l.length-f.length,c=table(...week(0)).filter(x=>x.platz===1);
+  h+=`<div class="kacheln">${kachel('kalender','Heute im Gym',`${hier.length} von ${TEAM.length}`,wer(hier,'Noch niemand'),'','monat')}${kachel('kalender','Heute Stretching',`${dehn.length} von ${TEAM.length}`,wer(dehn,'Noch niemand'),'','dehnen')}${kachel('kalender','Ziel erreicht',mit.length?`${mit.filter(x=>x.n>=x.z).length} von ${mit.length}`:'Noch offen',`${war} Spieler ${war===1?'war':'waren'} diese Woche im Gym`,'','woche')}${kachel('scoreboard','Champion',c.length>1?`${c.length} gleichauf`:c.length?esc(c[0].name):'Noch offen',c.length?`diese Woche, ${inKg(c[0].punkte).replace(' ','\u00a0')}`:'diese Woche')}${testKachel()}</div>`;
   if(f.length)h+=`<h3>Diese Woche noch nicht im Gym</h3><ul class="fehlt">${f.slice(0,6).map(x=>`<li><a href="#${x.p.id}"><b>${esc(x.p.name)}</b><span>${x.z?`Ziel ${x.z}-mal`:'Noch kein Ziel'}</span></a></li>`).join('')}${f.length>6?`<li><a class="woche" href="#_kalender"><span>Alle ${f.length} in der Gym-Woche ansehen</span></a></li>`:''}</ul>`}
  if(heimStand!==h){heimStand=h;$('heim').innerHTML=h}}
 let heimStand='';
-$('heim').addEventListener('click',e=>{const k=e.target.closest('.monat,.woche');if(!k)return;ansicht=k.classList.contains('monat')?'kal':'wo';if(ansicht==='kal'){kalMonat=kalTag=iso(today);kalMonat=kalMonat.slice(0,7);kalWer=''}else woNr=0});
+$('heim').addEventListener('click',e=>{const k=e.target.closest('.monat,.woche,.dehnen');if(!k)return;ansicht=k.classList.contains('monat')?'kal':k.classList.contains('dehnen')?'st':'wo';if(ansicht==='kal'){kalMonat=kalTag=iso(today);kalMonat=kalMonat.slice(0,7);kalWer=''}else woNr=0});
 $('profil').addEventListener('click',e=>{const u=e.target.closest('button');if(!u)return;profil=u.dataset.u;bereichMalen()});
 $('ansicht').addEventListener('click',e=>{const k=e.target.closest('button');if(!k)return;ansicht=k.dataset.k;bereichMalen();kalender()});
 /* „Heute“ führt immer zum heutigen Tag, auch wenn gerade ein anderer offen ist */
@@ -700,7 +704,7 @@ function route(tag){
  today=new Date();day=tag||today;offen=null;kw=0;neuWahl=false;const vorher=cur?.id;cur=gast?null:TEAM.find(p=>fb&&!admin?p.id===ich:'#'+p.id===location.hash)||null; /* Spieler landen immer im eigenen Profil */
  if(cur?.id!==vorher){testWer='';profil='fort'}
  $('pwich').hidden=!fb||gast||!cur||cur.id!==ich;$('wechsel').hidden=!!fb&&!admin;$('wechsel').href=admin?'#_spieler':'#start';$('titel').innerHTML=admin?'Spieler':'Youth Program <em>Diving Ducks</em>';$('wechsel').textContent=admin?'Alle Spieler':'Profil wechseln';
- $('login').hidden=!gast;$('intro').textContent=gast?'Melde dich mit deinem Username und Passwort an.':'Wähle dein Profil und starte mit deinem Tagesprogramm.';$('team').hidden=gast;$('raus').hidden=!fb||gast;$('admin').hidden=!admin;$('seed').hidden=!planDa||TEAM.length>0;paketKnopf();if(admin)$('intro').textContent='Tippe auf einen Spieler, um Fortschritt und Plan zu sehen.';else if(fb&&!gast)$('intro').textContent=!planDa?'Dein Profil wird geladen.':'Für dich ist noch kein Profil angelegt. Melde dich bei deinem Trainer.';
+ $('login').hidden=!gast;$('intro').textContent=gast?'Melde dich mit deinem Username und Passwort an.':'Wähle dein Profil und starte mit deinem Tagesprogramm.';$('team').hidden=gast;$('raus').hidden=!fb||gast;$('admin').hidden=!admin;$('seed').hidden=!planDa||TEAM.length>0;if(admin)$('intro').textContent='Tippe auf einen Spieler, um Fortschritt und Plan zu sehen.';else if(fb&&!gast)$('intro').textContent=!planDa?'Dein Profil wird geladen.':'Für dich ist noch kein Profil angelegt. Melde dich bei deinem Trainer.';
  $('filter').hidden=!admin||!TEAM.length;$('filter').innerHTML=[['','Alle'],...ROLLEN].map(([k,t])=>`<button data-r="${k}" aria-pressed="${filter===k}">${t} (${TEAM.filter(p=>!k||p.rollen.includes(k)).length})</button>`).join('');
  $('start').hidden=!!cur;$('start').scrollLeft=0;gymOffen=location.hash==='#gym'&&gymBereit();$('player').hidden=!cur||gymOffen;$('gymview').hidden=!gymOffen;
  if(cur)list();else $('team').className=TEAM.length>6?'viele':'',$('team').innerHTML=TEAM.filter(p=>!admin||!filter||p.rollen.includes(filter)).map(p=>{const m=plan(p,today).length,k=done(p,today);return `<a class="p" href="#${p.id}" ><b>${esc(p.name)}</b><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6"/></svg><span>${m?`Heute ${k} von ${m} erledigt`:felderVon(p,today).length?'Heute eingetragen':laufend(p).length?'Heute noch nichts eingetragen':'Noch keine Übungen'}<span class="bar"><i style="width:${m?k/m*100:0}%"></i></span></span></a>`}).join('');
@@ -723,17 +727,21 @@ function gemacht(p,d){
    const g=[...new Set(im.map(u=>(u.gruppe||'').split(':')[0].trim()).filter(Boolean))],k=im.filter(u=>h.includes(u.id)),e=eigenHaken(p,d).filter(u=>u.art===a);
    if(!k.length&&!e.length)return[];
    k.forEach(u=>l.push([u.name,u.menge]));e.forEach(u=>l.push([u.name+' (eigene Übung)',u.menge]));
-   kurz=[a==='baseball'?g.join(', '):'',k.length?`${k.length} von ${im.length} Übungen`:'',e.length?`${e.length} ${e.length===1?'eigene Übung':'eigene Übungen'}`:''].filter(Boolean).join(', ')}
+   kurz=[(a==='baseball'?g:plaeneVon(k)).join(', '),k.length?`${k.length} von ${im.length} Übungen`:'',e.length?`${e.length} ${e.length===1?'eigene Übung':'eigene Übungen'}`:''].filter(Boolean).join(', ')}
   return[{a,name,kurz,l}]})}
-/* ===== Gym-Woche: Wer war an welchem Tag im Gym? ===== */
+/* Stretching an einem Tag: 2 = alles abgehakt, 1 = ein Teil. Eigene Übungen zählen auch, wenn der Spieler nur die gemacht hat. */
+const imStretch=(p,d)=>{if(iso(d)>iso(today))return 0;const h=rows[key(p,d)]||[],l=plan(p,d).filter(u=>u.art==='stretching'),n=l.filter(u=>h.includes(u.id)).length;
+ return n?n===l.length?2:1:eigenHaken(p,d).some(u=>u.art==='stretching')?2:0};
+/* ===== Gym-Woche: Wer war an welchem Tag im Gym? Mit ansicht 'st' dasselbe fürs Stretching ===== */
 let woNr=0;
 function gymWoche(){
- const da=!!fb&&admin&&!cur&&planDa&&TEAM.length>0&&bereich()==='kalender'&&ansicht==='wo';$('wo').hidden=!da;if(!da)return;
+ const da=!!fb&&admin&&!cur&&planDa&&TEAM.length>0&&bereich()==='kalender'&&ansicht!=='kal',st=ansicht==='st';$('wo').hidden=!da;if(!da)return;
+ $('wot').textContent=st?'Wer macht sein Stretching?':'Wer war im Gym?';$('wlj').textContent=st?'Alles abgehakt':'Im Gym';$('wlh').textContent=st?'Nur ein Teil der Übungen abgehakt. Zählt hier mit.':'Sätze eingetragen, aber nicht abgehakt. Zählt hier mit, im Scoreboard nicht.';
  const w=week(woNr);$('wmt').textContent=woNr===0?'Diese Woche':woNr===-1?'Letzte Woche':tag(w[0],{day:'numeric',month:'short'})+' bis '+tag(w[1],{day:'numeric',month:'short'});$('wn').disabled=woNr>=0;
  if(!standDa||!trainDa){$('wol').innerHTML='';$('wz').textContent='Wird geladen.';$('wleg').hidden=true;return}
- const l=TEAM.map(p=>{const t=gymTage(p,woNr);return{p,t,z:zielWoche(p,woNr),n:t.filter(Boolean).length}}).sort((a,b)=>b.n-a.n||a.p.name.localeCompare(b.p.name)),n=l.filter(x=>x.n).length,T=['Mo','Di','Mi','Do','Fr','Sa','So'];
- $('wz').textContent=`${n} von ${l.length} Spielern ${n===1?'war':'waren'} im Gym.${l.some(x=>x.z)?` Ihr Wochenziel erreicht: ${l.filter(x=>x.z&&x.n>=x.z).length} von ${l.filter(x=>x.z).length}.`:''}`;$('wleg').hidden=!l.some(x=>x.t.includes(1));
- $('wol').innerHTML=l.map(({p,t,n,z})=>`<li><a href="#${p.id}" class="${n?'':'null'}${z&&n>=z?' ziel':''}" aria-label="${esc(p.name)}: ${n?n+'-mal im Gym, '+T.filter((_,i)=>t[i]).join(', '):'nicht im Gym'}${t.includes(1)?', nicht alles abgehakt':''}${z?', Ziel '+z+'-mal':''}"><b>${esc(p.name)}</b><span class="wt">${T.map((x,i)=>`<i class="${['','halb','ja'][t[i]]}${iso(add(w[0],i))>iso(today)?' zk':''}">${x}</i>`).join('')}</span><strong>${z?`${n} <small>von ${z}</small>`:n+'×'}</strong></a></li>`).join('')}
+ const l=TEAM.map(p=>{const t=st?[0,1,2,3,4,5,6].map(i=>imStretch(p,add(w[0],i))):gymTage(p,woNr);return{p,t,z:st?0:zielWoche(p,woNr),n:t.filter(Boolean).length}}).sort((a,b)=>b.n-a.n||a.p.name.localeCompare(b.p.name)),n=l.filter(x=>x.n).length,T=['Mo','Di','Mi','Do','Fr','Sa','So'];
+ $('wz').textContent=`${n} von ${l.length} Spielern ${st?(n===1?'hat':'haben')+' Stretching gemacht':(n===1?'war':'waren')+' im Gym'}.${l.some(x=>x.z)?` Ihr Wochenziel erreicht: ${l.filter(x=>x.z&&x.n>=x.z).length} von ${l.filter(x=>x.z).length}.`:''}`;$('wleg').hidden=!l.some(x=>x.t.includes(1));
+ $('wol').innerHTML=l.map(({p,t,n,z})=>`<li><a href="#${p.id}" class="${n?'':'null'}${z&&n>=z?' ziel':''}" aria-label="${esc(p.name)}: ${n?n+(st?'-mal Stretching, ':'-mal im Gym, ')+T.filter((_,i)=>t[i]).join(', '):st?'kein Stretching':'nicht im Gym'}${t.includes(1)?', nicht alles abgehakt':''}${z?', Ziel '+z+'-mal':''}"><b>${esc(p.name)}</b><span class="wt">${T.map((x,i)=>`<i class="${['','halb','ja'][t[i]]}${iso(add(w[0],i))>iso(today)?' zk':''}">${x}</i>`).join('')}</span><strong>${z?`${n} <small>von ${z}</small>`:n+'×'}</strong></a></li>`).join('')}
 $('wv').addEventListener('click',()=>{woNr--;gymWoche()});$('wn').addEventListener('click',()=>{if(woNr<0)woNr++;gymWoche()});
 function kalender(){
  gymWoche();
@@ -915,7 +923,7 @@ let stopp=null;
 const text=(x,n)=>typeof x==='string'?x.slice(0,n):'';
 const pruef=(id,v)=>({id,name:text(v.name,40)||id,reihe:+v.reihe||999,rollen:Array.isArray(v.rollen)&&!v.rollen.includes('position')?ROLLEN.map(x=>x[0]).filter(x=>v.rollen.includes(x)):[],uebungen:(Array.isArray(v.uebungen)?v.uebungen:[]).filter(u=>u&&/^[\w-]{1,60}$/.test(u.id)&&FELDER.some(x=>x[0]===u.art)).map(u=>{
  const o={id:u.id,art:u.art,name:text(u.name,80),menge:text(u.menge,80),info:text(u.info,600)};
- if(u.gruppe)o.gruppe=text(u.gruppe,140);if(u.einheit&&u.art==='gym')o.einheit=text(u.einheit,60);for(const k of['ab','bis'])if(/^\d{4}-\d\d-\d\d$/.test(u[k]))o[k]=u[k];return o})});
+ if(u.gruppe)o.gruppe=text(u.gruppe,140);if(u.einheit&&u.art==='gym')o.einheit=text(u.einheit,60);if(u.art==='stretching'&&!id.startsWith('vorlage-')){const n=text(benannt(u).plan,40);if(n)o.plan=n}for(const k of['ab','bis'])if(/^\d{4}-\d\d-\d\d$/.test(u[k]))o[k]=u[k];return o})});
 /* Auch reine Statuswechsel melden: Liegen die Daten schon im Speicher, kommt die Bestätigung vom Server sonst nie an. */
 const LIVE={includeMetadataChanges:true};
 function verbinden(){
@@ -928,7 +936,7 @@ function verbinden(){
   VORLAGEN=l.filter(p=>p.id.startsWith('vorlage-')&&p.uebungen.length).sort((a,b)=>a.name.localeCompare(b.name));
   ARCHIV=l.filter(p=>p.reihe===9998).map(p=>p.id);
   TEAM=l.filter(p=>!p.id.startsWith('vorlage-')&&p.reihe!==9998).sort((a,b)=>a.reihe-b.reihe||a.name.localeCompare(b.name));
-  if(!q.metadata.fromCache){planDa=true;da()}
+  planIds=l.map(p=>p.id);if(!q.metadata.fromCache){planDa=true;da();felixPlan()}
   if(cur&&gleich(vorher,TEAM))paint();else if(cur&&!erst&&TEAM.some(p=>p.id===cur.id)){cur=TEAM.find(p=>p.id===cur.id);list()}else route();
   punkteSpaeter();
  },weg);
@@ -1025,13 +1033,14 @@ $('rf').addEventListener('submit',async e=>{e.preventDefault();
 /* ===== Trainingspläne verteilen: Vorlagen aus Gym und Baseballtraining ===== */
 const vKey=u=>[u.art,u.name.trim().toLowerCase(),u.einheit||'',u.art==='baseball'?u.gruppe||'':''].join('|');
 const bleibend=l=>l.filter(u=>!u.bis);
-const vFehlt=(l,v)=>{const da=bleibend(l).map(vKey);return v.uebungen.filter(u=>!da.includes(vKey(u)))};
-const vInhalt=l=>{const e=einheiten(l),b=l.filter(u=>u.art==='baseball').length,g=l.length-b;return[g?`${g} Gym-Übungen${e.length?` in ${e.length} ${e.length===1?'Plan':'Plänen'}: ${e.join(', ')}`:''}`:'',b?`${b} Übungen im Baseballtraining`:''].filter(Boolean).join('. ')+'.'};
+const vFehlt=(l,v)=>{const da=bleibend(l).map(vKey);return mitPlan(v.uebungen,v.name).filter(u=>!da.includes(vKey(u)))};
+const vInhalt=l=>{const e=einheiten(l),z=a=>l.filter(u=>u.art===a).length,g=z('gym'),b=z('baseball'),d=z('stretching'),n=x=>x===1?'1 Übung':x+' Übungen';return[g?`${g} Gym-Übungen${e.length?` in ${e.length} ${e.length===1?'Plan':'Plänen'}: ${e.join(', ')}`:''}`:'',d?`${n(d)} im Stretching`:'',b?`${n(b)} im Baseballtraining`:''].filter(Boolean).join('. ')+'.'};
 let vSicher=false;
 function vZeigen(id){
  const v=VORLAGEN.find(x=>x.id===(id??$('vq').value))||VORLAGEN[0];vSicher=false;$('vl').textContent='Plan löschen';$('vf').hidden=!v;
  $('vq').innerHTML=VORLAGEN.map(x=>`<option value="${x.id}" ${x===v?'selected':''}>${esc(x.name)}</option>`).join('');$('vers').checked=false;
- if(v){$('vt').textContent=vInhalt(v.uebungen);
+ if(v){$('vt').textContent=vInhalt(v.uebungen);const nurS=v.uebungen.every(u=>u.art==='stretching');$('verst').textContent=nurS?'Bisheriges Stretching ersetzen':'Bisherige Pläne ersetzen';
+  $('versh').textContent=(nurS?'Mit Haken endet anderes Stretching vom Trainer am Tag vor dem Start. Gym-Pläne bleiben, wie sie sind.':'Mit Haken enden die bisherigen Pläne am Tag vor dem Start.')+' Ohne Haken kommt der Plan dazu. Eingetragene Gewichte und Haken bleiben immer erhalten.';
   $('vw').innerHTML='<legend>Für wen?</legend>'+TEAM.map(p=>{const da=!vFehlt(p.uebungen,v).length;return `<label><input type="checkbox" value="${p.id}" ${da?'disabled':''}> ${esc(p.name)}${da?' (hat ihn schon)':''}</label>`}).join('')}
  $('vp').innerHTML=TEAM.filter(p=>jetzt(p).some(u=>u.art!=='stretching')).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}
 $('vorl').addEventListener('click',()=>{$('vm').textContent='';$('vb').value='';$('vab').min=$('vab').value=iso(new Date());vZeigen();$('vd').showModal()});
@@ -1039,9 +1048,9 @@ $('vx').addEventListener('click',()=>$('vd').close());$('vq').addEventListener('
 $('vf').addEventListener('submit',async e=>{e.preventDefault();const v=VORLAGEN.find(x=>x.id===$('vq').value),ids=gewaehlt('vw'),neu=$('vers').checked,h=$('vab').value,vor=iso(add(new Date(h+'T12:00'),-1));if(!v)return;if(!(h>=iso(new Date()))){$('vm').textContent='Der Start muss heute oder später sein.';return}if(!ids.length){$('vm').textContent='Wähle mindestens einen Spieler aus.';return}
  const arten=new Set(v.uebungen.map(u=>u.art)),soll=v.uebungen.map(vKey);
  if(await sichern($('vs'),'vm',()=>db.runTransaction(async t=>{const d=ids.map(i=>db.doc('plan/'+i)),x=[];for(const y of d)x.push(await t.get(y));if(x.some(y=>!y.exists))throw Error('weg');
-  x.forEach((y,i)=>{const w=y.data();let l=w.uebungen||[];if(neu)for(const u of l.filter(u=>!u.bis||u.bis>=h))if(arten.has(u.art)&&!soll.includes(vKey(u)))l=beenden(l,u.id,vor);
+  x.forEach((y,i)=>{const w=y.data();let l=(w.uebungen||[]).map(benannt);if(neu)for(const u of l.filter(u=>!u.bis||u.bis>=h))if(arten.has(u.art)&&!soll.includes(vKey(u)))l=beenden(l,u.id,vor);
    /* Was es schon gibt, läuft weiter oder beginnt früher, statt doppelt dazustehen */
-   l=l.map(u=>{if(!soll.includes(vKey(u))||u.bis&&u.bis<vor)return u;const{bis,...x}=u;return{...x,...(x.ab>h?{ab:h}:{})}});
+   l=l.map(u=>{if(!soll.includes(vKey(u))||u.bis&&u.bis<vor)return u;const{bis,...x}=u;return{...x,...(x.art==='stretching'?{plan:x.plan||v.name}:{}),...(x.ab>h?{ab:h}:{})}});
    t.set(d[i],{...w,uebungen:[...l,...vFehlt(l,v).map(({bis,...u})=>({...u,id:l.some(z=>z.id===u.id)?neueId():u.id,ab:h}))]})})}))){
   const n=ids.map(i=>TEAM.find(p=>p.id===i)?.name||i);vZeigen(v.id);$('vm').textContent=`${v.name} ist eingetragen bei ${n.join(', ')}${h>iso(new Date())?' und gilt ab '+datum(h):''}`.replace(/\.?$/,'.')}});
 $('vl').addEventListener('click',async()=>{const v=VORLAGEN.find(x=>x.id===$('vq').value);if(!v)return;if(!vSicher){vSicher=true;$('vl').textContent='Wirklich löschen?';$('vm').textContent='Gelöscht wird nur die Vorlage. Spieler, die den Plan haben, behalten ihn.';return}
@@ -1050,7 +1059,7 @@ $('vn').addEventListener('submit',async e=>{e.preventDefault();const p=TEAM.find
  const id='vorlage-'+Date.now().toString(36),l=jetzt(p).filter(u=>u.art!=='stretching').map(({ab,bis,...u})=>u);
  if(await sichern($('vo'),'vm',()=>db.doc('plan/'+id).set({name,reihe:9999,uebungen:l}))){if(!VORLAGEN.some(x=>x.id===id))VORLAGEN=[...VORLAGEN,{id,name,uebungen:l}];$('vb').value='';vZeigen(id);$('vm').textContent=name+' ist gespeichert und kann verteilt werden.'}});
 /* ===== Gespeicherten Plan bearbeiten. Die Änderungen gelten gleich bei allen Spielern, die den Plan haben. ===== */
-const FELD=['name','menge','info','gruppe','einheit'],norm=x=>(x||'').trim().toLowerCase();
+const FELD=['name','menge','info','gruppe','einheit','plan'],norm=x=>(x||'').trim().toLowerCase();
 /* Welche Übung des Spielers gehört zu welcher Übung im Plan? Zuerst nach Kennung, dann nach Namen. */
 const zuordnen=(l,plan)=>{const frei=bleibend(l),m=new Map();for(const f of[(a,b)=>a.id===b.id,(a,b)=>vKey(a)===vKey(b)])for(const u of plan){if(m.has(u.id))continue;const i=frei.findIndex(x=>f(x,u));if(i>=0)m.set(u.id,frei.splice(i,1)[0].id)}return m};
 /* Überträgt den Unterschied zwischen altem und neuem Plan auf die Übungen eines Spielers.
@@ -1072,9 +1081,9 @@ const bGeaendert=()=>!!bAlt&&($('bn').value.trim()!==bAlt.name||!gleich(bNeu,bAl
 const bWer=()=>TEAM.map(p=>[p,zuordnen(p.uebungen,bAlt.uebungen).size]).filter(x=>x[1]);
 function bMalen(){
  const zeile=u=>`<li class="adm"><div><b>${esc(u.name)}</b><i>${esc(u.menge)}</i><small>${esc(u.info)}</small></div><div class="tun">${pfeile(bNeu,u)}<button type="button" class="btn bedit" data-u="${esc(u.id)}" aria-label="${esc(u.name)} bearbeiten">Bearbeiten</button></div></li>`;
- $('bl').innerHTML=['gym','baseball'].map(a=>{const l=bNeu.filter(u=>u.art===a),plus=(e,t)=>`<button type="button" class="btn bplus" data-a="${a}" data-e="${esc(e)}">${t}</button>`,g=l.filter(u=>!u.einheit);
+ $('bl').innerHTML=(bAlt.uebungen.some(u=>u.art==='stretching')?FELDER.map(x=>x[0]).filter(a=>a==='stretching'||bNeu.some(u=>u.art===a)):['gym','baseball']).map(a=>{const l=bNeu.filter(u=>u.art===a),plus=(e,t)=>`<button type="button" class="btn bplus" data-a="${a}" data-e="${esc(e)}">${t}</button>`,g=l.filter(u=>!u.einheit);
   return einheiten(l).map(e=>`<ul class="list"><li class="ein"><div><h3>${esc(e)}</h3></div></li>${gruppiert(l.filter(u=>u.einheit===e),zeile)}</ul><div class="oben inh">${plus(e,'Übung hinzufügen')}</div>`).join('')+
-   (g.length||a==='baseball'||!l.length?`<ul class="list"><li class="ein"><div><h3>${a==='gym'?'Gym':'Baseballtraining'}</h3></div></li>${gruppiert(g,zeile)}</ul><div class="oben inh">${plus('','Übung hinzufügen')}</div>`:'')}).join('');
+   (g.length||a!=='gym'||!l.length?`<ul class="list"><li class="ein"><div><h3>${FELDER.find(x=>x[0]===a)[1]}</h3></div></li>${gruppiert(g,zeile)}</ul><div class="oben inh">${plus('','Übung hinzufügen')}</div>`:'')}).join('');
  pfeilFokus('bl')}
 $('vbe').addEventListener('click',()=>{const v=VORLAGEN.find(x=>x.id===$('vq').value);if(!v)return;bAlt=v;bNeu=v.uebungen.map(u=>({...u}));$('bn').value=v.name;$('be').textContent='';$('bx').textContent='Abbrechen';
  const w=bWer(),n=v.uebungen.length;$('bw').innerHTML='<legend>Gilt sofort bei</legend>'+w.map(([p,k])=>`<label><input type="checkbox" value="${p.id}" ${k*2>=n?'checked':''}><span>${esc(p.name)}${k<n?` <small>(${k} von ${n} Übungen)</small>`:''}</span></label>`).join('');$('bw').hidden=!w.length;
@@ -1093,7 +1102,7 @@ $('bf').addEventListener('submit',async e=>{e.preventDefault();const alt=bAlt,na
  const ok=await sichern($('bs'),'be',()=>db.runTransaction(async t=>{grund='';bleibt={};const vd=db.doc('plan/'+alt.id),v=await t.get(vd),d=[];for(const i of ids)d.push(await t.get(db.doc('plan/'+i)));
   if(!v.exists||!gleich(pruef(alt.id,v.data()).uebungen,alt.uebungen)){grund='Der Plan wurde inzwischen woanders geändert. Schließe das Fenster und öffne ihn neu.';throw Error('alt')}
   if(d.some(x=>!x.exists))throw Error('weg');
-  const l=d.map((x,i)=>{const b=new Set(),n=uebertragen(x.data().uebungen||[],alt.uebungen,neu,id=>benutzt(ids[i],id),b);if(b.size)bleibt[ids[i]]=[...b];return n});
+  const l=d.map((x,i)=>{const b=new Set(),n=uebertragen((x.data().uebungen||[]).map(benannt),mitPlan(alt.uebungen,alt.name),mitPlan(neu,name),id=>benutzt(ids[i],id),b);if(b.size)bleibt[ids[i]]=[...b];return n});
   if([neu,...l].some(x=>x.length>300)){grund='Mehr als 300 Übungen pro Spieler oder Plan sind nicht möglich.';throw Error('voll')}
   t.set(vd,{...v.data(),name,uebungen:neu});d.forEach((x,i)=>{if(!gleich(l[i],x.data().uebungen||[]))t.set(x.ref,{...x.data(),uebungen:l[i]})})}));
  if(!ok){if(grund)$('be').textContent=grund;return}
@@ -1130,7 +1139,7 @@ $('uf').addEventListener('submit',async e=>{e.preventDefault();
  const ok=await sichern($('us'),'ue',async()=>{for(const id of wer)await aendern(id,l=>{
   if(!alt)return[...l,{id:neueId(),...n,ab:h}];
   /* ein neues Feld gilt ab heute, die alte Fassung endet gestern */
-  if(alt.art===art||alt.ab>=h)return l.map(u=>u.id===alt.id?{id:u.id,...n,...(u.ab?{ab:u.ab}:{}),...(u.bis?{bis:u.bis}:{})}:u);
+  if(alt.art===art||alt.ab>=h)return l.map(u=>u.id===alt.id?{id:u.id,...n,...(art==='stretching'&&benannt(u).plan?{plan:benannt(u).plan}:{}),...(u.ab?{ab:u.ab}:{}),...(u.bis?{bis:u.bis}:{})}:u);
   return l.flatMap(u=>u.id!==alt.id?[u]:[...beenden([u],u.id),{id:neueId(),...n,ab:h}])})});
  if(ok)$('ud').close()});
 $('ul').addEventListener('click',async()=>{const b=$('ul');if(uPlan){bNeu=bNeu.filter(x=>x.id!==edit.id);$('ud').close();bMalen();return}if(b.textContent!=='Wirklich entfernen?'){b.textContent='Wirklich entfernen?';return}
@@ -1256,14 +1265,13 @@ $('tsaf').addEventListener('submit',async e=>{e.preventDefault();const datum=$('
  const n=Object.keys(werte).length,offen=tZeilen.length-n;
  /* Ein leeres werte würde bei einem vorhandenen Testing alles löschen */
  if(await sichern($('tsas'),'tsae',()=>db.doc('testing/'+id).set({datum,name,dabei,...(extra.length||alt?.extra.length?{tests:extra}:{}),...(n||!alt?{werte}:{})},{merge:true}))){testId=id;$('tsa').close();$('tsmsg').textContent=(alt?name+' ist gespeichert.':name+' ist gestartet. Tippe auf einen Spieler, um Ergebnisse einzutragen.')+(n?` Ergebnisse übernommen: ${n}.`:'')+(offen?` Nicht übernommen: ${offen}.`:'');testMalen()}});
-let paket=null;
-/* paket.json: {kennung, titel, uebungen:[…]}. Gilt für alle, denen das Paket fehlt. Ergänzt nur, vorhandene Übungen bleiben unverändert. */
-const paketFehlt=()=>paket?TEAM.filter(p=>!p.uebungen.some(u=>u.id.startsWith(paket.kennung))):[];
-const paketWer=w=>w.length>4?w.length+' Spieler':w.map(p=>p.name).join(', ');
-const paketKnopf=()=>{const w=admin&&planDa?paketFehlt():[];$('paket').hidden=!w.length;if(w.length)$('paket').textContent=`${paket.titel} eintragen für ${paketWer(w)}`};
-async function paketLaden(){try{const a=await fetch('paket.json',{cache:'no-store'});paket=a.ok?await a.json():null}catch{paket=null}paketKnopf()}
-$('paket').addEventListener('click',async()=>{const w=paketFehlt(),h=iso(new Date());
- if(await sichern($('paket'),'admsg',async()=>{for(const p of w)await aendern(p.id,l=>l.some(u=>u.id.startsWith(paket.kennung))?l:[...l,...paket.uebungen.map((u,i)=>({id:paket.kennung+(i+1),...u,ab:h}))])}))$('admsg').textContent=`${paket.titel} eingetragen für ${paketWer(w)}.`;paketKnopf()});
+/* "Felix Übungen" gibt es von Anfang an als gespeicherten Plan. Angelegt wird er einmal aus paket.json, beim ersten Öffnen durch Admin oder Trainer.
+   Ein gelöschter Plan bleibt als leerer Eintrag stehen und kommt deshalb nicht wieder. */
+let planIds=[],felixLaeuft=false;
+async function felixPlan(){
+ if(!fb||!admin||!planDa||felixLaeuft||planIds.includes(FELIXID))return;felixLaeuft=true;
+ try{const a=await fetch('paket.json',{cache:'no-store'});if(!a.ok)throw 0;const p=await a.json(),d=db.doc('plan/'+FELIXID),l=p.uebungen.map((u,i)=>({id:p.kennung+(i+1),...u}));
+  await db.runTransaction(async t=>{if(!(await t.get(d)).exists)t.set(d,{name:FELIX,reihe:9999,uebungen:l})})}catch{/* beim nächsten Öffnen wieder */}}
 $('seed').addEventListener('click',()=>sichern($('seed'),'admsg',async()=>{const l=await(await fetch('startplan.json')).json(),b=db.batch();l.forEach(({id,...v})=>b.set(db.doc('plan/'+id),v));await b.commit()}));
 async function start(){
  fb=window.FIREBASE?.projectId&&window.firebase;
@@ -1279,9 +1287,8 @@ async function start(){
   stopp?.();rows={};server={};TEAM=[];eigen={};planDa=standDa=eigenDa=eigenGeht=false;mode='laden';hint='';$('ud').close();$('sd').close();$('pd').close();$('rd').close();filter='';$('admsg').textContent='';
   /* Nur Vorname.DDWN, Admin und Trainer: ältere Konten kommen nicht mehr hinein. */
   if(u&&!LEITUNG.includes(u.email)&&!/^[a-z][a-z0-9-]*\.ddwn@/.test(u.email||'')){alt=true;auth.signOut();return}
-  trainAb?.();trainAb=trainVon=null;training={};trainDa=trainAlles=false;nachgesendet=null;$('gs').textContent='';uhrAus();$('ed').close();$('kd').close();$('bd').close();$('zd').close();$('od').close();$('id').close();anlGezeigt=false;zielGefragt='';bAlt=null;$('vd').close();$('tsa').close();$('tsb').close();VORLAGEN=[];woNr=0;
+  trainAb?.();trainAb=trainVon=null;training={};trainDa=trainAlles=false;nachgesendet=null;$('gs').textContent='';uhrAus();$('ed').close();$('kd').close();$('bd').close();$('zd').close();$('od').close();$('id').close();anlGezeigt=false;zielGefragt='';bAlt=null;$('vd').close();$('tsa').close();$('tsb').close();VORLAGEN=[];planIds=[];felixLaeuft=false;woNr=0;
   gast=!u;ich=u?(u.email||'').split('@')[0].split('.')[0]:null;admin=!!u&&LEITUNG.includes(u.email);trainer=!!u&&u.email===TRAINER;
-  if(admin)paketLaden();
   if(u){$('login').reset();$('pw').type='password';$('fehler').textContent='';verbinden()}
   route();if(alt){alt=false;$('fehler').textContent='Dieser Username gilt nicht mehr. Melde dich mit Vorname.DDWN an.'}
  });
