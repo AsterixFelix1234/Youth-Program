@@ -304,6 +304,57 @@ dialog fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:
 #god .hinweis{color:var(--soft);font-size:16px}#god h3{margin:14px 0 0;font:700 22px/1.1 "Barlow Condensed",Barlow,Arial,sans-serif}.gom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px;align-items:end}#gods div{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:8px;margin-bottom:8px}#gods input{margin:0}#gods button{min-height:46px;padding:0;justify-content:center}#gods svg{width:16px;fill:none;stroke:currentColor;stroke-width:2.5}#gosp{justify-self:start}#god .reihe{margin-top:16px}
 @media(max-width:350px){.gok{padding:16px 14px}}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .gok .spaet{color:#ff7480}}:root[data-theme=dark] .gok .spaet{color:#ff7480}
+/* Computer und Laptop: Ab 1000 px stehen die Teile eines Bereichs nebeneinander. Alles hier gilt nur für breite Fenster, das Handy bleibt unberührt. */
+@media not all and (min-width:1000px){#mini.woche>.sb+.sb,#mini.monat>.sb:first-child{display:none}}
+@media(min-width:1000px){
+.mit .in,.mit .unter{max-width:1360px;padding-inline:clamp(28px,3vw,48px)}
+.mit .kmon,.mit .legende,#wo>*,#wol,#kgrid,#ktag,#tst>*,#goal>*,#arm>*,#fwo,#admin,.mit #ziel .zk{max-width:none!important}
+#board .wert,#platz .wert{max-width:420px}
+/* Kopf des Spielers: Name und Stand in einer Zeile */
+.mit #phead .in{display:flex;align-items:center;gap:20px 32px}.mit #phead h1{font-size:52px}.mit #phead .oben{margin:0}.mit #phead .oben:not(:has(#wechsel:not([hidden]))){display:none}
+.mit #prog{flex:1;max-width:600px;margin-left:auto}.mit #count{margin-top:0;font-size:34px}
+/* Heute: links das Training, rechts der Stand aus den anderen Bereichen */
+.mit #inhalt:has(>#kacheln:not(.weg)){display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,420px);grid-template-rows:repeat(4,auto) 1fr;column-gap:32px}
+.mit #inhalt:has(>#kacheln:not(.weg))>*{grid-column:1}.mit #inhalt:has(>#kacheln:not(.weg))>#kacheln{grid-column:2;grid-row:1/6;align-self:start;margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}#kacheln .kachel:first-child:nth-last-child(odd){grid-column:1/-1}
+.mit #lkopf{min-height:44px}
+.mit #inhalt:has(>#kacheln:not(.weg)) .feld{padding:18px}.mit #inhalt:has(>#kacheln:not(.weg)) .feld b{font-size:26px}
+/* Kalender: Wochenziel neben der Woche */
+.mit #inhalt:has(>#ziel:not(.weg,[hidden])){display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:32px}
+.mit #inhalt:has(>#ziel:not(.weg,[hidden]))>*{grid-column:2}.mit #inhalt:has(>#ziel:not(.weg,[hidden]))>#ziel{grid-column:1;grid-row:1/4;margin:0}.mit #ziel h2{min-height:44px;margin-bottom:14px;display:flex;align-items:center}.mit #wlegende{align-self:start}.mit #week button{min-height:132px;padding-block:14px}
+/* Scoreboard des Spielers: Woche und Monat zugleich, der Umschalter entfällt */
+#mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:18px}#platz .mini>.tabs:not(.wert){display:none}
+/* Übungslisten zweispaltig */
+.mit .inhalt .list{grid-template-columns:repeat(2,minmax(0,1fr))}.mit .inhalt .list>:is(.gr,.ein,.neben){grid-column:1/-1}
+/* Start für Admin und Trainer */
+#heim .kacheln{grid-template-columns:repeat(3,minmax(0,1fr))}
+#heim:not([hidden]):has(>.kurz){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,auto) 1fr;column-gap:32px}
+#heim>:is(h2,.kacheln,[role=status]){grid-column:1/-1}#heim>[role=status]{grid-row:2}#heim>.kacheln{grid-row:3}#heim>h3{grid-row:4}#heim>.kacheln+h3+*{grid-row:5}#heim>.kurz{grid-row:6}#heim>.zwei{grid-template-columns:minmax(0,1fr)}
+#heim>.fb{max-width:none}#heim>.kurz~*{grid-column:2}#heim>.fehlt{grid-row:5/8;align-self:start}#heim:not(:has(>.fehlt))>*{grid-column:1/-1}
+/* Alle Spieler als Karten in der Breite der anderen Bereiche */
+.mit #team.viele{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;padding:28px max(clamp(28px,3vw,48px),calc(50% - 632px)) 40px}.mit #team{background:none}.mit #team.viele a.p{background:var(--card);border-radius:6px;box-shadow:none}.mit #team.viele a.p:is(:hover,:focus-visible){background:var(--red)}
+/* Kalender des Teams */
+#wo:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,460px);column-gap:32px;align-items:center}#wo>*{grid-column:1/-1}#wo>h2{grid-column:1}#wo>.kmon{grid-column:2;grid-row:1;margin:0}
+#kal:not([hidden]){display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:repeat(4,auto) 1fr;column-gap:32px}#kal>*{grid-column:1}#kal>.kopf{grid-column:1/-1}#kal>#ktag{grid-column:2;grid-row:2/6;margin:0}#ktag>h3{min-height:48px;display:flex;align-items:center}#kgrid button{min-height:84px}#kal .legende{margin-bottom:0;align-self:start}
+/* Befinden: neben dem Bild die Werte, darunter alle Einträge */
+#arm:not([hidden]){display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);grid-template-rows:repeat(4,auto) 1fr auto auto;column-gap:24px}#arm>*{grid-column:1/-1}#arm>.kmon{grid-column:1;grid-row:3}#arm>.azahl{grid-column:2;grid-row:4;margin:0}#arm>#abild{grid-column:1;grid-row:4/6}#arm>#atag{grid-column:2;grid-row:5;align-self:start;margin-top:16px!important}#arm>h3{grid-row:6}#arm>.fb{grid-row:7;grid-template-columns:repeat(3,minmax(0,1fr))}
+#arm>.azahl{grid-template-columns:minmax(0,1fr)}
+/* Testing: links die Ergebnisse, rechts das Eintragen */
+#tst:not([hidden]):has(>#tsdab:not(.weg,:empty)){display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:repeat(3,auto) 1fr;column-gap:32px}
+#tst:has(>#tsdab:not(.weg,:empty))>*{grid-column:1}#tst>#tsdab:not(.weg,:empty){grid-column:2;grid-row:3/5;margin-top:14px}#tst:has(>#tsdab:not(.weg,:empty))>#tstun{grid-column:2;grid-row:1;margin:0}#tst:has(>#tsdab:not(.weg,:empty))>#tsmsg{grid-column:1/-1;grid-row:2}#tsdab h3{margin:0}#tst>h2{align-self:center}
+.mit .tsw{max-width:760px!important}
+/* Goal Setting */
+#gol:has(>.fehlt~.fehlt){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;align-items:start}#gol:has(>.fehlt~.fehlt)>*{grid-column:1/-1}#gol:has(>.fehlt~.fehlt)>:is(p+h3,p+h3+.fehlt){grid-column:1}#gol>.fehlt+h3{grid-column:2!important;grid-row:2}#gol>.fehlt+h3+.fehlt{grid-column:2!important;grid-row:3}
+#gol:has(>.gok){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#gol:has(>.gok)>:not(.gok){grid-column:1/-1}#gol>.gok,#gol>.reihe:first-child{margin:0}#gol:has(>.gok){margin-top:14px}#gol:has(>.gok)>h3{margin-bottom:0}
+#admin{grid-template-columns:repeat(2,minmax(0,1fr))}#admsg{grid-column:1/-1}
+/* Gym: zwei Übungen nebeneinander, Tippflächen bleiben gleich groß */
+.gbar>div,#gym,#uhr>div{max-width:1120px}header:has(~#gymview:not([hidden]))>.in{padding-inline:16px}
+#gym{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#gym>:not(.ub){grid-column:1/-1}
+#uhr>div{grid-template-columns:minmax(0,1fr) auto 60px 60px 120px}#uhr label{grid-area:1/2;margin-right:16px}
+}
+@media(min-width:1200px){#heim .kacheln{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}#befu .fb.zwei{grid-template-columns:repeat(3,minmax(0,1fr))}#leiste a{padding-inline:13px}}
+@media(min-width:1000px) and (max-width:1199px){.mit #tst #tserg dl{grid-template-columns:repeat(2,minmax(0,1fr))}.mit #felder .feld{padding:16px 14px}.mit #inhalt:has(>#kacheln:not(.weg)) .feld:not(#x){grid-column:span 3}.mit #inhalt:has(>#kacheln:not(.weg)) .feld:not(#x):nth-last-child(2){grid-column:1/-1}}
+@media(min-width:1000px) and (max-width:1359px){.mit #inhalt:has(>#kacheln:not(.weg)){grid-template-columns:minmax(0,1fr) 340px;column-gap:24px}#kacheln.kacheln .kachel{padding:12px 14px}#kacheln .kachel b{font-size:24px}.mit #inhalt:has(>#kacheln:not(.weg)) .feld{padding:16px}.mit #inhalt:has(>#kacheln:not(.weg)) .feld b{font-size:24px}}
+@media(min-width:1260px){#wol{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}}
 </style></head><body>
 <header><div class="in"><button type="button" id="menue" aria-expanded="false" aria-controls="leiste" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="zu" d="M3 5h18M3 12h18M3 19h18"/><path class="auf" d="M5 5l14 14M19 5L5 19"/></svg>Menü</button><a href="#start"><img src="logo.png" width="72" alt="Logo der Diving Ducks"><span><b>Diving Ducks</b><small>Übungsplan<span class="ort"> · Wiener Neustadt</span></small></span></a><nav id="leiste" aria-label="Bereiche" hidden><div id="lspieler"><a href="#start" data-b="start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Heute</a><a href="#_kalender" data-b="kalender"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 2v5M16 2v5"/></svg>Kalender</a><a href="#_scoreboard" data-b="scoreboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-8h5v8M9 21V5h6v16M15 21v-11h5v11M2 21h20"/></svg>Scoreboard</a><a href="#_testing" data-b="testing"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M12 14l3-4M9 2h6M12 2v4"/></svg>Testing</a><a href="#_ziele" data-b="ziele" class="weg"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.01"/></svg>Ziele</a></div>
 <div id="ltrainer"><a href="#start" data-b="start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Start</a><a href="#_spieler" data-b="spieler"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-5 3-7 7-7s7 2 7 7M16 4a4 4 0 010 8M18 14c3 1 4 3 4 7"/></svg>Spieler</a><a href="#_kalender" data-b="kalender"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 2v5M16 2v5"/></svg>Kalender</a><a href="#_befinden" data-b="befinden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Befinden</a><a href="#_testing" data-b="testing"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M12 14l3-4M9 2h6M12 2v4"/></svg>Testing</a><a href="#_ziele" data-b="ziele"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.01"/></svg>Goal Setting</a><a href="#_mehr" data-b="mehr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Mehr</a></div></nav><button type="button" id="bef" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Befinden</button><button class="btn" id="raus" hidden>Abmelden</button></div></header>
@@ -515,7 +566,7 @@ function board(){
 <ol>${li.join('')}</ol><p>${vorName}: ${v.length?(v.length>3?v.length+' Spieler':v.map(x=>esc(x.name)).join(' & '))+' mit '+f(v[0].punkte):'noch kein Champion'}</p></article>`};
  const w=week(0),m=month(0);
  const bw=box('Diese Woche',tag(w[0],{day:'numeric',month:'short'})+' bis '+tag(w[1],{day:'numeric',month:'short'}),w,week(-1),'Letzte Woche'),bm=box('Dieser Monat',tag(m[0],{month:'long',year:'numeric'}),m,month(-1),'Letzter Monat');
- $('boards').innerHTML=bw+bm;$('board').hidden=!!cur||gast||gymOffen||(!!fb&&!admin);$('mini').innerHTML=zeitraum==='woche'?bw:bm;
+ $('boards').innerHTML=bw+bm;$('board').hidden=!!cur||gast||gymOffen||(!!fb&&!admin);$('mini').innerHTML=bw+bm;$('mini').className=zeitraum;
  testMalen();goMalen();bereichMalen();
  document.querySelectorAll('.wert button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.w===wertung));
  $('tw').setAttribute('aria-pressed',zeitraum==='woche');$('tm').setAttribute('aria-pressed',zeitraum==='monat');
