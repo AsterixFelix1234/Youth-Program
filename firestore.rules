@@ -100,7 +100,7 @@ service cloud.firestore {
     }
     // Goal Setting: Anlegen, ändern und löschen nur Admin und Trainer.
     // Spieler sehen nur die eigenen Ziele, und erst wenn der Admin sie auf der Website freischaltet.
-    // Dann dürfen sie abhaken und ihren Stand eintragen, sonst nichts daran ändern.
+    // Dann dürfen sie ansehen und abhaken, sonst nichts daran ändern.
     function zieleFrei() {
       return get(/databases/$(database)/documents/schalter/ziele).data.spieler == true;
     }
@@ -126,7 +126,7 @@ service cloud.firestore {
       allow create: if leitung() && zielForm(id);
       allow update: if zielForm(id) && request.resource.data.spieler == resource.data.spieler
         && (leitung() || (selbst(resource.data.spieler) && zieleFrei()
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stand', 'werte', 'erreicht'])));
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stand', 'erreicht'])));
       allow delete: if leitung();
     }
     // Throwing Metrics Log: Jeder Wurf einer Session. Eintragen dürfen der Spieler selbst, Admin und Trainer, sonst sieht sie niemand.
