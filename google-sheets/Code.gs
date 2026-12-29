@@ -72,8 +72,8 @@ function aktualisieren() {
   schreiben('Pläne', ['Spieler', 'Feld', 'Plan', 'Abschnitt', 'Übung', 'Sätze und Wiederholungen', 'Erklärung', 'Tage'],
     daten.plaene, {});
   if (metrics.length || SpreadsheetApp.getActiveSpreadsheet().getSheetByName(M_ALLE)) {
-    schreiben(M_ALLE, ['Datum', 'Spieler', 'Art', 'Session', 'Nr.', 'Pitch oder Ball', 'Ergebnis', 'Stelle (Blick vom Catcher)', 'Speed (mph)'],
-      metrics, { 1: 'dd.mm.yyyy', 4: '0', 5: '0', 9: '0' });
+    schreiben(M_ALLE, ['Datum', 'Spieler', 'Art', 'Session', 'Nr.', 'Pitch oder Ball', 'Ergebnis', 'Stelle (Blick vom Catcher)', 'Speed (mph)', 'Ziel (Blick vom Catcher)', 'Ziel getroffen', 'Abstand zum Ziel (cm, ungefähr)'],
+      metrics, { 1: 'dd.mm.yyyy', 4: '0', 5: '0', 9: '0', 12: '0' });
   }
   ansicht();
   vergleich();
@@ -353,6 +353,16 @@ function metricsZeilen(plan, liste) {
     const l = [w.y < h[0] ? 'oben' : w.y > h[1] ? 'unten' : '', w.x < q[0] ? 'links' : w.x > q[1] ? 'rechts' : ''].filter(x => x);
     return l.join(' ') || 'Mitte';
   };
+  // Ziel wie auf der Website: 0 bis 8 sind die Felder der Zone, 9 bis 16 die Bereiche rundherum
+  const ZIELE = [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1], [0, 2], [1, 2], [2, 2], [-1, -1], [1, -1], [3, -1], [-1, 1], [3, 1], [-1, 3], [1, 3], [3, 3]];
+  const lage = z => [z[1] < 1 ? 'oben' : z[1] > 1 ? 'unten' : '', z[0] < 1 ? 'links' : z[0] > 1 ? 'rechts' : ''].filter(x => x).join(' ') || 'Mitte';
+  const mitte = n => n === -1 ? -0.25 : n === 3 ? 1.25 : (n + 0.5) / 3;
+  const ziel = w => {
+    const z = ZIELE[w.z];
+    if (!z) return ['', '', ''];
+    const treffer = strike(w) === w.z < 9 && stelle(w) === lage(z);
+    return [(w.z < 9 ? '' : 'Ballzone ') + lage(z), treffer ? 'ja' : 'nein', Math.round(Math.sqrt(Math.pow((w.x - mitte(z[0])) * 43, 2) + Math.pow((w.y - mitte(z[1])) * 58, 2)))];
+  };
   const zahl = x => typeof x === 'number' ? x : '';
   const da = (s, w) => w && (s.art === 'pull' ? typeof w.g === 'number' && typeof w.v === 'number' : PITCHES[w.a] && typeof w.x === 'number' && typeof w.y === 'number');
   return liste.filter(s => /^\d{4}-\d\d-\d\d$/.test(s.datum) && M_ARTEN[s.art] && Array.isArray(s.wuerfe) && s.wuerfe.length)
@@ -362,8 +372,8 @@ function metricsZeilen(plan, liste) {
       amTag[k] = (amTag[k] || 0) + 1;
       const kopf = [datum(s.datum), text(name[s.spieler] || s.spieler), M_ARTEN[s.art], amTag[k]];
       return s.wuerfe.filter(w => da(s, w)).map((w, i) => kopf.concat(s.art === 'pull'
-        ? [i + 1, ballName(w.g), '', '', w.v]
-        : [i + 1, PITCHES[w.a], strike(w) ? 'Strike' : 'Ball', stelle(w), zahl(w.v)]));
+        ? [i + 1, ballName(w.g), '', '', w.v, '', '', '']
+        : [i + 1, PITCHES[w.a], strike(w) ? 'Strike' : 'Ball', stelle(w), zahl(w.v)].concat(ziel(w))));
     }).reverse().reduce((a, l) => a.concat(l), []);
 }
 
@@ -372,14 +382,15 @@ function ballName(g) {
 }
 
 function metricsDaten() {
-  return lesen(M_ALLE, 9).map(z => ({ tag: tagText(z[0]), datum: z[0], wer: String(z[1]), art: String(z[2]), session: tagText(z[0]) + ' ' + z[3], was: String(z[5]), strike: z[6] === 'Strike', stelle: String(z[7]), v: z[8] }));
+  return lesen(M_ALLE, 12).map(z => ({ tag: tagText(z[0]), datum: z[0], wer: String(z[1]), art: String(z[2]), session: tagText(z[0]) + ' ' + z[3], was: String(z[5]), strike: z[6] === 'Strike', stelle: String(z[7]), v: z[8], ziel: String(z[9]), treffer: z[10] === 'ja', cm: z[11] }));
 }
 
 /** Kennzahlen einer Liste von Würfen, leer wenn es dafür zu wenig gibt */
 function metricsWerte(l) {
-  const v = l.map(x => x.v).filter(x => typeof x === 'number'), s = l.filter(x => x.strike).length, m = v.length ? v.reduce((a, b) => a + b, 0) / v.length : '';
+  const v = l.map(x => x.v).filter(x => typeof x === 'number'), s = l.filter(x => x.strike).length, z = l.filter(x => x.ziel), m = v.length ? v.reduce((a, b) => a + b, 0) / v.length : '';
   return {
-    n: l.length, strikes: s, balls: l.length - s, quote: l.length ? s / l.length : '', schnitt: m, max: v.length ? Math.max.apply(null, v) : '',
+    n: l.length, strikes: s, balls: l.length - s, quote: l.length ? s / l.length : '',
+    ziel: z.length ? z.filter(x => x.treffer).length / z.length : '', cm: z.length ? z.reduce((a, x) => a + x.cm, 0) / z.length : '', schnitt: m, max: v.length ? Math.max.apply(null, v) : '',
     streut: v.length > 2 ? Math.sqrt(v.reduce((a, b) => a + (b - m) * (b - m), 0) / (v.length - 1)) : ''
   };
 }
@@ -408,45 +419,48 @@ function metricsBild(blatt, art, bereich, titel, zeile, spalte, breite, farben, 
 function metricsAnsicht() {
   const alle = metricsDaten(), da = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(M_ANSICHT);
   if (!alle.length) { if (da) SpreadsheetApp.getActiveSpreadsheet().deleteSheet(da); return; }
-  const blatt = testAuswahlBlatt(M_ANSICHT, 'Metrics ansehen', ['Spieler', 'Art', 'Zeitraum', 'Pitch oder Ball'], [170, 170, 90, 90, 90, 120, 120, 120, 30, 100, 90, 90, 110, 110], 2);
+  const blatt = testAuswahlBlatt(M_ANSICHT, 'Metrics ansehen', ['Spieler', 'Art', 'Zeitraum', 'Pitch oder Ball'], [170, 170, 90, 90, 90, 120, 120, 120, 110, 120, 30, 100, 90, 90, 110, 110, 110], 2);
   const wer = feldSetzen(blatt, 'B3', einmalig(alle.map(x => x.wer)).sort(), alle[0].wer), von = alle.filter(x => x.wer === wer);
   const arten = Object.keys(M_ARTEN).map(k => M_ARTEN[k]).filter(a => von.some(x => x.art === a)), art = feldSetzen(blatt, 'B4', arten, arten[0]), pull = art === M_ARTEN.pull;
   const zeit = feldSetzen(blatt, 'B5', ZEITRAEUME, 'Gesamt'), ab = zeitraumAb(zeit), roh = von.filter(x => x.art === art && x.tag >= ab);
   const alleText = 'Alle', was = feldSetzen(blatt, 'B6', [alleText].concat(metricsArten(von.filter(x => x.art === art))), alleText);
   const l = roh.filter(x => was === alleText || x.was === was), namen = metricsArten(roh), sessions = einmalig(l.map(x => x.session)), start = 9, zone = start + Math.max(namen.length, 1) + 3;
 
-  metricsPlatz(blatt, 7, Math.max(zone + 28, start + sessions.length) + 1, 14);
+  metricsPlatz(blatt, 7, Math.max(zone + 28, start + sessions.length) + 1, 17);
   blatt.getCharts().forEach(c => blatt.removeChart(c));
 
-  testKopf(blatt, start - 1, 1, [pull ? 'Ball' : 'Pitch', 'Anzahl', 'Strikes', 'Balls', 'Strikes in %', 'Speed im Schnitt', 'Bester Speed', 'Speed streut um']);
+  testKopf(blatt, start - 1, 1, [pull ? 'Ball' : 'Pitch', 'Anzahl', 'Strikes', 'Balls', 'Strikes in %', 'Speed im Schnitt', 'Bester Speed', 'Speed streut um', 'Ziel getroffen', 'Neben dem Ziel (cm)']);
   if (namen.length) {
     const w = namen.map(n => metricsWerte(roh.filter(x => x.was === n)));
     blatt.getRange(start, 1, namen.length, 1).setNumberFormat('@');
     blatt.getRange(start, 2, namen.length, 3).setNumberFormat('0');
     blatt.getRange(start, 5, namen.length, 1).setNumberFormat('0%');
     blatt.getRange(start, 6, namen.length, 3).setNumberFormat('0.0');
-    blatt.getRange(start, 1, namen.length, 8).setValues(namen.map((n, i) => [text(n), w[i].n].concat(pull ? ['', '', ''] : [w[i].strikes, w[i].balls, w[i].quote], [w[i].schnitt, w[i].max, w[i].streut])));
+    blatt.getRange(start, 9, namen.length, 1).setNumberFormat('0%');
+    blatt.getRange(start, 10, namen.length, 1).setNumberFormat('0');
+    blatt.getRange(start, 1, namen.length, 10).setValues(namen.map((n, i) => [text(n), w[i].n].concat(pull ? ['', '', ''] : [w[i].strikes, w[i].balls, w[i].quote], [w[i].schnitt, w[i].max, w[i].streut, w[i].ziel, w[i].cm])));
   } else blatt.getRange(start, 1).setNumberFormat('@').setValue('In diesem Zeitraum gibt es keine Einträge.');
 
   // Verlauf rechts, älteste Session zuerst, damit das Diagramm von links nach rechts läuft
   // Speed verschiedener Pitches oder Bälle nicht mischen: Bei "Alle" gilt der erste, also Fastball oder Baseball
   const v = was === alleText ? namen[0] : was;
-  testKopf(blatt, start - 1, 10, ['Datum', pull ? 'Würfe' : 'Pitches', 'Strikes in %', 'Speed im Schnitt, ' + (v || ''), 'Bester Speed, ' + (v || '')]);
+  testKopf(blatt, start - 1, 12, ['Datum', pull ? 'Würfe' : 'Pitches', 'Strikes in %', 'Speed im Schnitt, ' + (v || ''), 'Bester Speed, ' + (v || ''), 'Ziel getroffen']);
   const verlauf = sessions.slice().reverse().map(s => { const x = l.filter(y => y.session === s); return { datum: x[0].datum, w: metricsWerte(x), v: metricsWerte(x.filter(y => y.was === v)) }; });
   if (verlauf.length) {
-    blatt.getRange(start, 10, verlauf.length, 1).setNumberFormat('dd.mm.yyyy');
-    blatt.getRange(start, 11, verlauf.length, 1).setNumberFormat('0');
-    blatt.getRange(start, 12, verlauf.length, 1).setNumberFormat('0%');
-    blatt.getRange(start, 13, verlauf.length, 2).setNumberFormat('0.0');
-    blatt.getRange(start, 10, verlauf.length, 5).setValues(verlauf.map(x => [x.datum, x.w.n, pull ? '' : x.w.quote, x.v.schnitt, x.v.max]));
+    blatt.getRange(start, 12, verlauf.length, 1).setNumberFormat('dd.mm.yyyy');
+    blatt.getRange(start, 13, verlauf.length, 1).setNumberFormat('0');
+    blatt.getRange(start, 14, verlauf.length, 1).setNumberFormat('0%');
+    blatt.getRange(start, 17, verlauf.length, 1).setNumberFormat('0%');
+    blatt.getRange(start, 15, verlauf.length, 2).setNumberFormat('0.0');
+    blatt.getRange(start, 12, verlauf.length, 6).setValues(verlauf.map(x => [x.datum, x.w.n, pull ? '' : x.w.quote, x.v.schnitt, x.v.max, x.w.ziel]));
   }
 
   const titel = wer + ', ' + art + (was === alleText ? '' : ', ' + was);
   if (!pull && l.length) metricsZone(blatt, zone, l);
   if (!l.length) return;
   if (!pull) metricsBild(blatt, 'balken', blatt.getRange(start - 1, 1, namen.length + 1, 1), 'Strikes und Balls, ' + wer, zone + 10, 1, 560, ['#1a1b1d', '#be1622'], { isStacked: true, legend: { position: 'top' } }, blatt.getRange(start - 1, 3, namen.length + 1, 2));
-  if (!pull) metricsBild(blatt, 'linie', blatt.getRange(start - 1, 10, verlauf.length + 1, 1), 'Strikes in %, ' + titel, start + 16, 16, 620, ['#be1622'], { legend: { position: 'none' }, pointSize: 7 }, blatt.getRange(start - 1, 12, verlauf.length + 1, 1));
-  metricsBild(blatt, 'linie', blatt.getRange(start - 1, 10, verlauf.length + 1, 1), 'Speed in mph, ' + wer + ', ' + v, start - 1, 16, 620, ['#be1622', '#1a1b1d'], { legend: { position: 'top' }, pointSize: 7 }, blatt.getRange(start - 1, 13, verlauf.length + 1, 2));
+  if (!pull) metricsBild(blatt, 'linie', blatt.getRange(start - 1, 12, verlauf.length + 1, 1), 'Strikes in %, ' + titel, start + 16, 19, 620, ['#be1622'], { legend: { position: 'none' }, pointSize: 7 }, blatt.getRange(start - 1, 14, verlauf.length + 1, 1));
+  metricsBild(blatt, 'linie', blatt.getRange(start - 1, 12, verlauf.length + 1, 1), 'Speed in mph, ' + wer + ', ' + v, start - 1, 19, 620, ['#be1622', '#1a1b1d'], { legend: { position: 'top' }, pointSize: 7 }, blatt.getRange(start - 1, 15, verlauf.length + 1, 2));
 }
 
 /** Strikezone aus Zellen: innen die neun Felder, außen die Bereiche daneben. Rot heißt, dass dort viel daneben geht. */
@@ -505,7 +519,7 @@ function metricsVergleich() {
   const zeilen = [
     ['Sessions', '0', n => einmalig(je(n).map(x => x.session)).length || ''],
     [pull ? 'Würfe' : 'Pitches', '0', n => je(n).length || '']
-  ].concat(pull ? [] : [['Strikes in %, alle Pitches', '0%', n => metricsWerte(je(n)).quote, 1], ['Strikes in %, ' + was, '0%', n => jeWas(n).quote, 1]], [
+  ].concat(pull ? [] : [['Strikes in %, alle Pitches', '0%', n => metricsWerte(je(n)).quote, 1], ['Strikes in %, ' + was, '0%', n => jeWas(n).quote, 1], ['Ziel getroffen, alle Pitches', '0%', n => metricsWerte(je(n)).ziel, 1], ['Neben dem Ziel im Schnitt (cm)', '0', n => metricsWerte(je(n)).cm, -1]], [
     ['Speed im Schnitt, ' + was, '0.0', n => jeWas(n).schnitt, 1],
     ['Bester Speed, ' + was, '0', n => jeWas(n).max, 1],
     ['Speed streut um, ' + was, '0.0', n => jeWas(n).streut, -1]

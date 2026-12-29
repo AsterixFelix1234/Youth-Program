@@ -370,7 +370,7 @@ body.penlive>header{display:none}body.penlive #pen{padding:10px max(12px,calc(50
 .penbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}.penbar .btn{min-height:48px}.penbar div{text-align:center;line-height:1.2}.penbar b{display:block;font:700 28px/1 "Barlow Condensed",Barlow,Arial,sans-serif}.penbar span{font-size:15px;color:var(--soft)}
 .penart{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;margin-top:10px}.penart button{min-height:50px;padding:4px;border:2px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:700 17px/1.1 Barlow,Arial,sans-serif;hyphens:auto}.penart button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 .zone{display:block;width:100%;background:var(--card);border-radius:6px}.zone .rand{fill:none;stroke:var(--ink);stroke-width:3}.zone .drittel{stroke:var(--line);stroke-width:1.5}.zone .platte{fill:var(--k9);stroke:var(--soft);stroke-width:1.5}.zone .w{fill:var(--card);stroke:var(--ink);stroke-width:2}.zone .w.s{fill:var(--ink)}.zone text{font:700 12px Barlow,Arial,sans-serif;fill:var(--ink);text-anchor:middle;pointer-events:none}.zone text.s{fill:var(--k0)}.zone .neu{fill:none;stroke:var(--red);stroke-width:3.5}.zone .alt_{opacity:.35}.zone .kreuz{stroke:var(--red);stroke-width:2}
-#penfeld{margin-top:10px;height:clamp(210px,calc(100svh - 408px),440px);cursor:crosshair;touch-action:manipulation}
+#penfeld{margin-top:10px;height:clamp(210px,calc(100svh - 350px),470px);cursor:crosshair;touch-action:manipulation}
 .pentipp{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;margin-top:8px;line-height:1.25}.pentipp b{display:block;font:700 22px/1.1 "Barlow Condensed",Barlow,Arial,sans-serif}.pentipp .btn{min-height:48px;flex:none}.pentipp span{color:var(--soft)}
 .pentast{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-top:6px}.pentast button{min-height:48px;border:0;border-radius:6px;background:var(--k9);color:var(--ink);font:700 24px/1 "Barlow Condensed",Barlow,Arial,sans-serif}.pentast button:active{background:var(--k10);color:var(--k11)}.pentast button:disabled{opacity:.45}.pentast .rueck{grid-column:6;grid-row:1/3;font:600 15px/1.1 Barlow,Arial,sans-serif}
 .penliste{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}.penliste button{width:100%;min-height:52px;text-align:left;padding:6px 9px;border:2px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:600 15px/1.25 Barlow,Arial,sans-serif}.penliste button[aria-pressed=true]{border-color:var(--red)}.penliste small{display:block;font-size:14px;color:var(--soft)}
@@ -390,6 +390,14 @@ body.penlive #penz h3{margin:16px 0 8px}.penart.gew{grid-template-columns:repeat
 #penarm{margin:4px 0 8px;max-width:760px}#penarm h4{margin:12px 0 0;font:700 26px/1.1 "Barlow Condensed",Barlow,Arial,sans-serif}#penarm .frage legend{font-size:20px}
 @media(max-width:560px){.penneu button:last-child:nth-child(3){grid-column:1/-1}}
 @media(min-width:900px){.penraster{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.penraster h3:first-child{margin-top:28px!important}}
+/* Eintragen mit Ziel */
+#penfeld{outline:0}#penfeld:has(.kreuz){outline:3px solid var(--red);outline-offset:2px}
+.penschritt{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;margin-top:8px}.penschritt b{font:700 24px/1.05 "Barlow Condensed",Barlow,Arial,sans-serif}.penschritt .btn{flex:none;min-height:44px;padding:6px 12px;font-size:15px}#penfeld{margin-top:6px}
+.zone .ballzone rect{fill:var(--k9);fill-opacity:.55;stroke:var(--card);stroke-width:3}.zone .ziel{fill:var(--red);fill-opacity:.28;stroke:var(--red);stroke-width:3.5}.eingabe .w{stroke-width:2.5}
+.pentast .speed{font:600 13px/1 Barlow,Arial,sans-serif;background:var(--card);border:2px solid var(--line)}.pentast .speed b{display:block;font:700 22px/1 "Barlow Condensed",Barlow,Arial,sans-serif}.pentast .hakerl{background:var(--red);color:#fff;display:grid;place-items:center}.pentast .hakerl:disabled{background:var(--k9);color:var(--soft)}.hakerl svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.penfin{display:grid;gap:8px;margin-top:18px;max-width:480px}.penfin .btn{min-height:54px;justify-content:center;font-size:18px}.penfin .ja{background:var(--red);border-color:var(--red);color:#fff}
+.zone.ziele .innen,.zone .aussen{fill:var(--ink);stroke:var(--line)}.zone.ziele text{paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}.zone.felder text.klein{font-size:12px;font-weight:600}
+.azahl.vier{grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:760px){.azahl.vier{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style></head><body>
 <header><div class="in"><button type="button" id="menue" aria-expanded="false" aria-controls="leiste" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="zu" d="M3 5h18M3 12h18M3 19h18"/><path class="auf" d="M5 5l14 14M19 5L5 19"/></svg>Menü</button><a href="#_metrics" id="penk" aria-label="Throwing Metrics Log" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 5.5c3.6 3.6 3.6 9.4 0 13M18 5.5c-3.6 3.6-3.6 9.4 0 13"/></svg>Metrics</a><a href="#start"><img src="logo.png" width="72" alt="Logo der Diving Ducks"><span><b>Diving Ducks</b><small>Übungsplan<span class="ort"> · Wiener Neustadt</span></small></span></a><nav id="leiste" aria-label="Bereiche" hidden><div id="lspieler"><a href="#start" data-b="start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Heute</a><a href="#_kalender" data-b="kalender"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 2v5M16 2v5"/></svg>Kalender</a><a href="#_scoreboard" data-b="scoreboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-8h5v8M9 21V5h6v16M15 21v-11h5v11M2 21h20"/></svg>Scoreboard</a><a href="#_testing" data-b="testing"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M12 14l3-4M9 2h6M12 2v4"/></svg>Testing</a><a href="#_ziele" data-b="ziele" class="weg"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.01"/></svg>Ziele</a></div>
 <div id="ltrainer"><a href="#start" data-b="start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Start</a><a href="#_spieler" data-b="spieler"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-5 3-7 7-7s7 2 7 7M16 4a4 4 0 010 8M18 14c3 1 4 3 4 7"/></svg>Spieler</a><a href="#_kalender" data-b="kalender"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 2v5M16 2v5"/></svg>Kalender</a><a href="#_befinden" data-b="befinden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Befinden</a><a href="#_testing" data-b="testing"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M12 14l3-4M9 2h6M12 2v4"/></svg>Testing</a><a href="#_ziele" data-b="ziele"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.01"/></svg>Goal Setting</a><a href="#_mehr" data-b="mehr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Mehr</a></div></nav><button type="button" id="bef" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Befinden</button><button class="btn" id="raus" hidden>Abmelden</button></div></header>
@@ -1656,21 +1664,29 @@ $('gof').addEventListener('submit',async e=>{e.preventDefault();const alt=goEdit
 $('gowe').addEventListener('click',async()=>{const b=$('gowe'),z=goEdit;if(!z||!admin)return;if(b.textContent!=='Endgültig löschen?'){b.textContent='Endgültig löschen?';$('goer').textContent='Der ganze Verlauf dieses Ziels geht verloren.';return}
  if(await sichern(b,'goer',()=>db.doc('ziele/'+z.id).delete())){$('god').close();$('gomsg').textContent=`„${z.titel}“ ist gelöscht.`}});
 /* ===== Throwing Metrics Log: jeder Wurf einzeln. metrics/{spieler}_{id} = {spieler, datum, art:'pen'|'flat'|'pull', von:'spieler'|'trainer', ende, wuerfe}
-   Bullpen und Flat Ground nur für Pitcher: wuerfe = [{a:Pitch, x, y, v?:mph}]. x und y gelten in der Strikezone von 0 bis 1, aus Sicht des Catchers
+   Bullpen und Flat Ground nur für Pitcher: wuerfe = [{a:Pitch, z?:Ziel, x, y, v?:mph}]. z ist das Feld, das getroffen werden sollte, siehe ZIELE. x und y gelten in der Strikezone von 0 bis 1, aus Sicht des Catchers
    von links und von oben. Darunter und darüber ist es außerhalb. Pulldowns für alle: wuerfe = [{g:Ballgewicht in oz, v:mph}].
    pitches/{spieler} = {liste} sind die Pitches, die ein Spieler hat. Beides lesen und schreiben nur der Spieler selbst, Admin und Trainer.
    Ohne die neuen Rules gibt es den Bereich für Spieler nicht, alles andere läuft weiter. ===== */
 const PITCHES=[['ff','Fastball','FB'],['si','Two-Seam','2S'],['ct','Cutter','CT'],['ch','Changeup','CH'],['cu','Curveball','CB'],['sl','Slider','SL'],['sp','Splitter','SP'],['kn','Knuckleball','KN']],PMAX=200;
-let pens=[],penZahl={},penArten={},penDa=false,penZu='',penStand='',penLive='',penNr=-1,penTyp='',penZif='',penWahl='5',penFilter='',penKreuz=null,penArt='',penGew=5,penGewNeu=false,ptDann='',penWach=null,penUhr={};
+let pens=[],penZahl={},penArten={},penDa=false,penZu='',penStand='',penLive='',penNr=-1,penTyp='',penZif='',penWahl='5',penFilter='',penKreuz=null,penArt='',penGew=5,penGewNeu=false,penEnt={},penSchluss=false,ptDann='',penWach=null,penUhr={};
 let penSicht='pitcher';try{if(localStorage.getItem('youth-metrics-sicht')==='catcher')penSicht='catcher'}catch{}
 /* wk ist der Schlüssel eines Wurfs in der Auswertung: der Pitch oder bei Pulldowns das Gewicht */
 const artName=a=>EINHEIT.find(x=>x[0]===a)[1],wk=w=>w.a||'g'+w.g,istG=k=>k[0]==='g',pName=k=>istG(k)?(k==='g5'?'Baseball (5 oz)':komma(+k.slice(1))+' oz'):PITCHES.find(x=>x[0]===k)[1],pKurz=k=>istG(k)?komma(+k.slice(1))+' oz':PITCHES.find(x=>x[0]===k)[2],wkListe=l=>[...PITCHES.map(x=>x[0]).filter(k=>l.some(w=>w.a===k)),...[...new Set(l.filter(w=>w.g).map(w=>w.g))].sort((a,b)=>(b===5)-(a===5)||a-b).map(g=>'g'+g)];
 const artRein=l=>PITCHES.map(x=>x[0]).filter(x=>Array.isArray(l)&&l.includes(x));
 const penRein=(id,v)=>{if(!/^[a-z][a-z0-9-]{1,29}$/.test(v.spieler)||!TAG.test(v.datum)||!id.startsWith(v.spieler+'_'))return null;const z=(x,a,b)=>typeof x==='number'&&x>=a&&x<=b;
  if(!EINHEIT.some(x=>x[0]===v.art))return null;const pull=v.art==='pull';
- return{id,spieler:v.spieler,datum:v.datum,art:v.art,von:v.von==='trainer'?'trainer':'spieler',ende:!!v.ende,wuerfe:(Array.isArray(v.wuerfe)?v.wuerfe:[]).slice(0,PMAX).filter(w=>w&&(pull?z(w.g,1,100)&&z(w.v,20,119):PITCHES.some(x=>x[0]===w.a)&&z(w.x,-1,2)&&z(w.y,-1,2))).map(w=>pull?{g:w.g,v:Math.round(w.v)}:{a:w.a,x:w.x,y:w.y,...(z(w.v,20,119)?{v:Math.round(w.v)}:{})})}};
+ return{id,spieler:v.spieler,datum:v.datum,art:v.art,von:v.von==='trainer'?'trainer':'spieler',ende:!!v.ende,wuerfe:(Array.isArray(v.wuerfe)?v.wuerfe:[]).slice(0,PMAX).filter(w=>w&&(pull?z(w.g,1,100)&&z(w.v,20,119):PITCHES.some(x=>x[0]===w.a)&&z(w.x,-1,2)&&z(w.y,-1,2))).map(w=>pull?{g:w.g,v:Math.round(w.v)}:{a:w.a,...(Number.isInteger(w.z)&&w.z>=0&&w.z<17?{z:w.z}:{}),x:w.x,y:w.y,...(z(w.v,20,119)?{v:Math.round(w.v)}:{})})}};
 /* Berührt der Ball den Rand, ist es ein Strike: Zone 17 Zoll breit, Ball knapp 3 Zoll */
 const istStrike=w=>w.x>=-.085&&w.x<=1.085&&w.y>=-.063&&w.y<=1.063;
+/* Felder aus Sicht des Catchers: 0 bis 8 in der Zone von links oben nach rechts unten, 9 bis 16 rundherum in der Ballzone.
+   feldVon sagt, in welchem Feld ein Ball gelandet ist. Beim Antippen des Ziels (genau) gilt die Linie, beim Pitch zählt der Rand noch zur Zone. */
+const ZIELE=[...Array.from({length:9},(_,i)=>[i%3,Math.floor(i/3)]),[-1,-1],['m',-1],[3,-1],[-1,'m'],[3,'m'],[-1,3],['m',3],[3,3]];
+const feldVon=(w,genau=false)=>{const a=genau?0:.085,b=genau?0:.063,s=w.x<-a?-1:w.x>1+a?3:'m',z=w.y<-b?-1:w.y>1+b?3:'m',d=n=>Math.max(0,Math.min(2,Math.floor(n*3)));return s==='m'&&z==='m'?d(w.y)*3+d(w.x):ZIELE.findIndex((q,i)=>i>8&&q[0]===s&&q[1]===z)};
+const zielMitte=i=>ZIELE[i].map(n=>n==='m'?.5:n===-1?-.25:n===3?1.25:(n+.5)/3),zielText=i=>{const[x,y]=ZIELE[i],q=penSicht==='pitcher'?['rechts','','links']:['links','','rechts'],t=n=>n==='m'?1:n<1?0:n>1?2:1;return(i>8?'Ballzone ':'')+([['oben','','unten'][t(y)],q[t(x)]].filter(Boolean).join(' ')||'Mitte')};
+const getroffen=w=>w.z!=null&&feldVon(w)===w.z;
+/* Abstand zur Mitte des Ziels in cm. Die Zone ist 43 cm breit und je nach Spieler rund 58 cm hoch, deshalb nur ungefähr. */
+const zielCm=w=>{const[x,y]=zielMitte(w.z);return Math.hypot((w.x-x)*43,(w.y-y)*58)};
 /* Noch nicht angekommene Sessions liegen auf dem Gerät und werden beim nächsten Öffnen nachgeschickt */
 const penLager=(f)=>{const k='youth-metrics-'+ich;let o={};try{o=JSON.parse(localStorage.getItem(k))||{}}catch{}o={live:o.live||'',offen:o.offen||{}};if(f){f(o);try{localStorage.setItem(k,JSON.stringify(o))}catch{}}return o};
 function penRechnen(){penZahl={};for(const s of pens)if(s.wuerfe.length){const k=s.spieler+'_'+s.datum;const z=penZahl[k]=penZahl[k]||{n:0,art:[]};z.n+=s.wuerfe.length;if(!z.art.includes(s.art))z.art.push(s.art)}}
@@ -1679,7 +1695,7 @@ function penNehmen(l){
  pens=l.sort((a,b)=>b.datum.localeCompare(a.datum)||b.id.localeCompare(a.id));penDa=true;penZu='';penRechnen();
  if(erst){penLive=pens.some(s=>s.id===o.live&&!s.ende&&s.datum===iso(today))?o.live:'';for(const id in o.offen){const s=pens.find(x=>x.id===id);if(s)penSenden(s)}}
  if(cur)wurfMalen();board()}
-function penAus(){pens=[];penZahl={};penArten={};penDa=false;penZu=penStand=penLive=penTyp=penFilter=penZif='';penArt='';penGew=5;penGewNeu=false;penWahl='5';penNr=-1;penKreuz=null;penUhr={};$('penmsg').textContent='';document.body.classList.remove('penlive');penWachen(false)}
+function penAus(){pens=[];penZahl={};penArten={};penDa=false;penZu=penStand=penLive=penTyp=penFilter=penZif='';penArt='';penGew=5;penGewNeu=penSchluss=false;penEnt={};penWahl='5';penNr=-1;penKreuz=null;penUhr={};$('penmsg').textContent='';document.body.classList.remove('penlive');penWachen(false)}
 async function penSenden(s){const{id,...v}=s,n=penUhr[id]=(penUhr[id]||0)+1;penLager(o=>{o.offen[id]=v});
  try{await db.doc('metrics/'+id).set(v);if(penUhr[id]===n){penLager(o=>{delete o.offen[id]});$('penmsg').textContent=''}}
  catch{$('penmsg').textContent='Nicht gespeichert. Die Session bleibt auf diesem Gerät und wird beim nächsten Öffnen noch einmal geschickt.'}}
@@ -1700,20 +1716,31 @@ const PX=90,PW=140,PY=40,PH=190,penX=x=>PX+PW*(penSicht==='pitcher'?1-x:x),penY=
 function penZone(l,x='',neu=-1){
  const gross=l.length<=40,punkte=l.map((w,i)=>{const X=penX(w.x).toFixed(1),Y=penY(w.y).toFixed(1),s=istStrike(w)?' s':'';return `<g class="${neu>=0&&i!==neu?'alt_':''}"><circle class="w${s}" cx="${X}" cy="${Y}" r="${gross?12:6}"/>${gross?`<text class="${s}" x="${X}" y="${+Y+4.5}">${pKurz(w.a)}</text>`:''}${i===neu?`<circle class="neu" cx="${X}" cy="${Y}" r="15"/>`:''}</g>`}).join('');
  const y=268,p=penSicht==='pitcher'?`${PX},${y+36} ${PX+PW},${y+36} ${PX+PW},${y+16} 160,${y} ${PX},${y+16}`:`${PX},${y} ${PX+PW},${y} ${PX+PW},${y+20} 160,${y+36} ${PX},${y+20}`;
- return `<svg class="zone" viewBox="0 0 320 330" ${x}><polygon class="platte" points="${p}"/>${[1,2].map(i=>`<path class="drittel" d="M${PX+PW*i/3} ${PY}v${PH}M${PX} ${PY+PH*i/3}h${PW}"/>`).join('')}<rect class="rand" x="${PX}" y="${PY}" width="${PW}" height="${PH}"/>${punkte}${penKreuz&&x.includes('penfeld')?`<path class="kreuz" d="M${penKreuz[0]-14} ${penKreuz[1]}h28M${penKreuz[0]} ${penKreuz[1]-14}v28"/>`:''}</svg>`}
+ return `<svg class="zone" viewBox="0 -20 320 350" ${x}><polygon class="platte" points="${p}"/>${[1,2].map(i=>`<path class="drittel" d="M${PX+PW*i/3} ${PY}v${PH}M${PX} ${PY+PH*i/3}h${PW}"/>`).join('')}<rect class="rand" x="${PX}" y="${PY}" width="${PW}" height="${PH}"/>${punkte}${penKreuz&&x.includes('penfeld')?`<path class="kreuz" d="M${penKreuz[0]-14} ${penKreuz[1]}h28M${penKreuz[0]} ${penKreuz[1]-14}v28"/>`:''}</svg>`}
 const sichtHtml=()=>`<div class="tabs" role="group" aria-label="Blickrichtung"><button type="button" id="pens-pitcher" data-s="pitcher" aria-pressed="${penSicht==='pitcher'}">Blick vom Pitcher</button><button type="button" id="pens-catcher" data-s="catcher" aria-pressed="${penSicht==='catcher'}">Blick vom Catcher</button></div>`;
 /* ----- Laufende Session ----- */
-const wurfKurz=w=>`${pName(w.a)}, ${istStrike(w)?'Strike':'Ball'}${w.v?`, ${w.v} mph`:''}`;
+/* Rechteck eines Felds im Bild */
+const feldBox=i=>{const[a,b]=ZIELE[i],x=penSicht==='pitcher'&&a!=='m'?2-a:a,A=[4,PX,PX+PW,316],B=[-16,PY,PY+PH,296],e=(n,P,g)=>n==='m'?[P[1],P[2]]:n===-1?[P[0],P[1]]:n===3?[P[2],P[3]]:[P[1]+g*n/3,P[1]+g*(n+1)/3],[x1,x2]=e(x,A,PW),[y1,y2]=e(b,B,PH);return`x="${x1}" y="${y1}" width="${x2-x1}" height="${y2-y1}"`};
+/* Eingabe eines Pitches: erst das Ziel, dann die Stelle. penEnt ist der Pitch, der noch nicht gespeichert ist. */
+function penEingabe(){const e=penEnt,da=e.x!=null;
+ return `<svg class="zone eingabe" viewBox="0 -20 320 320" id="penfeld" tabindex="0" role="application" aria-label="${e.z==null?'Tippe auf das Feld, das der Pitcher treffen will.':'Tippe dorthin, wo der Pitch war.'} Mit der Tastatur: Pfeiltasten und Eingabe."><g class="ballzone">${ZIELE.map((_,i)=>i>8?`<rect ${feldBox(i)}/>`:'').join('')}</g>${[1,2].map(i=>`<path class="drittel" d="M${PX+PW*i/3} ${PY}v${PH}M${PX} ${PY+PH*i/3}h${PW}"/>`).join('')}${e.z!=null?`<rect class="ziel" ${feldBox(e.z)}/>`:''}<rect class="rand" x="${PX}" y="${PY}" width="${PW}" height="${PH}"/>${da?`<circle class="w${istStrike(e)?' s':''}" cx="${penX(e.x).toFixed(1)}" cy="${penY(e.y).toFixed(1)}" r="13"/><text class="${istStrike(e)?'s':''}" x="${penX(e.x).toFixed(1)}" y="${(penY(e.y)+4.5).toFixed(1)}">${pKurz(e.a||penTyp)}</text>`:''}${penKreuz?`<path class="kreuz" d="M${penKreuz[0]-14} ${penKreuz[1]}h28M${penKreuz[0]} ${penKreuz[1]-14}v28"/>`:''}</svg>`}
+const penChips=(l,aend)=>l.length?`<ol class="penliste">${l.map((w,j)=>[w,j]).reverse().map(([w,j])=>`<li><button type="button" id="penw-${j}" data-w="${j}" aria-pressed="${aend===j}" aria-label="${w.g?'Wurf':'Pitch'} ${j+1} ändern: ${wurfKurz(w)}">${j+1}. ${w.g?w.v+' mph':pKurz(w.a)+(w.v?' '+w.v:'')}<small>${w.g?pKurz(wk(w)):istStrike(w)?'Strike':'Ball'}${getroffen(w)?', Ziel':''}</small></button></li>`).join('')}</ol>`:'';
+/* Am Ende: noch einmal ansehen, ändern, beenden oder löschen */
+function penEnde(p,s){const l=s.wuerfe,g=penWerte(l),pull=s.art==='pull',z=l.filter(w=>w.z!=null);
+ return `<h2>${artName(s.art)}${admin?' von '+esc(p.name):''}</h2><p>${l.length?`${testTag(s.datum)}, ${penKurz(s)}${z.length?`, ${z.filter(getroffen).length} von ${z.length} Zielen getroffen`:''}`:'In dieser Session steht noch nichts.'}</p>
+<div class="penfin"><button type="button" class="btn ja" id="penfertig">Session beenden</button><button type="button" class="btn" id="penmehr">${pull?'Weitere Würfe':'Weitere Pitches'} eintragen</button><button type="button" class="btn" id="penraus">Session löschen</button></div>
+${l.length?`<h3>Bearbeiten</h3><p>Tippe auf einen ${pull?'Wurf':'Pitch'}, um ihn zu ändern oder zu löschen.</p>${penChips(l,-1)}`:''}`}
+const wurfKurz=w=>w.g?`${w.v} mph, ${pName(wk(w))}`:`${pName(w.a)}, ${istStrike(w)?'Strike':'Ball'}${w.z!=null?getroffen(w)?', Ziel getroffen':', Ziel verfehlt':''}${w.v?`, ${w.v} mph`:''}`;
 function penSession(p,s){
- if(s.art==='pull')return pullSession(p,s);
- const l=s.wuerfe,k=penListe(p.id,s),aend=penNr>=0&&penNr<l.length,i=aend?penNr:l.length-1,w=l[i],g=penWerte(l);if(!k.includes(penTyp))penTyp=k[0];
- const typ=aend?w.a:penTyp,nah=aend?[w]:l.slice(-5),n=k.length>4?Math.ceil(k.length/2):k.length;
- return `<h2 class="nurton">${artName(s.art)}${admin?' von '+esc(p.name):''}</h2><div class="penbar"><button type="button" class="btn" id="penweg">Zurück</button><div><b>${aend?`Pitch ${i+1} ändern`:`Pitch ${l.length+1}`}</b><span>${admin?esc(p.name)+', ':''}${l.length?`${g.s} von ${g.n} Strikes`:'Noch kein Pitch'}</span></div><button type="button" class="btn" id="penend">Beenden</button></div>
+ if(penSchluss&&penNr<0)return penEnde(p,s);if(s.art==='pull')return pullSession(p,s);
+ const l=s.wuerfe,k=penListe(p.id,s),aend=penNr>=0&&penNr<l.length,e=penEnt,g=penWerte(l),w=l.at(-1);if(!k.includes(penTyp))penTyp=k[0];
+ const typ=e.a||penTyp,n=k.length>4?Math.ceil(k.length/2):k.length,da=e.x!=null,sch=e.z==null?1:da?3:2;
+ return `<h2 class="nurton">${artName(s.art)}${admin?' von '+esc(p.name):''}</h2><div class="penbar"><button type="button" class="btn" id="${aend?'penok':'penweg'}">${aend?'Abbrechen':'Zurück'}</button><div><b>${aend?`Pitch ${penNr+1} ändern`:`Pitch ${l.length+1}`}</b><span>${admin?esc(p.name)+', ':''}${l.length?`${g.s} von ${g.n} Strikes`:artName(s.art)}</span></div>${aend?'<button type="button" class="btn" id="pendel">Löschen</button>':'<button type="button" class="btn" id="penend">Beenden</button>'}</div>
 <div class="penart" role="group" aria-label="Pitch" style="--n:${n}">${k.map(a=>`<button type="button" id="pena-${a}" data-a="${a}" aria-pressed="${a===typ}">${pName(a)}</button>`).join('')}</div>
-${penZone(nah,'id="penfeld" tabindex="0" role="application" aria-label="Strikezone. Tippe dorthin, wo der Pitch war. Mit der Tastatur: Pfeiltasten und Eingabe."',nah.length-1)}
-<div class="pentipp" role="status">${w?`<div><b>Pitch ${i+1}: ${wurfKurz(w)}${penZif&&!w.v?`, ${penZif}…`:''}</b><span>${w.v?'Falsch? Einfach neu tippen.':'Speed in mph tippen oder frei lassen'}</span></div>${aend?'<button type="button" class="btn" id="penok">Fertig</button>':''}<button type="button" class="btn" id="pendel">Löschen</button>`:`<div><b>${penSicht==='pitcher'?'Blick vom Pitcher':'Blick vom Catcher'}</b><span>Tippe, wo der Ball ankommt.</span></div><button type="button" class="btn" id="pensw">Umdrehen</button>`}</div>
-<div class="pentast" role="group" aria-label="Speed in mph">${[1,2,3,4,5,6,7,8,9,0].map(z=>`<button type="button" id="penz-${z}" data-z="${z}" ${w?'':'disabled'}>${z}</button>`).join('')}<button type="button" class="rueck" id="penleer" ${w?.v||penZif?'':'disabled'}>Speed leer</button></div>
-${l.length?`<ol class="penliste">${l.map((w,j)=>[w,j]).reverse().map(([w,j])=>`<li><button type="button" id="penw-${j}" data-w="${j}" aria-pressed="${aend&&j===i}" aria-label="Pitch ${j+1} ändern: ${wurfKurz(w)}">${j+1}. ${pKurz(w.a)}${w.v?' '+w.v:''}<small>${istStrike(w)?'Strike':'Ball'}</small></button></li>`).join('')}</ol>`:''}`}
+<div class="penschritt" role="status"><b>${sch===1?'Wohin soll der Pitch?':sch===2?'Wo war der Pitch?':`${istStrike(e)?'Strike':'Ball'}, ${getroffen(e)?'Ziel getroffen':'Ziel verfehlt'}`}</b><button type="button" class="btn" id="${sch===1?'pensw':'penziel'}">${sch===1?(penSicht==='pitcher'?'Blick vom Pitcher':'Blick vom Catcher'):'Ziel ändern'}</button></div>
+${penEingabe()}
+<div class="pentast" role="group" aria-label="Speed in mph, freiwillig">${[1,2,3,4,5].map(z=>`<button type="button" id="penz-${z}" data-z="${z}">${z}</button>`).join('')}<button type="button" class="speed" id="penleer" aria-label="Speed ${e.v?e.v+' mph, löschen':'nicht eingetragen'}"><b>${penZif&&!penFertig(penZif)?penZif+'…':e.v||'–'}</b>mph</button>${[6,7,8,9,0].map(z=>`<button type="button" id="penz-${z}" data-z="${z}">${z}</button>`).join('')}<button type="button" class="hakerl" id="pensave" aria-label="Pitch speichern" ${sch===3?'':'disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></button></div>
+<p class="penhin">${w&&!aend?`Zuletzt gespeichert: ${wurfKurz(w)}`:'Der Speed ist freiwillig.'}</p>${aend?'':penChips(l,-1)}`}
 /* Pulldowns: Gewicht bleibt gewählt, jede fertig getippte Zahl ist ein Wurf */
 function pullSession(p,s){
  const l=s.wuerfe,aend=penNr>=0&&penNr<l.length,i=aend?penNr:l.length-1,w=l[i],best=l.length?Math.max(...l.map(x=>x.v)):0,g=aend?w.g:penGew,k=[...new Set([5,...penVon(p.id,'pull').flatMap(x=>x.wuerfe.map(y=>y.g)),...l.map(x=>x.g),penGew])].sort((a,b)=>(b===5)-(a===5)||a-b);
@@ -1723,7 +1750,7 @@ ${penGewNeu?`<form id="pengf" class="pengf"><label for="pengi">Gewicht in oz</la
 <div class="pullv" aria-live="polite"><b>${penZif&&!penFertig(penZif)?penZif+'…':w?w.v:'–'}</b><span>mph${w&&!(penZif&&!penFertig(penZif))?`<small>Wurf ${i+1}, ${pName(wk(w))}</small>`:''}</span></div>
 <div class="pentast gross" role="group" aria-label="Speed in mph">${[1,2,3,4,5,6,7,8,9].map(z=>`<button type="button" id="penz-${z}" data-z="${z}">${z}</button>`).join('')}<button type="button" class="klein" id="pendel" ${w?'':'disabled'}>Löschen</button><button type="button" id="penz-0" data-z="0">0</button>${aend?'<button type="button" class="klein" id="penok">Fertig</button>':'<span></span>'}</div>
 <p class="penhin">Nach der zweiten Ziffer ist der Wurf gespeichert. Ab 100 mph einfach drei Ziffern tippen.</p>
-${l.length?`<ol class="penliste">${l.map((w,j)=>[w,j]).reverse().map(([w,j])=>`<li><button type="button" id="penw-${j}" data-w="${j}" aria-pressed="${aend&&j===i}" aria-label="Wurf ${j+1} ändern: ${w.v} mph, ${pName(wk(w))}">${w.v} mph<small>${pKurz(wk(w))}</small></button></li>`).join('')}</ol>`:''}`}
+${penChips(l,aend?i:-1)}`}
 /* 10 und 11 brauchen noch eine dritte Ziffer */
 const penFertig=z=>z.length>2||z.length===2&&!/^1[01]$/.test(z);
 /* ----- Verlauf über die Sessions, links die älteste ----- */
@@ -1748,6 +1775,13 @@ function penFelder(l){
  return{bild:`<svg class="zone felder" viewBox="0 0 320 330" role="img" aria-label="Verteilung der Pitches auf die Strikezone und die Bereiche daneben in Prozent">${g}<rect class="rand" x="${PX}" y="${PY}" width="${PW}" height="${PH}"/></svg>`,
   text:top?`Am meisten daneben geht es <b>${top[0]}</b>: ${top[1]} von ${balls.length} Balls${viele&&a?`, ${a[1]===top[1]?'alle':'davon '+a[1]} ${pName(a[0])}`:''}.`:'Kein einziger Ball daneben.'}}
 /* ----- Übersicht eines Pitchers ----- */
+/* Wie genau wird das Ziel getroffen? n = Pitches mit Ziel, q = Treffer in %, cm = Abstand zur Mitte des Ziels, bild = Trefferquote je Feld */
+function penZiele(l){
+ const m=l.filter(w=>w.z!=null),t=m.filter(getroffen).length;if(!m.length)return{n:0,t:0,q:null,cm:null,bild:'',text:''};
+ const n={};for(const w of m){const f=n[w.z]=n[w.z]||[0,0];f[0]++;if(getroffen(w))f[1]++}
+ const bild=`<svg class="zone felder ziele" viewBox="0 -20 320 320" role="img" aria-label="Treffer je Zielfeld in Prozent">${ZIELE.map((_,i)=>{const b=feldBox(i),[x,y,w,h]=b.match(/[\d.]+(?=")/g).map(Number),f=n[i];return i>8&&!f?'':`<rect class="${i>8?'aussen':'innen'}" ${b} style="fill-opacity:${f?.08+.62*f[1]/f[0]:0}"/>${f?`<text x="${x+w/2}" y="${y+h/2+1}">${Math.round(f[1]/f[0]*100)} %</text><text class="klein" x="${x+w/2}" y="${y+h/2+16}">von ${f[0]}</text>`:''}`}).join('')}<rect class="rand" x="${PX}" y="${PY}" width="${PW}" height="${PH}"/></svg>`;
+ const R={oben:0,unten:0,links:0,rechts:0},dn=m.filter(w=>!getroffen(w));for(const w of dn){const[x,y]=zielMitte(w.z),dx=(w.x-x)*43*(penSicht==='pitcher'?-1:1),dy=(w.y-y)*58;R[Math.abs(dy)>Math.abs(dx)?dy>0?'unten':'oben':dx>0?'rechts':'links']++}const top=Object.entries(R).sort((a,b)=>b[1]-a[1])[0];
+ return{n:m.length,t,q:Math.round(t/m.length*100),cm:Math.round(m.reduce((a,w)=>a+zielCm(w),0)/m.length),bild,text:dn.length?`Neben dem Ziel landet der Ball am häufigsten ${{oben:'zu hoch',unten:'zu tief',links:'zu weit links',rechts:'zu weit rechts'}[top[0]]}: ${top[1]} von ${dn.length}.`:'Jeder Pitch hat sein Ziel getroffen.'}}
 function penProfil(p){
  const arten_=penArten_(p),neueste=penVon(p.id)[0];if(!arten_.includes(penArt)){penArt=neueste?.art||arten_[0];penWahl='5'}
  const pull=penArt==='pull',alle=penVon(p.id,penArt),k=penArten[p.id]||[],pit=penDarf(p).includes('pen'),sg=pull?'Würfe':'Pitches';
@@ -1762,19 +1796,19 @@ ${pit?`<div class="penpi"><span>${k.length?`${admin?'Pitches':'Deine Pitches'}: 
  const l=roh.filter(w=>!penFilter||wk(w)===penFilter),g=penWerte(l),va=penFilter||arten.find(a=>roh.some(w=>wk(w)===a&&w.v)),vg=va?penWerte(roh.filter(w=>wk(w)===va)):{},halb=n=>penWerte(S.filter(s=>s.wuerfe.length>9).flatMap(s=>{const m=Math.ceil(s.wuerfe.length/2);return n?s.wuerfe.slice(m):s.wuerfe.slice(0,m)}).filter(w=>!penFilter||wk(w)===penFilter)),h1=halb(0),h2=halb(1);
  if(eine&&!admin&&eine.datum===iso(today)&&p.id===ich){const w=wurfVon(p,today)||{},m=MUEDE.map((x,i)=>[i+1,`<b>${i+1}</b>`,x]),aus=!eintragBereit();
   h+=`<div class="tafel" id="penarm"><h4>Wie war dein Arm heute?</h4>${frage('vor','Davor',m,w.vor,aus)+frage('prozent','Wie intensiv?',PROZENT.map(x=>[x,x+' %']),w.prozent,aus)+frage('nach','Danach',m,w.nach,aus)}<p class="fhin">Das steht dann auch bei Throwing, dort musst du nichts mehr eintragen.</p></div>`}
- const zahlen=pull?[['Bester Wurf',vg.max,`mph, ${pName(va)}`],['Schnitt',eins(vg.m),`mph, ${pName(va)}`],['Würfe',roh.length,`in ${S.length} ${S.length===1?'Session':'Sessions'}`]]
-  :[['Strikes',g.q+' %',`${g.s} von ${g.n} Pitches`],[va?pName(va):'Speed',vg.m?eins(vg.m):'–',vg.m?`mph im Schnitt, bester ${vg.max}`:'kein Speed eingetragen'],['Strikes am Ende',h2.n?h2.q+' %':'–',h1.n?`erste Hälfte ${h1.q} %`:'ab 10 Pitches pro Session']];
+ const Z=pull?{n:0}:penZiele(l),zahlen=pull?[['Bester Wurf',vg.max,`mph, ${pName(va)}`],['Schnitt',eins(vg.m),`mph, ${pName(va)}`],['Würfe',roh.length,`in ${S.length} ${S.length===1?'Session':'Sessions'}`]]
+  :[['Strikes',g.q+' %',`${g.s} von ${g.n} Pitches`],[va?pName(va):'Speed',vg.m?eins(vg.m):'–',vg.m?`mph im Schnitt, bester ${vg.max}`:'kein Speed eingetragen'],...(Z.n?[['Ziel getroffen',Z.q+' %',`${Z.t} von ${Z.n}, im Schnitt rund ${Z.cm} cm daneben`]]:[]),['Strikes am Ende',h2.n?h2.q+' %':'–',h1.n?`erste Hälfte ${h1.q} %`:'ab 10 Pitches pro Session']];
  h+=`<label class="penwahl">Zeitraum<select id="penwahl"><option value="5" ${penWahl==='5'?'selected':''}>Letzte 5 Sessions</option><option value="alle" ${penWahl==='alle'?'selected':''}>Alle Sessions (${alle.length})</option>${alle.map(s=>`<option value="${s.id}" ${s.id===penWahl?'selected':''}>${testTag(s.datum)}, ${s.wuerfe.length} ${sg}</option>`).join('')}</select></label>
 ${arten.length>1?`<div class="tabs" role="group" aria-label="${pull?'Ballgewicht':'Pitch'} in der Auswertung">${[['','Alle'],...arten.map(a=>[a,pName(a)])].map(([a,t])=>`<button type="button" id="penf-${a.replace('.','_')}" data-f="${a}" aria-pressed="${a===penFilter}">${t}</button>`).join('')}</div>`:'<div style="height:14px"></div>'}
-<dl class="azahl">${zahlen.map(([a,b,c])=>`<div><dt>${a}</dt><dd>${b}<small>${c}</small></dd></div>`).join('')}</dl>`;
+<dl class="azahl${zahlen.length>3?' vier':''}">${zahlen.map(([a,b,c])=>`<div><dt>${a}</dt><dd>${b}<small>${c}</small></dd></div>`).join('')}</dl>`;
  const je=a=>penWerte(roh.filter(w=>wk(w)===a)),tab=`<h3>${pull?'Jedes Gewicht':'Speed'} im Vergleich</h3><table class="pentab"><thead><tr><th scope="col">${pull?'Ball':'Pitch'}</th><th scope="col">Anzahl</th><th scope="col">Schnitt mph</th><th scope="col">Bester</th><th scope="col">Streut um</th></tr></thead><tbody>${arten.map(a=>{const x=je(a);return `<tr><th scope="row">${pName(a)}</th><td>${x.n}</td><td>${x.m?eins(x.m):'–'}</td><td>${x.max||'–'}</td><td>${x.sd!=null?'± '+eins(x.sd):'–'}</td></tr>`}).join('')}</tbody></table><p class="penhin">„Streut um“ zeigt, wie stark der Speed schwankt. Je kleiner, desto konstanter.</p>`;
  if(pull)h+=tab;else{const F=penFelder(l),mx=Math.max(...arten.map(a=>je(a).n));
   h+=`<div class="penraster"><div><h3>Wo es daneben geht</h3><div class="penbild">${F.bild}<p class="penhin">${F.text}</p></div></div><div><h3>Jeder einzelne Pitch</h3><div class="penbild">${penZone(l,`role="img" aria-label="${g.s} in der Strikezone, ${g.n-g.s} außerhalb"`)}<div class="penleg"><span><i class="s"></i>Strike</span><span><i></i>Ball</span>${l.length<=40?wkListe(l).map(a=>`<span><b>${pKurz(a)}</b> ${pName(a)}</span>`).join(''):''}</div></div></div></div>${sichtHtml()}
-<div class="penraster"><div><h3>Strikes und Balls</h3><div class="penbild penb">${arten.map(a=>{const x=je(a);return `<div><b>${pName(a)}</b><span>${x.q} % Strikes</span><i style="width:${x.n/mx*100}%">${x.s?`<em class="s" style="flex:${x.s}">${x.s}</em>`:''}${x.n-x.s?`<em style="flex:${x.n-x.s}">${x.n-x.s}</em>`:''}</i></div>`}).join('')}<div class="penleg"><span><i class="s"></i>Strikes</span><span><i></i>Balls</span></div></div></div><div>${tab}</div></div>`}
+<div class="penraster">${Z.n?`<div><h3>Wie oft das Ziel getroffen wird</h3><div class="penbild">${Z.bild}<p class="penhin">${Z.text}</p></div></div>`:''}<div><h3>Strikes und Balls</h3><div class="penbild penb">${arten.map(a=>{const x=je(a);return `<div><b>${pName(a)}</b><span>${x.q} % Strikes${(z=>z.n?`, ${z.q} % Ziel`:'')(penZiele(roh.filter(w=>wk(w)===a)))}</span><i style="width:${x.n/mx*100}%">${x.s?`<em class="s" style="flex:${x.s}">${x.s}</em>`:''}${x.n-x.s?`<em style="flex:${x.n-x.s}">${x.n-x.s}</em>`:''}</i></div>`}).join('')}<div class="penleg"><span><i class="s"></i>Strikes</span><span><i></i>Balls</span></div></div></div><div>${tab}</div></div>`}
  h+=`<h3>Entwicklung</h3>${penVerlauf(alle,penFilter,pull)}
-<h3>Alle Sessions</h3><ul class="fb">${alle.map(s=>`<li><a href="#" data-id="${s.id}" id="penl-${s.id}"><b>${testTag(s.datum)}</b><span>${penKurz(s)}${s.von==='trainer'?', vom Trainer eingetragen':''}</span></a></li>`).join('')}</ul>${eine?`<div class="reihe"><button type="button" class="btn" id="penraus">Session vom ${testTag(eine.datum)} löschen</button></div>`:''}`;
+<h3>Alle Sessions</h3><ul class="fb">${alle.map(s=>`<li><a href="#" data-id="${s.id}" id="penl-${s.id}"><b>${testTag(s.datum)}</b><span>${penKurz(s)}${s.von==='trainer'?', vom Trainer eingetragen':''}</span></a></li>`).join('')}</ul>${eine?`<div class="reihe"><button type="button" class="btn" id="penedit">Session bearbeiten</button><button type="button" class="btn" id="penraus">Session löschen</button></div>`:''}`;
  return h}
-const penKurz=s=>{const x=penWerte(s.wuerfe);return s.art==='pull'?`${x.n} Würfe, bester ${x.max} mph`:`${x.n} Pitches, ${x.q} % Strikes`};
+const penKurz=s=>{const x=penWerte(s.wuerfe);return s.art==='pull'?`${x.n} ${x.n===1?'Wurf':'Würfe'}, bester ${x.max} mph`:`${x.n} ${x.n===1?'Pitch':'Pitches'}, ${x.q} % Strikes`};
 /* ----- Liste für Admin und Trainer ----- */
 function penTeam(){
  if(!penArt)penArt='pen';const pull=penArt==='pull',l=TEAM.filter(p=>penArten_(p).includes(penArt)).map(p=>({p,s:penVon(p.id,penArt)})).sort((a,b)=>(b.s[0]?.datum||'').localeCompare(a.s[0]?.datum||'')||a.p.name.localeCompare(b.p.name));
@@ -1787,15 +1821,21 @@ function penMalen(){
 /* Knopf oben links und Vollbild während der Session */
 function penKopf(b){const da=!$('pen').hidden,an=da&&b==='metrics';$('penk').hidden=!da;if(an)$('penk').setAttribute('aria-current','page');else $('penk').removeAttribute('aria-current');const live=an&&!!penLaeuft(penSpieler());document.body.classList.toggle('penlive',live);penWachen(live)}
 const penKachel=()=>{const s=!$('pen').hidden&&penVon(cur.id)[0];if(!s)return'';const x=penWerte(s.wuerfe);return kachel('metrics','Letztes '+(s.art==='pull'?'Pulldown-Training':s.art==='pen'?'Bullpen':'Flat Ground'),s.art==='pull'?x.max+' mph':x.q+' % Strikes',`${x.n} ${s.art==='pull'?'Würfe':'Pitches'} am ${testTag(s.datum).slice(0,6)}`)};
-/* Einen Wurf an die Stelle setzen: neu oder den gerade geöffneten verschieben. X und Y sind Punkte im Bild. */
-function penSetzen(X,Y){const p=penSpieler(),s=penLaeuft(p);if(!s||s.art==='pull')return;const r=(n,a,b)=>Math.round(Math.max(a,Math.min(b,n))*100)/100,t=(X-PX)/PW,o={x:r(penSicht==='pitcher'?1-t:t,-.6,1.6),y:r((Y-PY)/PH,-.18,1.48)},l=[...s.wuerfe];penZif='';
- if(penNr>=0&&l[penNr])l[penNr]={...l[penNr],...o};else{if(l.length>=PMAX){$('penmsg').textContent=`Mehr als ${PMAX} Pitches gehen nicht in eine Session.`;return}l.push({a:penTyp,...o})}
- penAendern({...s,wuerfe:l})}
+/* Ein Tipp ins Bild setzt zuerst das Ziel, danach die Stelle. X und Y sind Punkte im Bild. Gespeichert wird erst mit dem Hakerl. */
+function penSetzen(X,Y){const s=penLaeuft(penSpieler());if(!s||s.art==='pull')return;const r=(n,a,b)=>Math.round(Math.max(a,Math.min(b,n))*100)/100,t=(X-PX)/PW,o={x:penSicht==='pitcher'?1-t:t,y:(Y-PY)/PH};
+ penEnt=penEnt.z==null?{...penEnt,z:feldVon(o,true)}:{...penEnt,x:r(o.x,-.6,1.6),y:r(o.y,-.28,1.34)};penMalen()}
+function penSpeichern(){const s=penLaeuft(penSpieler()),e=penEnt;if(!s||e.z==null||e.x==null)return;const l=[...s.wuerfe],w={a:e.a||penTyp,z:e.z,x:e.x,y:e.y,...(e.v?{v:e.v}:{})};
+ if(penNr>=0&&l[penNr])l[penNr]=w;else{if(l.length>=PMAX){$('penmsg').textContent=`Mehr als ${PMAX} Pitches gehen nicht in eine Session.`;return}l.push(w)}
+ penNr=-1;penEnt={};penZif='';penAendern({...s,wuerfe:l});if(!penSchluss)$('penfeld')?.focus({preventScroll:true})}
 function penWurf(f){const s=penLaeuft(penSpieler());if(!s)return;const l=[...s.wuerfe],i=penNr>=0?penNr:l.length-1;if(!l[i])return;const w=f({...l[i]});if(w)l[i]=w;else{l.splice(i,1);penNr=-1}penAendern({...s,wuerfe:l})}
 /* Startet eine Session oder setzt die angefangene von heute fort. Ohne festgelegte Pitches kommt erst deren Auswahl. */
 function penStarten(p,a){if(!penDarf(p).includes(a))return;if(a!=='pull'&&!penArten[p.id]?.length){penPitches(p,a);return}
  const da=penOffen(p,a),s=da||{id:p.id+'_m'+testNeueId().slice(1),spieler:p.id,datum:iso(today),art:a,von:admin?'trainer':'spieler',ende:false,wuerfe:[]};
- penLive=s.id;penArt=a;penNr=-1;penZif='';penGew=5;penGewNeu=false;penTyp=penArten[p.id]?.[0]||'';penLager(o=>{o.live=s.id});if(!da)pens=[s,...pens];penNeu();scrollTo(0,0)}
+ penLive=s.id;penArt=a;penNr=-1;penZif='';penEnt={};penSchluss=false;penGew=5;penGewNeu=false;penTyp=penArten[p.id]?.[0]||'';penLager(o=>{o.live=s.id});if(!da)pens=[s,...pens];penNeu();scrollTo(0,0)}
+/* Session abschließen. Eine leere verschwindet wieder. */
+function penSchliessen(s){penLive='';penNr=-1;penZif='';penEnt={};penSchluss=false;penLager(o=>{o.live=''});
+ if(s.wuerfe.length){penArt=s.art;penWahl=s.id;penFilter='';penAendern({...s,ende:true})}else{pens=pens.filter(x=>x!==s);penLager(o=>{delete o.offen[s.id]});if(penUhr[s.id]){penUhr[s.id]++;db.doc('metrics/'+s.id).delete().catch(()=>{})}penRechnen()}
+ penNeu();scrollTo(0,0)}
 const penNeu=()=>{penMalen();bereichMalen()};
 $('penz').addEventListener('click',async e=>{
  const p=penSpieler(),feld=e.target.closest('#penfeld');
@@ -1803,33 +1843,36 @@ $('penz').addEventListener('click',async e=>{
  const a=e.target.closest('a[data-id]');if(a){e.preventDefault();penWahl=a.dataset.id;penMalen();$('penwahl').scrollIntoView({block:'center'});return}
  const b=e.target.closest('button');if(!b||!p)return;const d=b.dataset;
  if(b.closest('#penarm')){if(eintragBereit()){tagSetzen(key(p,today),{wurf:{...wurfRoh(p,today),ja:1,[d.k]:+d.v}});wurfMalen()}return}
- if(d.a){if(penNr>=0)penWurf(w=>({...w,a:d.a}));else{penTyp=d.a;penMalen()}}
+ if(d.a){if(penNr>=0)penEnt={...penEnt,a:d.a};else penTyp=d.a;penMalen()}
  else if(d.start)penStarten(p,d.start);
  else if(d.t){penArt=d.t;penWahl='5';penFilter='';penMalen()}
  else if(d.g){penGewNeu=false;if(penNr>=0)penWurf(w=>({...w,g:+d.g}));else{penGew=+d.g;penMalen()}}
  else if(b.id==='pengn'){penGewNeu=!penGewNeu;penMalen();$('pengi')?.focus()}
  else if(d.z!=null){const z=penFertig(penZif)?d.z:penZif+d.z,v=+z,s=penLaeuft(p);penZif=z;
   if(s?.art==='pull'){if(!penFertig(z))penMalen();else if(v<20||v>119){penZif='';penMalen();$('penmsg').textContent='Bitte einen Speed zwischen 20 und 119 mph tippen.'}else{$('penmsg').textContent='';if(penNr>=0)penWurf(w=>({...w,v}));else if(s.wuerfe.length<PMAX)penAendern({...s,wuerfe:[...s.wuerfe,{g:penGew,v}]});else $('penmsg').textContent=`Mehr als ${PMAX} Würfe gehen nicht in eine Session.`}}
-  else if(v>=20&&v<120)penWurf(w=>({...w,v}));else{if(penFertig(z))penZif='';penWurf(({v,...w})=>w)}}
- else if(d.w!=null){penNr=penNr===+d.w?-1:+d.w;penZif='';penMalen();scrollTo({top:0})}
+  else{const{v:alt,...w}=penEnt;if(v>=20&&v<120)penEnt={...w,v};else{if(penFertig(z))penZif='';penEnt=w}penMalen()}}
+ else if(d.w!=null){const s=penLaeuft(p);penNr=penNr===+d.w?-1:+d.w;penZif='';penEnt=penNr>=0&&s.art!=='pull'?{...s.wuerfe[penNr]}:{};penMalen();scrollTo({top:0})}
+ else if(b.id==='pensave')penSpeichern();
+ else if(b.id==='penziel'){const{z,...w}=penEnt;penEnt=w;penMalen()}
  else if(d.f!=null){penFilter=d.f;penMalen()}
  else if(d.s||b.id==='pensw'){penSicht=d.s||(penSicht==='pitcher'?'catcher':'pitcher');try{localStorage.setItem('youth-metrics-sicht',penSicht)}catch{}penMalen()}
- else if(b.id==='penok'){penNr=-1;penZif='';penMalen()}
- else if(b.id==='pendel'){penZif='';penWurf(()=>null)}
- else if(b.id==='penleer'){penZif='';penWurf(({v,...w})=>w)}
+ else if(b.id==='penok'){penNr=-1;penZif='';penEnt={};penMalen()}
+ else if(b.id==='pendel'){penZif='';penEnt={};penWurf(()=>null)}
+ else if(b.id==='penleer'){penZif='';const{v,...w}=penEnt;penEnt=w;penMalen()}
  else if(b.id==='penpitches')penPitches(p);
  else if(b.id==='penweg')location.hash=admin?'_metrics':'start';
- else if(b.id==='penend'){const s=penLaeuft(p);if(!s)return;penLive='';penNr=-1;penZif='';penLager(o=>{o.live=''});
-  if(s.wuerfe.length){penArt=s.art;penWahl=s.id;penFilter='';penAendern({...s,ende:true})}else{pens=pens.filter(x=>x!==s);const da=penUhr[s.id];penLager(o=>{delete o.offen[s.id]});if(da)db.doc('metrics/'+s.id).delete().catch(()=>{})}
-  penNeu();scrollTo(0,0)}
- else if(b.id==='penraus'){if(b.textContent!=='Endgültig löschen?'){b.textContent='Endgültig löschen?';return}const id=penWahl;if(await sichern(b,'penmsg',()=>db.doc('metrics/'+id).delete())){penLager(o=>{delete o.offen[id]});pens=pens.filter(s=>s.id!==id);penWahl='5';penRechnen();penNeu();scrollTo(0,0);$('penmsg').textContent='Die Session ist gelöscht.'}}});
+ else if(b.id==='penend'){const s=penLaeuft(p);if(!s)return;penZif='';penEnt={};penNr=-1;if(s.wuerfe.length){penSchluss=true;penMalen();scrollTo(0,0)}else penSchliessen(s)}
+ else if(b.id==='penmehr'){penSchluss=false;penMalen();scrollTo(0,0)}
+ else if(b.id==='penedit'){const s=pens.find(x=>x.id===penWahl);if(!s)return;penLive=s.id;penNr=-1;penZif='';penEnt={};penSchluss=true;penNeu();scrollTo(0,0)}
+ else if(b.id==='penfertig'){const s=penLaeuft(p);if(s)penSchliessen(s)}
+ else if(b.id==='penraus'){if(b.textContent!=='Endgültig löschen?'){b.textContent='Endgültig löschen?';return}const id=penLaeuft(p)?.id||penWahl;if(!penUhr[id]&&!pens.find(s=>s.id===id)?.wuerfe.length||await sichern(b,'penmsg',()=>db.doc('metrics/'+id).delete())){penLive='';penSchluss=false;penNr=-1;penEnt={};penLager(o=>{o.live=''});penLager(o=>{delete o.offen[id]});pens=pens.filter(s=>s.id!==id);penWahl='5';penRechnen();penNeu();scrollTo(0,0);$('penmsg').textContent='Die Session ist gelöscht.'}}});
 $('penz').addEventListener('submit',e=>{e.preventDefault();const g=testZahl($('pengi').value,'',true);if(g==null||g<1||g>100){$('penmsg').textContent='Bitte ein Gewicht zwischen 1 und 100 oz eintragen.';$('pengi').focus();return}
  $('penmsg').textContent='';const n=Math.round(g*10)/10;penGewNeu=false;if(penNr>=0)penWurf(w=>({...w,g:n}));else{penGew=n;penMalen()}});
 $('penz').addEventListener('change',e=>{if(e.target.id==='penwahl'){penWahl=e.target.value;penFilter='';penMalen()}});
 $('penz').addEventListener('keydown',e=>{if(e.target.id!=='penfeld')return;const r={ArrowLeft:[-7,0],ArrowRight:[7,0],ArrowUp:[0,-7],ArrowDown:[0,7]}[e.key];
- if(r){e.preventDefault();const k=penKreuz||[160,135];penKreuz=[Math.max(6,Math.min(314,k[0]+r[0])),Math.max(6,Math.min(320,k[1]+r[1]))];penMalen()}else if(e.key==='Enter'){e.preventDefault();const k=penKreuz||[160,135];penKreuz=null;penSetzen(...k)}});
+ if(r){e.preventDefault();const k=penKreuz||[160,135];penKreuz=[Math.max(6,Math.min(314,k[0]+r[0])),Math.max(-14,Math.min(294,k[1]+r[1]))];penMalen()}else if(e.key==='Enter'){e.preventDefault();const k=penKreuz||[160,135];penKreuz=null;penSetzen(...k)}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&document.body.classList.contains('penlive'))penWachen(true)});
-addEventListener('hashchange',()=>{penNr=-1;penZif='';penFilter=''});
+addEventListener('hashchange',()=>{penNr=-1;penZif='';penEnt={};if(penSchluss){penSchluss=false;if(pens.find(s=>s.id===penLive)?.ende)penLive=''}penFilter=''});
 /* Welche Pitches hat der Spieler? */
 let ptFuer='';
 function penPitches(p,dann=''){ptFuer=p.id;ptDann=dann;$('pts').textContent=dann?'Speichern und starten':'Speichern';const l=penArten[p.id]||[];$('pth').textContent=admin?'Pitches von '+p.name:'Deine Pitches';$('pte').textContent='';$('ptl').innerHTML='<legend class="nurton">Pitches</legend>'+PITCHES.map(([a,t])=>`<label><input type="checkbox" value="${a}" ${l.includes(a)?'checked':''}>${t}</label>`).join('');$('ptd').showModal();$('pth').focus({preventScroll:true})}
