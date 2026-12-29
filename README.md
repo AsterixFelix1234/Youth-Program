@@ -12,7 +12,7 @@
 - Befinden für Admin und Trainer: Ein Spieler ist rot, wenn sein letzter Eintrag Schmerzen meldet oder sein Arm beim letzten Werfen bei 4 oder 5 lag (Regel in `armStand`). Beim Spieler zeigt „Befinden“ den Verlauf des Arms über je 4 Wochen.
 - Mental Work: eigenes Feld, vorerst leer.
 - Scoreboard: bewegtes Gewicht und Verbesserung in Prozent gegenüber den eigenen 8 Wochen davor. In `punkte` stehen nur diese Summen.
-- Aufbau: Es ist immer nur ein Bereich sichtbar, gewählt über das Menü (Handy: Knopf links oben, Computer: Leiste oben). Spieler: Heute, Kalender, Scoreboard, Testing. Admin und Trainer: Start, Spieler, Kalender, Befinden, Testing, Mehr. Zuständig ist `bereichMalen` in `index.html`.
+- Aufbau: Es ist immer nur ein Bereich sichtbar, gewählt über das Menü (Handy: Knopf links oben, Computer: Leiste oben). Spieler: Heute, Kalender, Scoreboard, Testing, Ziele. Admin und Trainer: Start, Spieler, Kalender, Befinden, Testing, Goal Setting, Mehr. Zuständig ist `bereichMalen` in `index.html`. Ab 1000 px Breite stehen die Teile eines Bereichs nebeneinander (Block „Computer und Laptop“ am Ende der Styles), darunter gilt die Handy-Ansicht.
 - `sw.js`: speichert Bibliotheken, Schriften und Bilder auf dem Gerät, damit die App schneller startet. Änderungen an der Seite selbst kommen sofort an.
 - Anleitung zum Speichern als App: erscheint am Handy gleich nach der Anmeldung, bis sie abgehakt ist. Der Haken gilt pro Gerät (`youth-app-anleitung` im Browserspeicher).
 - `config.js`: Verbindung zu Firebase
