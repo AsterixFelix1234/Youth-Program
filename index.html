@@ -244,7 +244,7 @@ dialog fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:
 .mit>header{position:sticky;top:0;z-index:4}.mit header .in{padding-block:10px}.mit #lt{scroll-margin-top:96px}header :focus-visible{outline-color:#fff}
 #leiste a{color:#e3e4e6;text-decoration:none;font:600 19px/1.2 Barlow,Arial,sans-serif;gap:16px}#leiste a[aria-current]{color:#fff;background:#2c2f32}#leiste [aria-current] svg{stroke:var(--hot)}
 @media(max-width:999px){#leiste{position:absolute;top:calc(100% + 3px);left:0;width:min(330px,100%);max-height:calc(100vh - 84px);max-height:calc(100dvh - 84px);overflow:auto;background:#151619;padding:8px;border-radius:0 0 8px 0;box-shadow:0 12px 28px #0009}#leiste:not(.offen){display:none}#leiste a{min-height:56px;padding:8px 14px;border-radius:6px}#leiste a:focus-visible{outline-offset:-3px}#leiste #raus{width:100%;min-height:52px;margin-top:8px;justify-content:center;border-color:#6b6f75}}
-@media(min-width:1000px){#menue{display:none}#leiste{margin-left:20px}#leiste>div{display:flex;gap:4px}#leiste a{min-height:48px;padding:8px 14px;font-size:16px;gap:8px;border-radius:6px}#leiste svg{width:21px;height:21px}}
+@media(min-width:1000px){#menue{display:none}#leiste{margin-left:20px}#leiste>div{display:flex;gap:4px}#leiste a{min-height:48px;padding:8px 10px;font-size:16px;border-radius:6px;white-space:nowrap}#leiste svg{display:none}}@media(min-width:1000px) and (max-width:1099px){.mit .ort{display:none}}
 .mit .in{padding-block:clamp(22px,3vw,40px)}.mit header>.in{padding-block:10px}
 .mit>section,.mit>main{width:100%}.mit>.in{margin-block:0}.mit #start{min-height:0;display:block}.mit #start h1{font-size:clamp(38px,6vw,60px)}.mit #seam{opacity:.35}
 .kacheln{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:26px}#heim .kacheln{margin-top:16px}
@@ -293,9 +293,20 @@ dialog fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:
 .aleg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px;margin-top:8px}.aleg span{display:inline-flex;align-items:center;gap:7px}.aleg i{width:12px;height:12px;border-radius:50%;flex:none;background:var(--ink)}.aleg .vor{background:none;border:2px solid var(--soft)}.aleg .hoch_{background:var(--red)}
 #atag{min-height:50px;margin:10px 0 0!important;color:var(--ink)!important}
 #profil .tabs{max-width:700px}@media(max-width:620px){#profil .tabs{flex-wrap:wrap}#profil .tabs button{flex:1 1 30%}}
+/* Goal Setting: Ziele der Spieler mit Schritten und Messwert */
+#goal{width:100%}#goal>*{max-width:760px}#gol>p,#gol .hinweis{color:var(--soft)}#gol>p{margin-top:10px}#gol>h3{font:700 26px/1.1 "Barlow Condensed",Barlow,Arial,sans-serif;margin:28px 0 10px}#gol>.reihe{margin-top:16px}#gol .fehlt span{text-align:right;flex:0 1 auto}
+.gok{background:var(--card);border-radius:6px;padding:18px;margin-top:10px}.gok h3{font:700 30px/1.05 "Barlow Condensed",Barlow,Arial,sans-serif;margin:0;overflow-wrap:anywhere}.gok>p{margin-top:6px;overflow-wrap:anywhere;white-space:pre-line}.gok .frist{color:var(--soft);font-weight:600}.gok .spaet{color:var(--red)}
+.gow{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin-top:16px}.gow b{font:700 38px/1 "Barlow Condensed",Barlow,Arial,sans-serif;font-variant-numeric:tabular-nums}.gok .bar{height:10px;border-radius:3px;overflow:hidden;background:var(--k9);margin:8px 0 0}.gok .bar.voll i{background:#1e7b34}
+.goe{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:14px}.goe label{flex:1 1 110px;font-weight:600}.goe input{display:block;font:inherit;font-size:20px;width:100%;height:48px;margin-top:4px;padding:6px 12px;border:2px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}.goe input[aria-invalid=true]{border-color:var(--red)}.goe .btn{min-height:48px}
+.gok details{margin-top:6px}.gok summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:4px}.gok details ul{list-style:none;margin:0;padding:0}.gok details li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.gok h4{margin:18px 0 0;font:700 22px/1.1 "Barlow Condensed",Barlow,Arial,sans-serif}.gos{gap:0;margin-top:4px}.gos li+li{border-top:1px solid var(--line);border-radius:0}.gos label{padding:10px 0;gap:14px;align-items:center;min-height:54px}.gos label span{overflow-wrap:anywhere}.gos small{font-size:15px}.gok .reihe{margin-top:16px}
+.gofrei{margin-top:32px;padding-top:20px;border-top:2px solid var(--line)}.gofrei h3{font:700 26px/1.1 "Barlow Condensed",Barlow,Arial,sans-serif;margin:0 0 6px}#gomsg{margin-top:12px;font-weight:600}#gomsg:empty{display:none}
+#god .hinweis{color:var(--soft);font-size:16px}#god h3{margin:14px 0 0;font:700 22px/1.1 "Barlow Condensed",Barlow,Arial,sans-serif}.gom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px;align-items:end}#gods div{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:8px;margin-bottom:8px}#gods input{margin:0}#gods button{min-height:46px;padding:0;justify-content:center}#gods svg{width:16px;fill:none;stroke:currentColor;stroke-width:2.5}#gosp{justify-self:start}#god .reihe{margin-top:16px}
+@media(max-width:350px){.gok{padding:16px 14px}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .gok .spaet{color:#ff7480}}:root[data-theme=dark] .gok .spaet{color:#ff7480}
 </style></head><body>
-<header><div class="in"><button type="button" id="menue" aria-expanded="false" aria-controls="leiste" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="zu" d="M3 5h18M3 12h18M3 19h18"/><path class="auf" d="M5 5l14 14M19 5L5 19"/></svg>Menü</button><a href="#start"><img src="logo.png" width="72" alt="Logo der Diving Ducks"><span><b>Diving Ducks</b><small>Übungsplan<span class="ort"> · Wiener Neustadt</span></small></span></a><nav id="leiste" aria-label="Bereiche" hidden><div id="lspieler"><a href="#start" data-b="start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Heute</a><a href="#_kalender" data-b="kalender"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 2v5M16 2v5"/></svg>Kalender</a><a href="#_scoreboard" data-b="scoreboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-8h5v8M9 21V5h6v16M15 21v-11h5v11M2 21h20"/></svg>Scoreboard</a><a href="#_testing" data-b="testing"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M12 14l3-4M9 2h6M12 2v4"/></svg>Testing</a></div>
-<div id="ltrainer"><a href="#start" data-b="start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Start</a><a href="#_spieler" data-b="spieler"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-5 3-7 7-7s7 2 7 7M16 4a4 4 0 010 8M18 14c3 1 4 3 4 7"/></svg>Spieler</a><a href="#_kalender" data-b="kalender"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 2v5M16 2v5"/></svg>Kalender</a><a href="#_befinden" data-b="befinden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Befinden</a><a href="#_testing" data-b="testing"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M12 14l3-4M9 2h6M12 2v4"/></svg>Testing</a><a href="#_mehr" data-b="mehr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Mehr</a></div></nav><button type="button" id="bef" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Befinden</button><button class="btn" id="raus" hidden>Abmelden</button></div></header>
+<header><div class="in"><button type="button" id="menue" aria-expanded="false" aria-controls="leiste" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="zu" d="M3 5h18M3 12h18M3 19h18"/><path class="auf" d="M5 5l14 14M19 5L5 19"/></svg>Menü</button><a href="#start"><img src="logo.png" width="72" alt="Logo der Diving Ducks"><span><b>Diving Ducks</b><small>Übungsplan<span class="ort"> · Wiener Neustadt</span></small></span></a><nav id="leiste" aria-label="Bereiche" hidden><div id="lspieler"><a href="#start" data-b="start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Heute</a><a href="#_kalender" data-b="kalender"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 2v5M16 2v5"/></svg>Kalender</a><a href="#_scoreboard" data-b="scoreboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-8h5v8M9 21V5h6v16M15 21v-11h5v11M2 21h20"/></svg>Scoreboard</a><a href="#_testing" data-b="testing"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M12 14l3-4M9 2h6M12 2v4"/></svg>Testing</a><a href="#_ziele" data-b="ziele" class="weg"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.01"/></svg>Ziele</a></div>
+<div id="ltrainer"><a href="#start" data-b="start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Start</a><a href="#_spieler" data-b="spieler"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-5 3-7 7-7s7 2 7 7M16 4a4 4 0 010 8M18 14c3 1 4 3 4 7"/></svg>Spieler</a><a href="#_kalender" data-b="kalender"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 2v5M16 2v5"/></svg>Kalender</a><a href="#_befinden" data-b="befinden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Befinden</a><a href="#_testing" data-b="testing"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M12 14l3-4M9 2h6M12 2v4"/></svg>Testing</a><a href="#_ziele" data-b="ziele"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.01"/></svg>Goal Setting</a><a href="#_mehr" data-b="mehr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Mehr</a></div></nav><button type="button" id="bef" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Befinden</button><button class="btn" id="raus" hidden>Abmelden</button></div></header>
 <main id="heim" class="in" hidden></main>
 <main id="start" class="field"><svg id="seam" viewBox="0 0 1000 700" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"></svg><div class="in">
 <h1 id="titel">Youth Program <em>Diving Ducks</em></h1><p><span id="intro">Wähle dein Profil und starte mit deinem Tagesprogramm.</span></p>
@@ -308,7 +319,7 @@ dialog fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:
 <div class="oben"><a class="btn" href="#start" id="wechsel">Alle Spieler</a></div>
 <div class="who"><h1 id="name"></h1><p id="date"></p><p id="rank" aria-live="polite"></p></div>
 <div id="prog"><div id="count" aria-live="polite"></div><div id="seg" aria-hidden="true"></div><p id="cheer"></p></div></div></section>
-<div class="unter" id="profil" hidden><div class="tabs" role="group" aria-label="Bereich des Spielers"><button type="button" data-u="fort">Fortschritt</button><button type="button" data-u="arm">Befinden</button><button type="button" data-u="plan">Plan</button><button type="button" data-u="kalender">Kalender</button><button type="button" data-u="testing">Testing</button></div></div>
+<div class="unter" id="profil" hidden><div class="tabs" role="group" aria-label="Bereich des Spielers"><button type="button" data-u="fort">Fortschritt</button><button type="button" data-u="arm">Befinden</button><button type="button" data-u="plan">Plan</button><button type="button" data-u="kalender">Kalender</button><button type="button" data-u="testing">Testing</button><button type="button" data-u="ziele">Ziele</button></div></div>
 <section class="in" id="inhalt"><div id="ziel" hidden></div><div id="fort" hidden></div><div id="arm" hidden></div><div class="kopf" id="lkopf"><h2 id="lt" tabindex="-1"></h2><button class="btn" id="heute">Zurück zu heute</button></div><p id="vor"></p><p id="unab" hidden></p><div id="felder"></div>
 <div class="foot" id="foot"><button class="btn" id="copy">Tagesstand kopieren</button><p id="msg" role="status">Zum Einfügen in eine Nachricht an deinen Trainer.</p></div>
 <div class="kacheln" id="kacheln"></div>
@@ -330,6 +341,7 @@ dialog fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:
 <div id="ktag"></div></section>
 <section id="tst" class="in" hidden><h2 id="tsh" tabindex="-1">Testing</h2><div class="tsw" id="tswahl"><label>Spieler<select id="tsp"></select></label><label>Testing<select id="tsd"></select></label></div>
 <div id="tserg"></div><div id="tsdab"></div><div class="reihe" id="tstun" hidden><button type="button" class="btn ja" id="tsneu">Testing-Tag starten</button><button type="button" class="btn" id="tsaend">Testing bearbeiten</button></div><p id="tsmsg" role="status"></p></section>
+<section id="goal" class="in" hidden><h2 id="goh" tabindex="-1">Goal Setting</h2><div id="gol"></div><p id="gomsg" role="status"></p></section>
 <section id="mehr" class="in weg"><h2>Mehr</h2><div id="admin" hidden><a class="zeile" href="#_scoreboard">Scoreboard</a><button class="zeile" id="vorl">Trainingspläne</button><button class="zeile" id="rollen">Positionen zuordnen</button><button class="zeile" id="neuSp">Spieler hinzufügen</button><button class="zeile" id="pwadmin">Passwort ändern</button><button class="zeile" id="seed" hidden>Startplan laden</button><p id="admsg" role="status"></p></div></section>
 <section id="board"><div class="in"><h2>Scoreboard</h2><div class="tabs wert" role="group" aria-label="Wertung" id="wert2"><button type="button" data-w="kg">Bewegtes Gewicht</button><button type="button" data-w="plus">Verbesserung</button></div><div id="boards"></div><p id="state" role="status"></p></div></section>
 <dialog id="befd" aria-labelledby="befh"><h2 id="befh" tabindex="-1">Wie fühlst du dich heute?</h2><p class="hinweis">Das sehen nur du und dein Trainer.</p><div id="befl"></div><p id="befs" role="status"></p><div class="reihe"><button type="button" class="btn ja" id="befx">Fertig</button></div></dialog>
@@ -378,6 +390,13 @@ dialog fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:
 <label for="tstab">Ergebnisse aus einer Tabelle einfügen (freiwillig)</label><textarea id="tstab" rows="3" spellcheck="false" aria-describedby="tstabh"></textarea>
 <p class="hinweis" id="tstabh">In der Google-Tabelle die Zeilen von Player bis Notes markieren, kopieren und hier einfügen.</p><div id="tsm"></div>
 <p id="tsae" role="alert"></p><div class="reihe"><button class="btn ja" id="tsas">Speichern</button><button class="btn" type="button" id="tsax">Abbrechen</button><button class="btn" type="button" id="tsaw">Testing löschen</button></div></form></dialog>
+<dialog id="god" aria-labelledby="godh"><form id="gof" autocomplete="off"><h2 id="godh"></h2>
+<label for="got">Was ist das Ziel?</label><input id="got" maxlength="80" placeholder="Kniebeuge mit 80 kg" required>
+<label for="gowa">Warum ist es wichtig? (freiwillig)</label><textarea id="gowa" rows="2" maxlength="400"></textarea>
+<label for="gob">Bis wann? (freiwillig)</label><div class="schnell" id="gobs"><button type="button" data-m="1">1 Monat</button><button type="button" data-m="3">3 Monate</button><button type="button" data-m="6">6 Monate</button></div><input type="date" id="gob">
+<h3>In Zahlen (freiwillig)</h3><p class="hinweis" id="gozh">Damit sieht man, wie weit es noch ist.</p><div class="gom"><div><label for="goz0">Stand heute</label><input id="goz0" inputmode="decimal" maxlength="9" placeholder="60"></div><div><label for="goz1">Ziel</label><input id="goz1" inputmode="decimal" maxlength="9" placeholder="80"></div><div><label for="goz2">Einheit</label><input id="goz2" maxlength="10" list="gozl" placeholder="kg"><datalist id="gozl"><option value="kg"><option value="mph"><option value="cm"><option value="m"><option value="sec"><option value="Wdh."></datalist></div></div>
+<h3>Schritte zum Ziel (freiwillig)</h3><p class="hinweis">Kleine Etappen zum Abhaken, der Reihe nach.</p><div id="gods"></div><button type="button" class="btn" id="gosp">Weiterer Schritt</button>
+<p id="goer" role="alert"></p><div class="reihe"><button class="btn ja" id="gosa">Speichern</button><button class="btn" type="button" id="goab">Abbrechen</button><button class="btn" type="button" id="gowe">Ziel löschen</button></div></form></dialog>
 <dialog id="pd" aria-labelledby="pt"><form id="pf"><h2 id="pt">Passwort ändern</h2><input id="pu" name="username" autocomplete="username" hidden>
 <label for="pa">Aktuelles Passwort</label><input id="pa" type="password" autocomplete="current-password" required>
 <label for="pn">Neues Passwort, mindestens 8 Zeichen</label><input id="pn" type="password" autocomplete="new-password" minlength="8" maxlength="100" required>
@@ -497,7 +516,7 @@ function board(){
  const w=week(0),m=month(0);
  const bw=box('Diese Woche',tag(w[0],{day:'numeric',month:'short'})+' bis '+tag(w[1],{day:'numeric',month:'short'}),w,week(-1),'Letzte Woche'),bm=box('Dieser Monat',tag(m[0],{month:'long',year:'numeric'}),m,month(-1),'Letzter Monat');
  $('boards').innerHTML=bw+bm;$('board').hidden=!!cur||gast||gymOffen||(!!fb&&!admin);$('mini').innerHTML=zeitraum==='woche'?bw:bm;
- testMalen();bereichMalen();
+ testMalen();goMalen();bereichMalen();
  document.querySelectorAll('.wert button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.w===wertung));
  $('tw').setAttribute('aria-pressed',zeitraum==='woche');$('tm').setAttribute('aria-pressed',zeitraum==='monat');
  if(cur){const z=zeitraum==='woche'?w:m,t=table(...z),me=t.find(x=>x.id===cur.id),wann=zeitraum==='woche'?'diese Woche':'diesen Monat',selbst=darf()&&!admin,vor=me&&t.filter(x=>x.punkte>me.punkte).pop();
@@ -675,8 +694,10 @@ function list(){
 /* ===== Bereiche: immer nur einer ist sichtbar, gewählt über das Menü. In der Adresse steht #_name, #start ist die Hauptseite.
    Der Unterstrich trennt sie von den Kennungen der Spieler. ===== */
 let profil='fort',ansicht='wo',zuTag=false;
-const BEREICHE={spieler:['kalender','scoreboard','testing'],trainer:['spieler','kalender','befinden','testing','mehr','scoreboard']};
-const bereich=()=>{const b=location.hash.slice(2);return location.hash[1]==='_'&&BEREICHE[admin?'trainer':'spieler'].includes(b)&&(admin||b!=='testing'||!$('tst').hidden)?b:'start'};
+const BEREICHE={spieler:['kalender','scoreboard','testing','ziele'],trainer:['spieler','kalender','befinden','testing','ziele','mehr','scoreboard']};
+const bereich=()=>{const b=location.hash.slice(2).split('/')[0];return location.hash[1]==='_'&&BEREICHE[admin?'trainer':'spieler'].includes(b)&&(admin||!NURDA[b]||!$(NURDA[b]).hidden)?b:'start'};
+/* Diese Bereiche gibt es für Spieler nur, wenn es etwas zu sehen gibt oder sie freigeschaltet sind */
+const NURDA={testing:'tst',ziele:'goal'};
 const kachel=(z,t,w,s,x='',k='')=>`<a class="kachel ${k}" href="#_${z}"><span>${t}</span><b>${w}</b>${x}<small>${s}</small></a>`;
 const testKachel=()=>$('tst').hidden||testZu||!tests[0]?'':kachel('testing','Letztes Testing',esc(tests[0].name),testTag(tests[0].datum));
 /* Anleitung zum Speichern als App: gleich nach der Anmeldung, vor allem anderen, einmal pro Besuch bis sie abgehakt ist.
@@ -714,13 +735,13 @@ function bereichMalen(){
  /* Ohne Datenbank oder vor der Anmeldung gibt es keine Bereiche */
  const ich_=da&&!admin,einer=da&&admin&&!!cur,leitung=da&&admin&&!cur,s=(x,y)=>!da||(ich_?b===x:einer&&profil===y);
  const jetzt=einer?'spieler':admin&&b==='scoreboard'?'mehr':b;
- document.querySelectorAll('#leiste a').forEach(a=>{if(a.dataset.b===jetzt)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');if(a.dataset.b==='testing')a.classList.toggle('weg',!admin&&$('tst').hidden)});
+ document.querySelectorAll('#leiste a').forEach(a=>{if(a.dataset.b===jetzt)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');const n=NURDA[a.dataset.b];if(n)a.classList.toggle('weg',!admin&&$(n).hidden)});
  for(const i of['felder','vor','unab'])zeig(i,s('start','plan'));zeig('lkopf',s('start','plan'));zeig('foot',s('start'));zeig('kacheln',ich_&&b==='start');
  for(const i of['wkopf','week','wlegende','ziel'])zeig(i,s('kalender','kalender'));zeig('fort',s('','fort'));zeig('arm',einer&&profil==='arm');zeig('befu',leitung&&b==='befinden');zeig('platz',s('scoreboard'));zeig('state2',s('scoreboard'));
- zeig('phead',!ich_||b==='start');zeig('prog',!einer||profil==='plan'||profil==='kalender');zeig('inhalt',!(ich_&&b==='testing')&&!(einer&&profil==='testing'));
+ zeig('phead',!ich_||b==='start');zeig('prog',!einer||profil==='plan'||profil==='kalender');zeig('inhalt',!(ich_&&NURDA[b])&&!(einer&&NURDA[profil]));
  $('wtitel').textContent=einer?'Kalender von '+cur.name:'Dein Kalender';
  $('profil').hidden=!einer;document.querySelectorAll('#profil button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.u===profil));
- zeig('tst',s('testing','testing')||leitung&&b==='testing');zeig('tsdab',!einer);zeig('tstun',!einer);
+ zeig('tst',s('testing','testing')||leitung&&b==='testing');zeig('goal',s('ziele','ziele')||leitung&&b==='ziele');zeig('tsdab',!einer);zeig('tstun',!einer);
  zeig('start',!leitung||b==='spieler');$('heim').hidden=!(leitung&&b==='start');zeig('mehr',leitung&&b==='mehr');zeig('board',!leitung||b==='scoreboard');
  zeig('ansicht',leitung&&b==='kalender'&&TEAM.length>0);document.querySelectorAll('#ansicht button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===ansicht));
  document.querySelector('footer').classList.toggle('weg',gymOffen||da&&(admin||b!=='start'));
@@ -732,7 +753,7 @@ function kachelnMalen(){
  const z=zielVon(cur,today),n=gymTage(cur,0).filter(Boolean).length,t=table(...week(0)),me=t.find(x=>x.id===cur.id),vor=me&&t.filter(x=>x.punkte>me.punkte).pop(),g=[0,1,2,3,4,5,6].map(i=>add(week(0)[0],i)).filter(d=>iso(d)<=iso(today)&&(felderVon(cur,d).length||geworfen(cur,d))).length;
  const h=(trainDa?kachel('kalender','Wochenziel',z?`${n} von ${z}`:'Festlegen',z?(n>=z?'Geschafft':`Noch ${z-n}-mal ins Gym`):'Wie oft willst du ins Gym?',z?`<i class="zs" aria-hidden="true">${Array.from({length:z},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</i>`:'',z&&n>=z?'voll':''):'')
   +kachel('scoreboard','Scoreboard',me?`Platz ${me.platz}`:'Noch offen',vor?`${inKg(vor.punkte-me.punkte)} hinter ${esc(vor.name)}`:me?(t.filter(x=>x.platz===1).length>1?'Geteilter Platz 1':'Du führst diese Woche'):'Diese Woche noch kein Gewicht')
-  +kachel('kalender','Kalender',`${g} ${g===1?'Tag':'Tage'}`,'diese Woche trainiert')+testKachel();
+  +kachel('kalender','Kalender',`${g} ${g===1?'Tag':'Tage'}`,'diese Woche trainiert')+goKachel()+testKachel();
  if($('kacheln').innerHTML!==h)$('kacheln').innerHTML=h}
 /* Hauptseite für Admin und Trainer: Wer war da, wer fehlt? */
 function heimMalen(){
@@ -742,10 +763,10 @@ function heimMalen(){
  else if(!TEAM.length)h+='<p>Es gibt noch keine Spieler. Unter „Mehr“ kannst du sie hinzufügen.</p>';
  else{
   const l=TEAM.map(p=>({p,n:gymTage(p,0).filter(Boolean).length,z:zielWoche(p,0)})),hier=TEAM.filter(p=>imGym(p,today)),dehn=TEAM.filter(p=>imStretch(p,today)),wer=(l,leer)=>l.length?l.slice(0,3).map(p=>esc(p.name)).join(', ')+(l.length>3?` und noch ${l.length-3}`:''):leer,mit=l.filter(x=>x.z),f=l.filter(x=>!x.n),war=l.length-f.length,c=table(...week(0)).filter(x=>x.platz===1);
-  h+=`<div class="kacheln">${kachel('kalender','Heute im Gym',`${hier.length} von ${TEAM.length}`,wer(hier,'Noch niemand'),'','monat')}${kachel('kalender','Heute Stretching',`${dehn.length} von ${TEAM.length}`,wer(dehn,'Noch niemand'),'','dehnen')}${kachel('kalender','Ziel erreicht',mit.length?`${mit.filter(x=>x.n>=x.z).length} von ${mit.length}`:'Noch offen',`${war} Spieler ${war===1?'war':'waren'} diese Woche im Gym`,'','woche')}${kachel('scoreboard','Champion',c.length>1?`${c.length} gleichauf`:c.length?esc(c[0].name):'Noch offen',c.length?`diese Woche, ${inKg(c[0].punkte).replace(' ','\u00a0')}`:'diese Woche')}${testKachel()}</div>`;
+  h+=`<div class="kacheln">${kachel('kalender','Heute im Gym',`${hier.length} von ${TEAM.length}`,wer(hier,'Noch niemand'),'','monat')}${kachel('kalender','Heute Stretching',`${dehn.length} von ${TEAM.length}`,wer(dehn,'Noch niemand'),'','dehnen')}${kachel('kalender','Wochenziel erreicht',mit.length?`${mit.filter(x=>x.n>=x.z).length} von ${mit.length}`:'Noch offen',`${war} Spieler ${war===1?'war':'waren'} diese Woche im Gym`,'','woche')}${kachel('scoreboard','Champion',c.length>1?`${c.length} gleichauf`:c.length?esc(c[0].name):'Noch offen',c.length?`diese Woche, ${inKg(c[0].punkte).replace(' ','\u00a0')}`:'diese Woche')}${goKachel()}${testKachel()}</div>`;
   const bs=TEAM.map(armStand),rot=bs.filter(x=>x.rot.length),bn=TEAM.filter(p=>fuehlVon(p,today)).length;
   h+=`<h3>Schmerzen oder müder Arm (${rot.length})</h3>${rot.length?`<ul class="fb zwei">${rot.map(standHtml).join('')}</ul>`:`<p>${bs.some(x=>x.neu)?'Bei den letzten Einträgen ist niemand auffällig.':'Noch hat niemand etwas eingetragen.'}</p>`}<ul class="fb kurz" style="margin-top:4px"><li><a href="#_befinden"><b>Alle ansehen</b><span>Heute eingetragen: ${bn} von ${TEAM.length}</span></a></li></ul>`;
-  if(f.length)h+=`<h3>Diese Woche noch nicht im Gym</h3><ul class="fehlt">${f.slice(0,6).map(x=>`<li><a href="#${x.p.id}"><b>${esc(x.p.name)}</b><span>${x.z?`Ziel ${x.z}-mal`:'Noch kein Ziel'}</span></a></li>`).join('')}${f.length>6?`<li><a class="woche" href="#_kalender"><span>Alle ${f.length} in der Gym-Woche ansehen</span></a></li>`:''}</ul>`}
+  if(f.length)h+=`<h3>Diese Woche noch nicht im Gym</h3><ul class="fehlt">${f.slice(0,6).map(x=>`<li><a href="#${x.p.id}"><b>${esc(x.p.name)}</b><span>${x.z?`Ziel ${x.z}-mal`:'Noch kein Wochenziel'}</span></a></li>`).join('')}${f.length>6?`<li><a class="woche" href="#_kalender"><span>Alle ${f.length} in der Gym-Woche ansehen</span></a></li>`:''}</ul>`}
  if(heimStand!==h){heimStand=h;$('heim').innerHTML=h}}
 let heimStand='';
 $('heim').addEventListener('click',e=>{const k=e.target.closest('.monat,.woche,.dehnen');if(!k)return;ansicht=k.classList.contains('monat')?'kal':k.classList.contains('dehnen')?'st':'wo';if(ansicht==='kal'){kalMonat=kalTag=iso(today);kalMonat=kalMonat.slice(0,7);kalWer=''}else woNr=0});
@@ -1102,7 +1123,10 @@ function verbinden(){
   if(q.metadata.fromCache&&!testDa&&!q.docs.length)return;
   tests=q.docs.map(x=>{const v=x.data(),w={},extra=extraRein(v.tests);for(const k in v.werte||{})if(/^[a-z][a-z0-9-]{1,29}$/.test(k))w[k]=testRein(v.werte[k],extra);return{id:x.id,datum:v.datum,name:text(v.name,60),dabei:clean(v.dabei),extra,werte:w}}).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x.datum)).sort((a,b)=>b.datum.localeCompare(a.datum)||b.id.localeCompare(a.id));
   testDa=true;testZu='';board()},e=>{tests=[];testDa=false;testZu=e.code==='permission-denied'?'Das Testing ist noch nicht freigeschaltet. Veröffentliche dafür die neuen Rules in Firebase.':'Das Testing ist gerade nicht erreichbar. Lade die Seite neu.';board()}));
- stopp=()=>{clearTimeout(slow);tests=[];testDa=false;testZu=testWer=testId=testStand='';$('tsmsg').textContent='';clearTimeout(punkteUhr);ab.forEach(x=>x());namen={};standDocs={};geschrieben={};punkteDa=namenDa=false;stopp=null};
+ if(fb){const zu=e=>{goals=[];goDa=false;goZu=e.code==='permission-denied'?'Goal Setting ist noch nicht freigeschaltet. Veröffentliche dafür die neuen Rules in Firebase.':'Goal Setting ist gerade nicht erreichbar. Lade die Seite neu.';board()};
+  ab.push((nurIch?db.collection('ziele').where('spieler','==',ich):db.collection('ziele')).onSnapshot(LIVE,q=>{if(q.metadata.fromCache&&!goDa&&!q.docs.length)return;goals=q.docs.map(x=>goRein(x.id,x.data())).filter(Boolean);goDa=true;goZu='';board()},zu));
+  if(admin)ab.push(db.doc('schalter/ziele').onSnapshot(q=>{goFrei=q.exists&&q.data().spieler===true;board()},()=>{}))}
+ stopp=()=>{clearTimeout(slow);goals=[];goDa=goFrei=false;goZu=goStand='';$('gomsg').textContent='';tests=[];testDa=false;testZu=testWer=testId=testStand='';$('tsmsg').textContent='';clearTimeout(punkteUhr);ab.forEach(x=>x());namen={};standDocs={};geschrieben={};punkteDa=namenDa=false;stopp=null};
 }
 /* Werte und Namen fürs Scoreboard nachtragen, nur wenn sich etwas geändert hat.
    Berechnet wird jeder Monat mit Daten, unabhängig von der Uhr dieses Geräts. */
@@ -1407,6 +1431,91 @@ $('tsaf').addEventListener('submit',async e=>{e.preventDefault();const datum=$('
  const n=Object.keys(werte).length,offen=tZeilen.length-n;
  /* Ein leeres werte würde bei einem vorhandenen Testing alles löschen */
  if(await sichern($('tsas'),'tsae',()=>db.doc('testing/'+id).set({datum,name,dabei,...(extra.length||alt?.extra.length?{tests:extra}:{}),...(n||!alt?{werte}:{})},{merge:true}))){testId=id;$('tsa').close();$('tsmsg').textContent=(alt?name+' ist gespeichert.':name+' ist gestartet. Tippe auf einen Spieler, um Ergebnisse einzutragen.')+(n?` Ergebnisse übernommen: ${n}.`:'')+(offen?` Nicht übernommen: ${offen}.`:'');testMalen()}});
+/* ===== Goal Setting: ziele/{id} = {spieler, titel, angelegt, warum?, bis?, schritte:[{id, text}], start?, ziel?, einheit?, stand:{schrittId:tag}, werte:{tag:zahl}, erreicht?}
+   Anlegen und ändern dürfen nur Admin und Trainer. Spieler sehen ihre eigenen Ziele erst, wenn der Admin sie freischaltet (schalter/ziele).
+   Dann dürfen sie abhaken und ihren Stand eintragen. Geprüft wird das in den Rules, nicht nur hier. Das Wochenziel fürs Gym ist etwas anderes. ===== */
+let goals=[],goDa=false,goZu='',goFrei=false,goStand='',goEdit=null,goFuer='';
+const TAG=/^\d{4}-\d\d-\d\d$/;
+const goRein=(id,v)=>{if(!/^[a-z][a-z0-9-]{1,29}$/.test(v.spieler)||!text(v.titel,80))return null;
+ const paar=(o,k,f)=>Object.fromEntries(Object.entries(o||{}).filter(([a,b])=>k.test(a)&&f(b))),zahl=x=>typeof x==='number'&&isFinite(x),S=/^s[a-z0-9]{4,30}$/;
+ return{id,spieler:v.spieler,titel:text(v.titel,80),warum:text(v.warum,400),angelegt:text(v.angelegt,10),bis:TAG.test(v.bis)?v.bis:'',erreicht:TAG.test(v.erreicht)?v.erreicht:'',
+  schritte:(Array.isArray(v.schritte)?v.schritte:[]).filter(x=>x&&S.test(x.id)&&text(x.text,120)).slice(0,20).map(x=>({id:x.id,text:text(x.text,120)})),
+  ...(zahl(v.start)&&zahl(v.ziel)&&v.start!==v.ziel?{start:v.start,ziel:v.ziel,einheit:text(v.einheit,10)}:{}),stand:paar(v.stand,S,x=>TAG.test(x)),werte:paar(v.werte,TAG,zahl)}};
+const goJetzt=z=>{const k=Object.keys(z.werte).sort().pop();return k?z.werte[k]:z.start};
+const goAnteil=z=>Math.max(0,Math.min(1,(goJetzt(z)-z.start)/(z.ziel-z.start)));
+const goSchritte=z=>z.schritte.filter(x=>z.stand[x.id]).length;
+/* Alles geschafft, was man messen oder abhaken kann */
+const goReif=z=>(z.ziel!=null||z.schritte.length>0)&&(z.ziel==null||goAnteil(z)>=1)&&goSchritte(z)===z.schritte.length;
+const goZahl=(n,z)=>komma(n)+(z.einheit?' '+esc(z.einheit):'');
+const goVon=id=>goals.filter(z=>z.spieler===id&&!z.erreicht).sort((a,b)=>(a.bis||'9').localeCompare(b.bis||'9')||a.angelegt.localeCompare(b.angelegt)||a.id.localeCompare(b.id));
+const goFertig=id=>goals.filter(z=>z.spieler===id&&z.erreicht).sort((a,b)=>b.erreicht.localeCompare(a.erreicht));
+const goTage=z=>Math.round((new Date(z.bis+'T12:00')-new Date(iso(today)+'T12:00'))/864e5);
+const goFrist=z=>{if(!z.bis)return'';const n=goTage(z);return n<0?`seit ${n===-1?'gestern':-n+' Tagen'} überfällig`:n===0?'heute':n===1?'noch 1 Tag':`noch ${n} Tage`};
+const goSpieler=()=>cur||(location.hash.startsWith('#_ziele/')?TEAM.find(p=>'#_ziele/'+p.id===location.hash):null)||null;
+/* Kachel auf der Hauptseite: beim Spieler das nächste Ziel, bei Admin und Trainer der Überblick */
+const goKachel=()=>{if($('goal').hidden||goZu)return'';
+ if(admin)return kachel('ziele','Goal Setting',`${TEAM.filter(p=>goals.some(z=>z.spieler===p.id)).length} von ${TEAM.length}`,'Spieler haben Ziele');
+ const z=goVon(cur.id)[0];if(!z)return'';const n=z.schritte.find(x=>!z.stand[x.id]),f=goFrist(z),a=z.schritte.length?goSchritte(z)/z.schritte.length:z.ziel!=null?goAnteil(z):null;
+ return kachel('ziele','Dein nächstes Ziel',esc(z.titel),n?'Nächster Schritt: '+esc(n.text):f?f[0].toUpperCase()+f.slice(1):'Tippe hier für deinen Stand',a==null?'':`<span class="bar"><i style="width:${a*100}%"></i></span>`)};
+function goKarte(z){
+ const t=Object.keys(z.werte).sort().reverse(),a=z.ziel!=null?goAnteil(z):0,k=goSchritte(z),f=goFrist(z);
+ if(z.erreicht)return `<article class="gok" data-z="${z.id}"><h3>${esc(z.titel)}</h3><p class="frist">Geschafft am ${testTag(z.erreicht)}${z.ziel!=null?`, von ${goZahl(z.start,z)} auf ${goZahl(goJetzt(z),z)}`:''}</p><div class="reihe"><button type="button" class="btn gozu">Wieder öffnen</button>${admin?'<button type="button" class="btn goed">Bearbeiten</button>':''}</div></article>`;
+ return `<article class="gok" data-z="${z.id}"><h3>${esc(z.titel)}</h3>${z.bis?`<p class="frist${goTage(z)<0?' spaet':''}">Bis ${testTag(z.bis)}, ${f}</p>`:''}${z.warum?`<p>${esc(z.warum)}</p>`:''}`
+ +(z.ziel!=null?`<div class="gow"><b>${goZahl(goJetzt(z),z)}</b><span>Ziel ${goZahl(z.ziel,z)}, Start ${goZahl(z.start,z)}</span></div><div class="bar${a>=1?' voll':''}"><i style="width:${a*100}%"></i></div>
+<form class="goe"><label for="gow-${z.id}">Neuer Stand${z.einheit?` (${esc(z.einheit)})`:''}<input id="gow-${z.id}" inputmode="decimal" maxlength="9" autocomplete="off"></label><button class="btn">Eintragen</button></form>${t.length?`<details><summary>Verlauf (${t.length===1?'1 Eintrag':t.length+' Einträge'})</summary><ul>${t.map(x=>`<li><span>${testTag(x)}</span><b>${goZahl(z.werte[x],z)}</b></li>`).join('')}</ul></details>`:''}`:'')
+ +(z.schritte.length?`<h4>${k} von ${z.schritte.length} Schritten geschafft</h4><ul class="list gos">${z.schritte.map(x=>`<li><label><input type="checkbox" id="gos-${z.id}-${x.id}" value="${x.id}" ${z.stand[x.id]?'checked':''}><span>${esc(x.text)}${z.stand[x.id]?`<small>Geschafft am ${testTag(z.stand[x.id])}</small>`:''}</span></label></li>`).join('')}</ul>`:'')
+ +`<div class="reihe"><button type="button" class="btn${goReif(z)?' ja':''} goja">Ziel geschafft</button>${admin?'<button type="button" class="btn goed">Bearbeiten</button>':''}</div></article>`}
+function goMalen(){
+ const da=!!fb&&!gast&&!gymOffen&&planDa&&TEAM.length>0&&(admin?goDa||!!goZu:goDa&&!!cur);$('goal').hidden=!da;if(!da){goStand='';return}
+ const p=goSpieler();let h='';$('goh').textContent=!admin?'Deine Ziele':p?'Ziele von '+p.name:'Goal Setting';
+ if(goZu)h=`<p>${esc(goZu)}</p>`;
+ else if(!p){
+  const mit=TEAM.filter(x=>goals.some(z=>z.spieler===x.id)),ohne=TEAM.filter(x=>!mit.includes(x)),li=(x,t)=>`<li><a href="#_ziele/${x.id}"><b>${esc(x.name)}</b><span>${t}</span></a></li>`;
+  h=`<p>Geh mit jedem Spieler die Ziele durch und halte sie hier fest. ${mit.length} von ${TEAM.length} ${mit.length===1?'hat':'haben'} schon Ziele.</p>`
+  +(ohne.length?`<h3>Noch ohne Ziel</h3><ul class="fehlt">${ohne.map(x=>li(x,'Ziele festlegen')).join('')}</ul>`:'')
+  +(mit.length?`<h3>Mit Zielen</h3><ul class="fehlt">${mit.map(x=>{const o=goVon(x.id),g=goFertig(x.id).length,s=o.filter(z=>z.bis&&goTage(z)<0).length;return li(x,[o.length?`${o.length} ${o.length===1?'Ziel':'Ziele'} offen`:'',g?`${g} geschafft`:'',s?`${s} überfällig`:''].filter(Boolean).join(', '))}).join('')}</ul>`:'')
+  +`<div class="gofrei"><h3>Ansicht der Spieler</h3><p class="hinweis">${goFrei?'Freigeschaltet: Jeder Spieler sieht seine eigenen Ziele und kann sie abhaken.':'Gesperrt: Nur Admin und Trainer sehen die Ziele.'}</p>${trainer?'':`<div class="reihe"><button type="button" class="btn" id="gofr">${goFrei?'Für Spieler sperren':'Für Spieler freischalten'}</button></div>`}</div>`}
+ else{
+  const o=goVon(p.id),g=goFertig(p.id),i=TEAM.indexOf(p),n=TEAM[i+1];
+  h=(admin&&!cur?'<div class="reihe"><a class="btn" href="#_ziele">Alle Spieler</a></div>':'')+(o.length?o.map(goKarte).join(''):`<p>${g.length?'Gerade ist kein Ziel offen.':admin?'Noch keine Ziele. Besprich mit '+esc(p.name)+', was als Nächstes wichtig ist.':'Du hast noch keine Ziele. Dein Trainer legt sie mit dir fest.'}</p>`)
+  +(admin?`<div class="reihe"><button type="button" class="btn ja" id="goneu">Neues Ziel</button>${!cur&&n?`<a class="btn" href="#_ziele/${n.id}">Weiter zu ${esc(n.name)}</a>`:''}</div>`:'')+(g.length?`<h3>Geschafft (${g.length})</h3>${g.map(goKarte).join('')}`:'')}
+ if(h===goStand)return;
+ /* Angefangene Eingaben, offene Verläufe und der Fokus bleiben beim Neuzeichnen erhalten */
+ const box=$('gol'),ein=[...box.querySelectorAll('.goe input')].map(x=>[x.id,x.value]),auf=[...box.querySelectorAll('details[open]')].map(x=>x.closest('.gok').dataset.z),fokus=box.contains(document.activeElement)?document.activeElement.id:'';
+ goStand=h;box.innerHTML=h;ein.forEach(([k,v])=>{if($(k))$(k).value=v});box.querySelectorAll('details').forEach(x=>{x.open=auf.includes(x.closest('.gok').dataset.z)});if(fokus)$(fokus)?.focus({preventScroll:true})}
+const goSetzen=(id,x)=>db.doc('ziele/'+id).set(x,{merge:true}).then(()=>true,()=>{$('gomsg').textContent='Speichern hat nicht geklappt. Prüfe deine Verbindung.';goStand='';goMalen();return false});
+const goBei=e=>goals.find(z=>z.id===e.target.closest('.gok')?.dataset.z);
+$('gol').addEventListener('change',e=>{const z=goBei(e);if(!z||!e.target.matches('.gos input'))return;$('gomsg').textContent='';
+ goSetzen(z.id,{stand:{[e.target.value]:e.target.checked?iso(new Date()):fb.firestore.FieldValue.delete()}})});
+$('gol').addEventListener('submit',e=>{e.preventDefault();const z=goBei(e),i=e.target.querySelector('input');if(!z)return;const n=testZahl(i.value,'',true);$('gomsg').textContent='';
+ if(n==null){i.setAttribute('aria-invalid','true');$('gomsg').textContent='Bitte eine Zahl eintragen, zum Beispiel 72,5.';i.focus();return}
+ i.value='';i.removeAttribute('aria-invalid');goSetzen(z.id,{werte:{[iso(new Date())]:n}})});
+$('gol').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='goneu'){goFormular(null,goSpieler());return}
+ if(b.id==='gofr'){const an=!goFrei;if(b.textContent!=='Wirklich freischalten?'&&an){b.textContent='Wirklich freischalten?';return}
+  if(await sichern(b,'gomsg',()=>db.doc('schalter/ziele').set({spieler:an})))$('gomsg').textContent=an?'Freigeschaltet. Spieler sehen ihre Ziele, sobald sie die Seite neu öffnen.':'Gesperrt. Das gilt, sobald die Spieler die Seite neu öffnen.';return}
+ const z=goBei(e);if(!z)return;$('gomsg').textContent='';
+ if(b.classList.contains('goed'))goFormular(z,TEAM.find(p=>p.id===z.spieler));
+ else if(b.classList.contains('goja')||b.classList.contains('gozu')){const ja=b.classList.contains('goja');if(await goSetzen(z.id,{erreicht:ja?iso(new Date()):fb.firestore.FieldValue.delete()})){$('gomsg').textContent=ja?`„${z.titel}“ ist geschafft.`:`„${z.titel}“ ist wieder offen.`}}});
+/* Ziel anlegen oder ändern */
+const goZeile=x=>{const d=document.createElement('div');d.dataset.s=x?.id||'';d.innerHTML='<input maxlength="120" aria-label="Schritt"><button type="button" class="btn" aria-label="Schritt entfernen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button>';d.firstChild.value=x?.text||'';$('gods').append(d);$('gosp').hidden=$('gods').children.length>=20;return d.firstChild};
+function goFormular(z,p){if(!admin||!p)return;goEdit=z;goFuer=p.id;$('gof').reset();$('goer').textContent='';$('godh').textContent=z?'Ziel bearbeiten':'Neues Ziel für '+p.name;$('gowe').hidden=!z;$('gowe').textContent='Ziel löschen';
+ $('got').value=z?.titel||'';$('gowa').value=z?.warum||'';$('gob').value=z?.bis||'';const m=z?.ziel!=null;$('goz0').value=m?komma(z.start):'';$('goz1').value=m?komma(z.ziel):'';$('goz2').value=m?z.einheit:'';document.querySelector('label[for=goz0]').textContent=m?'Start':'Stand heute';
+ $('gods').innerHTML='';(z?.schritte.length?z.schritte:[null,null]).forEach(goZeile);$('god').showModal();$('god').scrollTop=0}
+$('gobs').addEventListener('click',e=>{const m=+e.target.dataset?.m;if(!m)return;const d=new Date(),x=new Date(d.getFullYear(),d.getMonth()+m,1);x.setDate(Math.min(d.getDate(),new Date(x.getFullYear(),x.getMonth()+1,0).getDate()));$('gob').value=iso(x)});
+$('gosp').addEventListener('click',()=>goZeile().focus());$('goab').addEventListener('click',()=>$('god').close());
+$('gods').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.parentNode.remove();$('gosp').hidden=false;$('gosp').focus()});
+$('gods').addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.matches('input'))return;e.preventDefault();const n=e.target.parentNode.nextElementSibling;n?n.firstChild.focus():$('gods').children.length<20&&e.target.value.trim()&&goZeile().focus()});
+$('gof').addEventListener('submit',async e=>{e.preventDefault();const alt=goEdit,titel=$('got').value.trim(),f=(t,i)=>{$('goer').textContent=t;$(i).focus()},weg=fb.firestore.FieldValue.delete(),roh=[$('goz0').value.trim(),$('goz1').value.trim()],m=roh.some(Boolean),[start,ziel]=roh.map(x=>testZahl(x,'',true));
+ if(!titel)return f('Bitte das Ziel eintragen.','got');
+ if(m&&start==null)return f('Bitte auch den Stand heute als Zahl eintragen.','goz0');if(m&&ziel==null)return f('Bitte auch das Ziel als Zahl eintragen.','goz1');if(m&&start===ziel)return f('Der Stand heute und das Ziel sind gleich.','goz1');
+ const schritte=[...$('gods').children].map(d=>({id:d.dataset.s||'s'+Math.random().toString(36).slice(2,10).padEnd(8,'0'),text:d.firstChild.value.trim()})).filter(x=>x.text),raus=alt?Object.keys(alt.stand).filter(k=>!schritte.some(x=>x.id===k)):[];
+ const w={warum:$('gowa').value.trim(),bis:$('gob').value,...(m?{start,ziel,einheit:$('goz2').value.trim()}:{start:'',ziel:'',einheit:''})},o={titel,schritte};
+ for(const k in w)if(w[k]!=='')o[k]=w[k];else if(alt)o[k]=weg;
+ if(raus.length)o.stand=Object.fromEntries(raus.map(k=>[k,weg]));if(alt&&!m)o.werte=weg;
+ if(await sichern($('gosa'),'goer',()=>alt?db.doc('ziele/'+alt.id).set(o,{merge:true}):db.doc('ziele/z'+testNeueId()).set({...o,spieler:goFuer,angelegt:iso(new Date())}))){$('god').close();$('gomsg').textContent=''}});
+$('gowe').addEventListener('click',async()=>{const b=$('gowe'),z=goEdit;if(!z||!admin)return;if(b.textContent!=='Endgültig löschen?'){b.textContent='Endgültig löschen?';$('goer').textContent='Der ganze Verlauf dieses Ziels geht verloren.';return}
+ if(await sichern(b,'goer',()=>db.doc('ziele/'+z.id).delete())){$('god').close();$('gomsg').textContent=`„${z.titel}“ ist gelöscht.`}});
 /* "Felix Übungen" gibt es von Anfang an als gespeicherten Plan. Angelegt wird er einmal aus paket.json, beim ersten Öffnen durch Admin oder Trainer.
    Ein gelöschter Plan bleibt als leerer Eintrag stehen und kommt deshalb nicht wieder. */
 let planIds=[],felixLaeuft=false;
@@ -1429,7 +1538,7 @@ async function start(){
   stopp?.();rows={};server={};TEAM=[];eigen={};planDa=standDa=eigenDa=eigenGeht=false;mode='laden';hint='';$('ud').close();$('sd').close();$('pd').close();$('rd').close();filter='';$('admsg').textContent='';
   /* Nur Vorname.DDWN, Admin und Trainer: ältere Konten kommen nicht mehr hinein. */
   if(u&&!LEITUNG.includes(u.email)&&!/^[a-z][a-z0-9-]*\.ddwn@/.test(u.email||'')){alt=true;auth.signOut();return}
-  trainAb?.();trainAb=trainVon=null;training={};trainDa=trainAlles=false;nachgesendet=null;$('gs').textContent='';uhrAus();$('ed').close();$('kd').close();$('bd').close();$('zd').close();$('od').close();$('id').close();$('befd').close();anlGezeigt=false;zielGefragt='';bAlt=null;$('vd').close();$('tsa').close();$('tsb').close();VORLAGEN=[];planIds=[];felixLaeuft=false;woNr=0;
+  trainAb?.();trainAb=trainVon=null;training={};trainDa=trainAlles=false;nachgesendet=null;$('gs').textContent='';uhrAus();$('ed').close();$('kd').close();$('bd').close();$('zd').close();$('od').close();$('id').close();$('befd').close();anlGezeigt=false;zielGefragt='';bAlt=null;$('vd').close();$('tsa').close();$('tsb').close();$('god').close();VORLAGEN=[];planIds=[];felixLaeuft=false;woNr=0;
   gast=!u;ich=u?(u.email||'').split('@')[0].split('.')[0]:null;admin=!!u&&LEITUNG.includes(u.email);trainer=!!u&&u.email===TRAINER;
   if(u){$('login').reset();$('pw').type='password';$('fehler').textContent='';verbinden()}
   route();if(alt){alt=false;$('fehler').textContent='Dieser Username gilt nicht mehr. Melde dich mit Vorname.DDWN an.'}
