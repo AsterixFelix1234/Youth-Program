@@ -10,7 +10,9 @@
  * Für jedes Testing gibt es ein eigenes Blatt, zum Beispiel "Testing 30.10.2026". Eingetragen wird nur auf der Website.
  * Im Blatt "Testing ansehen" siehst du die Entwicklung eines Spielers von Testing zu Testing.
  * Im Blatt "Testing vergleichen" vergleichst du bis zu vier Spieler und siehst die Rangliste zu einem Test.
- * Die Blätter Gewichte, Fortschritt, Erledigt, Pläne, Alle Testings und die Blätter der einzelnen Testings werden jedes Mal neu geschrieben.
+ * Im Blatt "Metrics ansehen" siehst du Bullpen, Flat Ground oder Pulldowns eines Spielers: Strikes und Balls, Strikezone, Speed und Verlauf.
+ * Im Blatt "Metrics vergleichen" stellst du bis zu vier Spieler nebeneinander. Jeder einzelne Wurf steht im Blatt "Throwing Metrics".
+ * Die Blätter Gewichte, Fortschritt, Erledigt, Pläne, Throwing Metrics, Alle Testings und die Blätter der einzelnen Testings werden jedes Mal neu geschrieben.
  * Eigene Notizen und Diagramme deshalb bitte in ein eigenes Blatt.
  */
 const PROJEKT = 'youth-program-ea907';
@@ -30,6 +32,10 @@ const TESTS = [
   ['batavg', 'Bat speed avg', 'mph', 'Hitting'], ['batmax', 'Bat speed max', 'mph', 'Hitting'],
   ['exitavg', 'Exit Velo avg', 'mph', 'Speed'], ['exitmax', 'Exit Velo max', 'mph', 'Speed']
 ];
+// Throwing Metrics Log: Kürzel in der Datenbank und Namen
+const M_ANSICHT = 'Metrics ansehen', M_VERGLEICH = 'Metrics vergleichen', M_ALLE = 'Throwing Metrics';
+const M_ARTEN = { pen: 'Bullpen', flat: 'Flat Ground', pull: 'Pulldowns' };
+const PITCHES = { ff: 'Fastball', si: 'Two-Seam', ct: 'Cutter', ch: 'Changeup', cu: 'Curveball', sl: 'Slider', sp: 'Splitter', kn: 'Knuckleball' };
 const WENIGER = ', weniger ist besser';
 const T_FORMAT = { sec: '0.0#', mph: '0.0#' };
 const tFormat = x => T_FORMAT[x[2]] || 'General';
@@ -55,7 +61,7 @@ function aktualisieren() {
   // Vorlagen für Trainingspläne sind keine Spieler.
   const plan = laden('plan').filter(p => !/^vorlage-/.test(p.id));
   const daten = zeilen(plan, laden('training'), laden('monate'), laden('eigen'));
-  const testings = laden('testing');
+  const testings = laden('testing'), metrics = metricsZeilen(plan, laden('metrics'));
 
   schreiben('Gewichte', ['Datum', 'Spieler', 'Plan', 'Übung', 'Satz', 'Gewicht (kg)', 'Wiederholungen', 'Sekunden', 'Abgehakt'],
     daten.gewichte, { 1: 'dd.mm.yyyy', 5: '0', 6: '0.0', 7: '0', 8: '0' });
@@ -65,8 +71,14 @@ function aktualisieren() {
     daten.erledigt, { 1: 'dd.mm.yyyy' });
   schreiben('Pläne', ['Spieler', 'Feld', 'Plan', 'Abschnitt', 'Übung', 'Sätze und Wiederholungen', 'Erklärung', 'Tage'],
     daten.plaene, {});
+  if (metrics.length || SpreadsheetApp.getActiveSpreadsheet().getSheetByName(M_ALLE)) {
+    schreiben(M_ALLE, ['Datum', 'Spieler', 'Art', 'Session', 'Nr.', 'Pitch oder Ball', 'Ergebnis', 'Stelle (Blick vom Catcher)', 'Speed (mph)'],
+      metrics, { 1: 'dd.mm.yyyy', 4: '0', 5: '0', 9: '0' });
+  }
   ansicht();
   vergleich();
+  metricsAnsicht();
+  metricsVergleich();
   testing(plan, testings);
 
   SpreadsheetApp.getActiveSpreadsheet().toast('Alle Daten sind aktuell.', 'Diving Ducks');
@@ -77,6 +89,8 @@ function onEdit(e) {
   const name = e.range.getSheet().getName(), feld = e.range.getA1Notation();
   if (name === ANSICHT && ['B3', 'B4'].indexOf(feld) >= 0) ansicht();
   if (name === VERGLEICH && ['B3', 'C3', 'D3', 'E3', 'B4', 'B5'].indexOf(feld) >= 0) vergleich();
+  if (name === M_ANSICHT && ['B3', 'B4', 'B5', 'B6'].indexOf(feld) >= 0) metricsAnsicht();
+  if (name === M_VERGLEICH && ['B3', 'C3', 'D3', 'E3', 'B4', 'B5', 'B6'].indexOf(feld) >= 0) metricsVergleich();
   if (name === T_ANSICHT && ['B3', 'B4'].indexOf(feld) >= 0) testAnsicht();
   if (name === T_VERGLEICH && ['B3', 'C3', 'D3', 'E3', 'B4', 'B5'].indexOf(feld) >= 0) testVergleich();
 }
@@ -324,6 +338,196 @@ function diagramm(blatt, bereich, titel, zeile, farben, legende) {
     .setOption('title', titel).setOption('width', 860).setOption('height', 320).setOption('interpolateNulls', true)
     .setOption('pointSize', 7).setOption('colors', farben || ['#be1622']).setOption('legend', { position: legende || 'none' });
   if (da) blatt.updateChart(bau.build()); else blatt.insertChart(bau.build());
+}
+
+/* ===== Throwing Metrics Log: Bullpen, Flat Ground und Pulldowns ===== */
+
+/** Eine Zeile pro Wurf, neueste Session zuerst. Ist ein Spieler an einem Tag zweimal dran, zählt "Session" weiter. */
+function metricsZeilen(plan, liste) {
+  const name = {}, amTag = {};
+  plan.forEach(p => { name[p.id] = p.name || p.id; });
+  // Wie auf der Website: Berührt der Ball den Rand der Zone, ist es ein Strike.
+  const strike = w => w.x >= -0.085 && w.x <= 1.085 && w.y >= -0.063 && w.y <= 1.063;
+  const stelle = w => {
+    const drin = strike(w), h = drin ? [1 / 3, 2 / 3] : [-0.063, 1.063], q = drin ? [1 / 3, 2 / 3] : [-0.085, 1.085];
+    const l = [w.y < h[0] ? 'oben' : w.y > h[1] ? 'unten' : '', w.x < q[0] ? 'links' : w.x > q[1] ? 'rechts' : ''].filter(x => x);
+    return l.join(' ') || 'Mitte';
+  };
+  const zahl = x => typeof x === 'number' ? x : '';
+  const da = (s, w) => w && (s.art === 'pull' ? typeof w.g === 'number' && typeof w.v === 'number' : PITCHES[w.a] && typeof w.x === 'number' && typeof w.y === 'number');
+  return liste.filter(s => /^\d{4}-\d\d-\d\d$/.test(s.datum) && M_ARTEN[s.art] && Array.isArray(s.wuerfe) && s.wuerfe.length)
+    .sort((a, b) => a.datum < b.datum ? -1 : a.datum > b.datum ? 1 : a.id < b.id ? -1 : 1)
+    .map(s => {
+      const k = [s.spieler, s.datum, s.art].join(' ');
+      amTag[k] = (amTag[k] || 0) + 1;
+      const kopf = [datum(s.datum), text(name[s.spieler] || s.spieler), M_ARTEN[s.art], amTag[k]];
+      return s.wuerfe.filter(w => da(s, w)).map((w, i) => kopf.concat(s.art === 'pull'
+        ? [i + 1, ballName(w.g), '', '', w.v]
+        : [i + 1, PITCHES[w.a], strike(w) ? 'Strike' : 'Ball', stelle(w), zahl(w.v)]));
+    }).reverse().reduce((a, l) => a.concat(l), []);
+}
+
+function ballName(g) {
+  return g === 5 ? 'Baseball (5 oz)' : String(g).replace('.', ',') + ' oz';
+}
+
+function metricsDaten() {
+  return lesen(M_ALLE, 9).map(z => ({ tag: tagText(z[0]), datum: z[0], wer: String(z[1]), art: String(z[2]), session: tagText(z[0]) + ' ' + z[3], was: String(z[5]), strike: z[6] === 'Strike', stelle: String(z[7]), v: z[8] }));
+}
+
+/** Kennzahlen einer Liste von Würfen, leer wenn es dafür zu wenig gibt */
+function metricsWerte(l) {
+  const v = l.map(x => x.v).filter(x => typeof x === 'number'), s = l.filter(x => x.strike).length, m = v.length ? v.reduce((a, b) => a + b, 0) / v.length : '';
+  return {
+    n: l.length, strikes: s, balls: l.length - s, quote: l.length ? s / l.length : '', schnitt: m, max: v.length ? Math.max.apply(null, v) : '',
+    streut: v.length > 2 ? Math.sqrt(v.reduce((a, b) => a + (b - m) * (b - m), 0) / (v.length - 1)) : ''
+  };
+}
+
+/** Pitches in fester Reihenfolge, bei Pulldowns der Baseball zuerst und dann nach Gewicht */
+function metricsArten(l) {
+  const reihe = Object.keys(PITCHES).map(k => PITCHES[k]), rang = x => reihe.indexOf(x) >= 0 ? reihe.indexOf(x) : x === ballName(5) ? 0 : parseFloat(x.replace(',', '.'));
+  return einmalig(l.map(x => x.was)).sort((a, b) => rang(a) - rang(b));
+}
+
+function metricsPlatz(blatt, ab, zeilen, spalten) {
+  if (blatt.getMaxRows() < zeilen) blatt.insertRowsAfter(blatt.getMaxRows(), zeilen - blatt.getMaxRows());
+  if (blatt.getMaxColumns() < spalten) blatt.insertColumnsAfter(blatt.getMaxColumns(), spalten - blatt.getMaxColumns());
+  blatt.getRange(ab, 1, blatt.getMaxRows() - ab + 1, spalten).clearContent().setBackground(null).setFontColor(null).setFontWeight('normal');
+}
+
+/** Diagramme jedes Mal neu anlegen, weil Pulldowns andere brauchen als Bullpen */
+function metricsBild(blatt, art, bereich, titel, zeile, spalte, breite, farben, extra, werte) {
+  let b = art === 'linie' ? blatt.newChart().asLineChart() : blatt.newChart().asBarChart();
+  b = b.addRange(bereich).addRange(werte).setNumHeaders(1).setPosition(zeile, spalte, 0, 0).setOption('title', titel).setOption('width', breite).setOption('height', 300).setOption('colors', farben);
+  Object.keys(extra || {}).forEach(k => { b = b.setOption(k, extra[k]); });
+  blatt.insertChart(b.build());
+}
+
+/** Blatt "Metrics ansehen": ein Spieler, eine Art, mit Strikes und Balls, Strikezone, Speed und Verlauf */
+function metricsAnsicht() {
+  const alle = metricsDaten(), da = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(M_ANSICHT);
+  if (!alle.length) { if (da) SpreadsheetApp.getActiveSpreadsheet().deleteSheet(da); return; }
+  const blatt = testAuswahlBlatt(M_ANSICHT, 'Metrics ansehen', ['Spieler', 'Art', 'Zeitraum', 'Pitch oder Ball'], [170, 170, 90, 90, 90, 120, 120, 120, 30, 100, 90, 90, 110, 110], 2);
+  const wer = feldSetzen(blatt, 'B3', einmalig(alle.map(x => x.wer)).sort(), alle[0].wer), von = alle.filter(x => x.wer === wer);
+  const arten = Object.keys(M_ARTEN).map(k => M_ARTEN[k]).filter(a => von.some(x => x.art === a)), art = feldSetzen(blatt, 'B4', arten, arten[0]), pull = art === M_ARTEN.pull;
+  const zeit = feldSetzen(blatt, 'B5', ZEITRAEUME, 'Gesamt'), ab = zeitraumAb(zeit), roh = von.filter(x => x.art === art && x.tag >= ab);
+  const alleText = 'Alle', was = feldSetzen(blatt, 'B6', [alleText].concat(metricsArten(von.filter(x => x.art === art))), alleText);
+  const l = roh.filter(x => was === alleText || x.was === was), namen = metricsArten(roh), sessions = einmalig(l.map(x => x.session)), start = 9, zone = start + Math.max(namen.length, 1) + 3;
+
+  metricsPlatz(blatt, 7, Math.max(zone + 28, start + sessions.length) + 1, 14);
+  blatt.getCharts().forEach(c => blatt.removeChart(c));
+
+  testKopf(blatt, start - 1, 1, [pull ? 'Ball' : 'Pitch', 'Anzahl', 'Strikes', 'Balls', 'Strikes in %', 'Speed im Schnitt', 'Bester Speed', 'Speed streut um']);
+  if (namen.length) {
+    const w = namen.map(n => metricsWerte(roh.filter(x => x.was === n)));
+    blatt.getRange(start, 1, namen.length, 1).setNumberFormat('@');
+    blatt.getRange(start, 2, namen.length, 3).setNumberFormat('0');
+    blatt.getRange(start, 5, namen.length, 1).setNumberFormat('0%');
+    blatt.getRange(start, 6, namen.length, 3).setNumberFormat('0.0');
+    blatt.getRange(start, 1, namen.length, 8).setValues(namen.map((n, i) => [text(n), w[i].n].concat(pull ? ['', '', ''] : [w[i].strikes, w[i].balls, w[i].quote], [w[i].schnitt, w[i].max, w[i].streut])));
+  } else blatt.getRange(start, 1).setNumberFormat('@').setValue('In diesem Zeitraum gibt es keine Einträge.');
+
+  // Verlauf rechts, älteste Session zuerst, damit das Diagramm von links nach rechts läuft
+  // Speed verschiedener Pitches oder Bälle nicht mischen: Bei "Alle" gilt der erste, also Fastball oder Baseball
+  const v = was === alleText ? namen[0] : was;
+  testKopf(blatt, start - 1, 10, ['Datum', pull ? 'Würfe' : 'Pitches', 'Strikes in %', 'Speed im Schnitt, ' + (v || ''), 'Bester Speed, ' + (v || '')]);
+  const verlauf = sessions.slice().reverse().map(s => { const x = l.filter(y => y.session === s); return { datum: x[0].datum, w: metricsWerte(x), v: metricsWerte(x.filter(y => y.was === v)) }; });
+  if (verlauf.length) {
+    blatt.getRange(start, 10, verlauf.length, 1).setNumberFormat('dd.mm.yyyy');
+    blatt.getRange(start, 11, verlauf.length, 1).setNumberFormat('0');
+    blatt.getRange(start, 12, verlauf.length, 1).setNumberFormat('0%');
+    blatt.getRange(start, 13, verlauf.length, 2).setNumberFormat('0.0');
+    blatt.getRange(start, 10, verlauf.length, 5).setValues(verlauf.map(x => [x.datum, x.w.n, pull ? '' : x.w.quote, x.v.schnitt, x.v.max]));
+  }
+
+  const titel = wer + ', ' + art + (was === alleText ? '' : ', ' + was);
+  if (!pull && l.length) metricsZone(blatt, zone, l);
+  if (!l.length) return;
+  if (!pull) metricsBild(blatt, 'balken', blatt.getRange(start - 1, 1, namen.length + 1, 1), 'Strikes und Balls, ' + wer, zone + 10, 1, 560, ['#1a1b1d', '#be1622'], { isStacked: true, legend: { position: 'top' } }, blatt.getRange(start - 1, 3, namen.length + 1, 2));
+  if (!pull) metricsBild(blatt, 'linie', blatt.getRange(start - 1, 10, verlauf.length + 1, 1), 'Strikes in %, ' + titel, start + 16, 16, 620, ['#be1622'], { legend: { position: 'none' }, pointSize: 7 }, blatt.getRange(start - 1, 12, verlauf.length + 1, 1));
+  metricsBild(blatt, 'linie', blatt.getRange(start - 1, 10, verlauf.length + 1, 1), 'Speed in mph, ' + wer + ', ' + v, start - 1, 16, 620, ['#be1622', '#1a1b1d'], { legend: { position: 'top' }, pointSize: 7 }, blatt.getRange(start - 1, 13, verlauf.length + 1, 2));
+}
+
+/** Strikezone aus Zellen: innen die neun Felder, außen die Bereiche daneben. Rot heißt, dass dort viel daneben geht. */
+function metricsZone(blatt, zeile, l) {
+  const reihen = ['oben', '', 'unten'], spalten = ['links', '', 'rechts'], ort = (a, b) => [a, b].filter(x => x).join(' ') || 'Mitte';
+  const anteil = (strike, o) => l.filter(x => x.strike === strike && x.stelle === o).length / l.length;
+  blatt.getRange(zeile, 1).setNumberFormat('@').setValue('Strikezone, Blick vom Catcher: Anteil aller Pitches').setFontWeight('bold');
+  const werte = [], farben = [];
+  for (let i = 0; i < 5; i++) {
+    werte.push([]); farben.push([]);
+    for (let j = 0; j < 5; j++) {
+      const innen = i > 0 && i < 4 && j > 0 && j < 4;
+      // Ein Bereich außerhalb steht in der mittleren Zelle seiner Seite, die Zellen daneben bleiben leer
+      const rand = !innen && (i === 0 || i === 4 || i === 2) && (j === 0 || j === 4 || j === 2);
+      const w = innen ? anteil(true, ort(reihen[i - 1], spalten[j - 1])) : rand ? anteil(false, ort(i === 0 ? 'oben' : i === 4 ? 'unten' : '', j === 0 ? 'links' : j === 4 ? 'rechts' : '')) : '';
+      werte[i].push(w);
+      farben[i].push(innen ? grau(w) : w ? rot(w) : '#ffffff');
+    }
+  }
+  blatt.getRange(zeile + 1, 1, 5, 5).setNumberFormat('0%').setValues(werte).setBackgrounds(farben).setHorizontalAlignment('center').setFontWeight('bold');
+  const daneben = l.filter(x => !x.strike), orte = einmalig(daneben.map(x => x.stelle)).map(o => ({ o, n: daneben.filter(x => x.stelle === o) })).sort((a, b) => b.n.length - a.n.length)[0];
+  if (!orte) return;
+  const meist = metricsArten(orte.n).map(n => ({ n, z: orte.n.filter(x => x.was === n).length })).sort((a, b) => b.z - a.z)[0];
+  blatt.getRange(zeile + 7, 1).setNumberFormat('@').setValue('Am meisten daneben: ' + orte.o + ', ' + orte.n.length + ' von ' + daneben.length + ' Balls, davon ' + meist.z + ' ' + meist.n + '. Grau ist in der Zone, rot daneben.').setFontColor('#6b6e73');
+}
+
+function mischen(von, bis, t) {
+  return '#' + von.map((x, i) => Math.round(x + (bis[i] - x) * Math.min(1, t)).toString(16).padStart(2, '0')).join('');
+}
+
+const grau = x => mischen([245, 245, 245], [150, 152, 156], x * 5);
+const rot = x => mischen([253, 232, 233], [215, 75, 85], x * 4);
+
+/** Blatt "Metrics vergleichen": bis zu vier Spieler nebeneinander und die Rangliste des ganzen Teams */
+function metricsVergleich() {
+  const alle = metricsDaten(), datei = SpreadsheetApp.getActiveSpreadsheet(), da = datei.getSheetByName(M_VERGLEICH);
+  if (!alle.length) { if (da) datei.deleteSheet(da); return; }
+  const blatt = testAuswahlBlatt(M_VERGLEICH, 'Metrics vergleichen', ['Spieler (bis zu vier)', 'Art', 'Zeitraum', 'Pitch oder Ball'], [210, 170, 130, 130, 130, 30, 60, 170, 110, 110, 110, 110], 3);
+  const arten = Object.keys(M_ARTEN).map(k => M_ARTEN[k]).filter(a => alle.some(x => x.art === a)), art = feldSetzen(blatt, 'B4', arten, arten[0]), pull = art === M_ARTEN.pull;
+  const zeit = feldSetzen(blatt, 'B5', ZEITRAEUME, 'Letzte 30 Tage'), ab = zeitraumAb(zeit), von = alle.filter(x => x.art === art);
+  // Speed lässt sich nur beim selben Pitch oder beim selben Ball vergleichen
+  const namen = metricsArten(von), was = feldSetzen(blatt, 'B6', namen, namen[0]), l = von.filter(x => x.tag >= ab), spieler = einmalig(alle.map(x => x.wer)).sort();
+  let wahl = blatt.getRange('B3:E3').getValues()[0].map(String).map((n, i, x) => spieler.indexOf(n) >= 0 && x.indexOf(n) === i ? n : '');
+  if (!wahl.some(n => n)) { const mit = einmalig(l.map(x => x.wer)); wahl = [0, 1, 2, 3].map(i => i < 2 ? mit[i] || '' : ''); }
+  wahl.forEach((n, i) => {
+    const feld = blatt.getRange(3, 2 + i).setNumberFormat('@').setBackground('#fde8e9').setFontWeight('bold').setDataValidation(auswahl(spieler));
+    if (n) feld.setValue(text(n)); else feld.clearContent();
+  });
+  const wer = wahl.filter(n => n), start = 9, je = n => l.filter(x => x.wer === n), jeWas = n => metricsWerte(je(n).filter(x => x.was === was));
+  const team = einmalig(l.map(x => x.wer)).map(n => ({ n, a: metricsWerte(je(n)), w: jeWas(n) })).filter(x => !pull || x.w.max !== '')
+    .sort((a, b) => pull ? b.w.max - a.w.max : b.a.quote - a.a.quote);
+
+  metricsPlatz(blatt, 7, Math.max(38, start + team.length) + 1, 12);
+  blatt.getCharts().forEach(c => blatt.removeChart(c));
+
+  const zeilen = [
+    ['Sessions', '0', n => einmalig(je(n).map(x => x.session)).length || ''],
+    [pull ? 'Würfe' : 'Pitches', '0', n => je(n).length || '']
+  ].concat(pull ? [] : [['Strikes in %, alle Pitches', '0%', n => metricsWerte(je(n)).quote, 1], ['Strikes in %, ' + was, '0%', n => jeWas(n).quote, 1]], [
+    ['Speed im Schnitt, ' + was, '0.0', n => jeWas(n).schnitt, 1],
+    ['Bester Speed, ' + was, '0', n => jeWas(n).max, 1],
+    ['Speed streut um, ' + was, '0.0', n => jeWas(n).streut, -1]
+  ]);
+  testKopf(blatt, start - 1, 1, ['Vergleich'].concat(wer));
+  zeilen.forEach((z, i) => {
+    const werte = wer.map(z[2]), da_ = werte.filter(x => x !== ''), top = z[3] > 0 ? Math.max.apply(null, da_) : Math.min.apply(null, da_);
+    blatt.getRange(start + i, 1).setNumberFormat('@').setValue(z[0]);
+    if (wer.length) blatt.getRange(start + i, 2, 1, wer.length).setNumberFormat(z[1]).setValues([werte]);
+    if (z[3] && da_.length > 1) werte.forEach((x, j) => { if (x === top) blatt.getRange(start + i, 2 + j).setFontWeight('bold').setFontColor('#1e7b34'); });
+  });
+  blatt.getRange(start + zeilen.length, 1).setNumberFormat('@').setFontColor('#6b6e73').setValue('Grün ist der beste Wert. Beim Streuen ist weniger besser, das heißt konstanter.');
+
+  testKopf(blatt, start - 1, 7, ['Rang', 'Spieler', pull ? 'Würfe' : 'Strikes in %', 'Schnitt, ' + was, 'Bester, ' + was, 'Streut um']);
+  if (!team.length) { blatt.getRange(start, 8).setNumberFormat('@').setValue('In diesem Zeitraum gibt es keine Einträge.'); return; }
+  const punkt = x => pull ? x.w.max : x.a.quote;
+  blatt.getRange(start, 7, team.length, 1).setNumberFormat('0');
+  blatt.getRange(start, 8, team.length, 1).setNumberFormat('@');
+  blatt.getRange(start, 9, team.length, 1).setNumberFormat(pull ? '0' : '0%');
+  blatt.getRange(start, 10, team.length, 3).setNumberFormat('0.0');
+  blatt.getRange(start, 7, team.length, 6).setValues(team.map(x => [1 + team.filter(y => punkt(y) > punkt(x)).length, text(x.n), pull ? x.a.n : x.a.quote, x.w.schnitt, x.w.max, x.w.streut]));
+  metricsBild(blatt, 'balken', blatt.getRange(start - 1, 8, team.length + 1, 1), pull ? 'Bester Speed in mph, ' + was : 'Strikes in %, ' + art, 20, 1, 760, ['#be1622'], { legend: { position: 'none' } }, blatt.getRange(start - 1, pull ? 11 : 9, team.length + 1, 1));
 }
 
 /* ===== Testing ===== */

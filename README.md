@@ -8,7 +8,8 @@
 - „Felix Übungen“: die 12 Stretching-Übungen aus `paket.json`. Der Plan wird einmal automatisch als gespeicherter Plan angelegt, danach gilt nur noch die Fassung in der Datenbank. Der Name eines Stretching-Plans steht bei jeder Übung im Feld `plan`.
 - Kalender für Admin und Trainer: Gym-Woche, Stretching-Woche (wer hat sein Stretching gemacht?) und Monat.
 - Testing: Admin und Trainer starten einen Testing-Tag, wählen die Anwesenden und tragen die Ergebnisse ein. Zu den zehn festen Tests können sie eigene ergänzen. Alle Spieler sehen alle Ergebnisse, ändern können sie nichts. Ein Dokument pro Testing in `testing`.
-- Throwing und Befinden: Der Spieler trägt ein, ob und wie viel er geworfen hat (Bereich, Intensität, Arm davor und danach, bei Position Pitcher auch Flat Ground oder Bullpen), und über den Knopf oben rechts einmal am Tag, wie es Körper, Arm und Kopf geht. Beides steht als `wurf` und `fuehl` beim Tag in `training`. Lesen können das nur der Spieler selbst, Admin und Trainer. Ins Google Sheet kommt es nicht.
+- Throwing und Befinden: Der Spieler trägt ein, ob und wie viel er geworfen hat (Bereich, Intensität, Arm davor und danach), und über den Knopf oben rechts einmal am Tag, wie es Körper, Arm und Kopf geht. Beides steht als `wurf` und `fuehl` beim Tag in `training`. Lesen können das nur der Spieler selbst, Admin und Trainer. Ins Google Sheet kommt es nicht.
+- Throwing Metrics Log (`#_metrics`, Knopf oben links): Sessions mit jedem einzelnen Wurf. Bullpen und Flat Ground nur bei Position Pitcher, mit Pitch, Stelle in der Strikezone und Speed. Pulldowns für alle, mit Ballgewicht und Speed. Dazu Auswertung mit Strikes und Balls, Strikezone, Speed und Verlauf. Eine Session ist ein Dokument in `metrics`, die Pitches eines Spielers stehen in `pitches`. Lesen und schreiben können nur der Spieler selbst, Admin und Trainer. Beim Throwing des Tages zählen die Würfe von selbst mit. Der Bereich braucht die Rules aus `firestore.rules`, ohne sie sehen Spieler ihn nicht. Im Code beginnt alles dazu mit `pen`.
 - Befinden für Admin und Trainer: Ein Spieler ist rot, wenn sein letzter Eintrag Schmerzen meldet oder sein Arm beim letzten Werfen bei 4 oder 5 lag (Regel in `armStand`). Beim Spieler zeigt „Befinden“ den Verlauf des Arms über je 4 Wochen.
 - Mental Work: eigenes Feld, vorerst leer.
 - Scoreboard: bewegtes Gewicht und Verbesserung in Prozent gegenüber den eigenen 8 Wochen davor. In `punkte` stehen nur diese Summen.
@@ -18,4 +19,4 @@
 - `config.js`: Verbindung zu Firebase
 - `firestore.rules`: Schutzregeln, in der Firebase-Konsole unter Firestore, Rules einfügen
 - `fonts/`: Schrift Barlow, frei nutzbar (SIL Open Font License)
-- `google-sheets/`: Apps Script, das die Trainingsdaten und Testings in eine Google-Tabelle überträgt (liest nur)
+- `google-sheets/`: Apps Script, das die Trainingsdaten, Testings und den Throwing Metrics Log in eine Google-Tabelle überträgt (liest nur)
