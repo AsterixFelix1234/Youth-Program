@@ -281,9 +281,21 @@ dialog fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:
 /* Befinden für Admin und Trainer */
 .fb{list-style:none;margin:0;padding:0;display:grid;gap:4px;max-width:760px}.fb li,.fb a{display:block;color:inherit;text-decoration:none}.fb li{background:var(--card);border-radius:6px;padding:10px 14px}.fb li.weh{box-shadow:inset 4px 0 0 var(--red)}.fb b{font:700 24px/1.1 "Barlow Condensed",Barlow,Arial,sans-serif;overflow-wrap:anywhere}.fb a:hover b{text-decoration:underline}.fb span{display:block}.fb strong{color:var(--red)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fb strong{color:#ff7480}}:root[data-theme=dark] .fb strong{color:#ff7480}#fort .fb+p{margin-top:8px}#fort h3.ab{margin-top:28px}
+/* Übersicht: Wer hat Schmerzen oder einen müden Arm? Der ganze Eintrag ist rot. */
+.fb li.rot{background:var(--red);color:#fff}.fb li.rot strong{color:inherit}.fb em{display:block;font-style:normal;font-weight:700}#befu h3,#heim h3{font:700 26px/1.1 "Barlow Condensed",Barlow,Arial,sans-serif;margin:28px 0 10px}#befz>p:first-child{margin-top:10px}@media(min-width:1000px) and (max-width:1180px){#ltrainer svg{display:none}}#befz>p,#arm>p{color:var(--soft);max-width:760px}.fb.zwei{max-width:none}@media(min-width:760px){.fb.zwei{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fb a{min-height:44px}.fb.kurz a{display:flex;justify-content:space-between;align-items:center;gap:12px}
+/* Verlauf des Arms */
+#arm>*{max-width:760px}#arm .kmon{margin:14px 0}#arm h3{font:700 26px/1.1 "Barlow Condensed",Barlow,Arial,sans-serif;margin:26px 0 10px}#arm .kmon h3{margin:0}#arm .rotbox{background:var(--red);color:#fff;font-weight:700;border-radius:6px;padding:12px 16px;margin-top:14px}
+.azahl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0 0 14px}.azahl div{background:var(--card);border-radius:6px;padding:12px 12px}.azahl dt{font-size:15px;line-height:1.25;color:var(--soft)}.azahl dd{margin:4px 0 0;font:700 32px/1 "Barlow Condensed",Barlow,Arial,sans-serif}.azahl dd small{display:block;margin-top:5px;font:500 14px/1.25 Barlow,Arial,sans-serif;color:var(--soft)}
+#abild{background:var(--card);border-radius:6px;padding:14px 12px 10px}#abild svg{display:block;width:100%;height:auto;touch-action:pan-y;cursor:pointer}#abild text{font:500 13px Barlow,Arial,sans-serif;fill:var(--soft)}#abild text.t{font-weight:700;fill:var(--ink);font-size:14px}
+#abild .netz{stroke:var(--line);stroke-width:1}#abild .zone{fill:var(--red);opacity:.13}#abild .weg_{stroke:var(--soft);stroke-width:2}#abild .vor{fill:var(--card);stroke:var(--soft);stroke-width:2}#abild .nach,#abild .saeule{fill:var(--ink)}#abild .hoch_{fill:var(--red)}#abild .linie{fill:none;stroke:var(--ink);stroke-width:2;opacity:.35}#abild .wahl_{fill:var(--soft);opacity:.18}
+#abild .b-gut{fill:var(--card);stroke:var(--soft);stroke-width:1.5}#abild .b-muede{fill:#92979d}#abild .b-kater{fill:var(--ink)}#abild .b-weh{fill:var(--red)}
+.aleg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px;margin-top:8px}.aleg span{display:inline-flex;align-items:center;gap:7px}.aleg i{width:12px;height:12px;border-radius:50%;flex:none;background:var(--ink)}.aleg .vor{background:none;border:2px solid var(--soft)}.aleg .hoch_{background:var(--red)}
+#atag{min-height:50px;margin:10px 0 0!important;color:var(--ink)!important}
+#profil .tabs{max-width:700px}@media(max-width:620px){#profil .tabs{flex-wrap:wrap}#profil .tabs button{flex:1 1 30%}}
 </style></head><body>
 <header><div class="in"><button type="button" id="menue" aria-expanded="false" aria-controls="leiste" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="zu" d="M3 5h18M3 12h18M3 19h18"/><path class="auf" d="M5 5l14 14M19 5L5 19"/></svg>Menü</button><a href="#start"><img src="logo.png" width="72" alt="Logo der Diving Ducks"><span><b>Diving Ducks</b><small>Übungsplan<span class="ort"> · Wiener Neustadt</span></small></span></a><nav id="leiste" aria-label="Bereiche" hidden><div id="lspieler"><a href="#start" data-b="start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Heute</a><a href="#_kalender" data-b="kalender"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 2v5M16 2v5"/></svg>Kalender</a><a href="#_scoreboard" data-b="scoreboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-8h5v8M9 21V5h6v16M15 21v-11h5v11M2 21h20"/></svg>Scoreboard</a><a href="#_testing" data-b="testing"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M12 14l3-4M9 2h6M12 2v4"/></svg>Testing</a></div>
-<div id="ltrainer"><a href="#start" data-b="start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Start</a><a href="#_spieler" data-b="spieler"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-5 3-7 7-7s7 2 7 7M16 4a4 4 0 010 8M18 14c3 1 4 3 4 7"/></svg>Spieler</a><a href="#_kalender" data-b="kalender"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 2v5M16 2v5"/></svg>Kalender</a><a href="#_testing" data-b="testing"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M12 14l3-4M9 2h6M12 2v4"/></svg>Testing</a><a href="#_mehr" data-b="mehr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Mehr</a></div></nav><button type="button" id="bef" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Befinden</button><button class="btn" id="raus" hidden>Abmelden</button></div></header>
+<div id="ltrainer"><a href="#start" data-b="start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Start</a><a href="#_spieler" data-b="spieler"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-5 3-7 7-7s7 2 7 7M16 4a4 4 0 010 8M18 14c3 1 4 3 4 7"/></svg>Spieler</a><a href="#_kalender" data-b="kalender"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 2v5M16 2v5"/></svg>Kalender</a><a href="#_befinden" data-b="befinden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Befinden</a><a href="#_testing" data-b="testing"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M12 14l3-4M9 2h6M12 2v4"/></svg>Testing</a><a href="#_mehr" data-b="mehr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Mehr</a></div></nav><button type="button" id="bef" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Befinden</button><button class="btn" id="raus" hidden>Abmelden</button></div></header>
 <main id="heim" class="in" hidden></main>
 <main id="start" class="field"><svg id="seam" viewBox="0 0 1000 700" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"></svg><div class="in">
 <h1 id="titel">Youth Program <em>Diving Ducks</em></h1><p><span id="intro">Wähle dein Profil und starte mit deinem Tagesprogramm.</span></p>
@@ -296,8 +308,8 @@ dialog fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:
 <div class="oben"><a class="btn" href="#start" id="wechsel">Alle Spieler</a></div>
 <div class="who"><h1 id="name"></h1><p id="date"></p><p id="rank" aria-live="polite"></p></div>
 <div id="prog"><div id="count" aria-live="polite"></div><div id="seg" aria-hidden="true"></div><p id="cheer"></p></div></div></section>
-<div class="unter" id="profil" hidden><div class="tabs" role="group" aria-label="Bereich des Spielers"><button type="button" data-u="fort">Fortschritt</button><button type="button" data-u="plan">Plan</button><button type="button" data-u="kalender">Kalender</button><button type="button" data-u="testing">Testing</button></div></div>
-<section class="in" id="inhalt"><div id="ziel" hidden></div><div id="fort" hidden></div><div class="kopf" id="lkopf"><h2 id="lt" tabindex="-1"></h2><button class="btn" id="heute">Zurück zu heute</button></div><p id="vor"></p><p id="unab" hidden></p><div id="felder"></div>
+<div class="unter" id="profil" hidden><div class="tabs" role="group" aria-label="Bereich des Spielers"><button type="button" data-u="fort">Fortschritt</button><button type="button" data-u="arm">Befinden</button><button type="button" data-u="plan">Plan</button><button type="button" data-u="kalender">Kalender</button><button type="button" data-u="testing">Testing</button></div></div>
+<section class="in" id="inhalt"><div id="ziel" hidden></div><div id="fort" hidden></div><div id="arm" hidden></div><div class="kopf" id="lkopf"><h2 id="lt" tabindex="-1"></h2><button class="btn" id="heute">Zurück zu heute</button></div><p id="vor"></p><p id="unab" hidden></p><div id="felder"></div>
 <div class="foot" id="foot"><button class="btn" id="copy">Tagesstand kopieren</button><p id="msg" role="status">Zum Einfügen in eine Nachricht an deinen Trainer.</p></div>
 <div class="kacheln" id="kacheln"></div>
 <div id="platz"><h2>Scoreboard</h2><div class="mini"><div class="tabs wert" role="group" aria-label="Wertung" id="wert1"><button type="button" data-w="kg">Bewegtes Gewicht</button><button type="button" data-w="plus">Verbesserung</button></div><div class="tabs" role="group" aria-label="Zeitraum"><button id="tw" aria-pressed="true">Woche</button><button id="tm" aria-pressed="false">Monat</button></div><div id="mini"></div></div></div><div class="kopf" id="wkopf"><h2 id="wtitel">Dein Kalender</h2><div class="tabs" role="group" aria-label="Woche im Kalender"><button id="k0">Diese Woche</button><button id="k1">Nächste Woche</button></div></div><div id="week"></div>
@@ -307,6 +319,7 @@ dialog fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:
 </main>
 <main id="gymview" hidden><div class="gbar"><div><button type="button" class="btn" id="gz">Zurück</button><h1 id="gt" tabindex="-1"></h1><p><span id="gn"></span><span id="gs" role="status"></span></p><div class="bar"><i id="gb"></i></div></div></div><div id="gym"></div><div id="uhr" hidden><div><div class="uz"><span id="uhrt">Pause</span><b id="uhrz" role="timer"></b></div><button type="button" id="uhrm" aria-label="15 Sekunden weniger">−15</button><button type="button" id="uhrp" aria-label="15 Sekunden mehr">+15</button><button type="button" id="uhrs">Starten</button><label><input type="checkbox" id="uhra"> Nach jeder Runde automatisch starten</label><span id="uhrl" class="nurton" role="status"></span></div></div></main>
 <div class="unter weg" id="ansicht"><div class="tabs" role="group" aria-label="Ansicht"><button type="button" data-k="wo">Gym-Woche</button><button type="button" data-k="st">Stretching</button><button type="button" data-k="kal">Monat</button></div></div>
+<section id="befu" class="in weg"><h2>Befinden</h2><div id="befz"></div></section>
 <section id="wo" class="in" hidden><h2 id="wot" tabindex="-1">Wer war im Gym?</h2>
 <div class="kmon"><button type="button" id="wv" aria-label="Vorige Woche"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2 10l8 8"/></svg></button><h3 id="wmt" aria-live="polite"></h3><button type="button" id="wn" aria-label="Nächste Woche"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg></button></div>
 <p id="wz"></p><ul id="wol"></ul>
@@ -540,13 +553,12 @@ function fortMalen(){
   const liste=(t,l,leer)=>`<div><h3>${t}</h3>${l.length?`<ul class="fl">${l.slice(0,4).map(li).join('')}</ul>`:`<p>${leer}</p>`}</div>`;
   h+=`<p>Tage im Gym, die letzten 8 Wochen</p><ul id="fwo">${wo.map(([d,n],i)=>`<li class="${n?'':'null'}${i===7?' jetzt':''}"><b>${n}</b><span>${i===7?'jetzt':'ab '+d.getDate()+'.'+(d.getMonth()+1)+'.'}</span></li>`).join('')}</ul>`+
    (f.length?`<div class="fpaar">${liste(`Stärker geworden (${auf.length})`,auf,'In den letzten 8 Wochen noch keine Steigerung.')}${liste(`Gleich oder weniger (${ab.length})`,ab,'Keine Übung steht still.')}</div>${auf.length>4||ab.length>4||z('neu').length?`<details><summary>Alle ${f.length} Übungen zeigen</summary><ul class="fl">${[...auf,...ab,...z('neu')].map(li).join('')}</ul></details>`:''}`:'<p>In den letzten 8 Wochen sind keine Gewichte oder Wiederholungen eingetragen.</p>')}
- if(trainDa){const l=letzte(cur,14).filter(x=>x.w||x.f);h+=`<h3 class="ab">Befinden und Throwing, letzte 14 Tage</h3>${l.length?`<ul class="fb">${l.map(x=>`<li class="${wehVon(x.f)?'weh':''}"><b>${tag(x.d,{weekday:'short',day:'numeric',month:'short'})}</b>${x.f?`<span>${fuehlHtml(x.f)}</span>`:''}${x.w?`<span>Throwing: ${wurfText(x.w)}</span>`:''}</li>`).join('')}</ul>`:'<p>Noch nichts eingetragen.</p>'}`}
  if(zielVon(cur,today))h=h.replace('<p>Tage im Gym, die letzten 8 Wochen</p>',`<p>Tage im Gym, die letzten 8 Wochen. Ziel im ${tag(today,{month:'long'})}: ${zielVon(cur,today)}-mal pro Woche.</p>`);
  if(h===fortStand)return;const war=$('fort').querySelector('details')?.open&&fortWer===cur.id;fortStand=h;fortWer=cur.id;$('fort').innerHTML=h;if(war&&$('fort').querySelector('details'))$('fort').querySelector('details').open=true;
 }
 let fortWer='';
 function draw(){
- fortMalen();zielMalen();wurfMalen();befMalen();if($('befd').open)befFragen();
+ fortMalen();if(admin&&profil==='arm')armMalen();zielMalen();wurfMalen();befMalen();if($('befd').open)befFragen();
  {const n=!!fb&&!admin&&darf()&&trainDa?ohneHaken(cur,day):0;$('unab').hidden=!n;$('unab').textContent=n?saetzeText(n)+' eingetragen, aber nicht abgehakt. Öffne Gym und hake ab, damit alles im Scoreboard zählt.':''}
  const l=plan(cur,day),n=done(cur,day),f=l.length?n/l.length:0,isT=iso(day)===iso(today),zk=iso(day)>iso(today),fe=felderVon(cur,day),eg=eigenHaken(cur,day),offenGym=ohneWahl(cur,day);
  $('name').textContent=cur.name;$('date').textContent=(isT?'Heute, ':'')+long(day);
@@ -663,7 +675,7 @@ function list(){
 /* ===== Bereiche: immer nur einer ist sichtbar, gewählt über das Menü. In der Adresse steht #_name, #start ist die Hauptseite.
    Der Unterstrich trennt sie von den Kennungen der Spieler. ===== */
 let profil='fort',ansicht='wo',zuTag=false;
-const BEREICHE={spieler:['kalender','scoreboard','testing'],trainer:['spieler','kalender','testing','mehr','scoreboard']};
+const BEREICHE={spieler:['kalender','scoreboard','testing'],trainer:['spieler','kalender','befinden','testing','mehr','scoreboard']};
 const bereich=()=>{const b=location.hash.slice(2);return location.hash[1]==='_'&&BEREICHE[admin?'trainer':'spieler'].includes(b)&&(admin||b!=='testing'||!$('tst').hidden)?b:'start'};
 const kachel=(z,t,w,s,x='',k='')=>`<a class="kachel ${k}" href="#_${z}"><span>${t}</span><b>${w}</b>${x}<small>${s}</small></a>`;
 const testKachel=()=>$('tst').hidden||testZu||!tests[0]?'':kachel('testing','Letztes Testing',esc(tests[0].name),testTag(tests[0].datum));
@@ -704,7 +716,7 @@ function bereichMalen(){
  const jetzt=einer?'spieler':admin&&b==='scoreboard'?'mehr':b;
  document.querySelectorAll('#leiste a').forEach(a=>{if(a.dataset.b===jetzt)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');if(a.dataset.b==='testing')a.classList.toggle('weg',!admin&&$('tst').hidden)});
  for(const i of['felder','vor','unab'])zeig(i,s('start','plan'));zeig('lkopf',s('start','plan'));zeig('foot',s('start'));zeig('kacheln',ich_&&b==='start');
- for(const i of['wkopf','week','wlegende','ziel'])zeig(i,s('kalender','kalender'));zeig('fort',s('','fort'));zeig('platz',s('scoreboard'));zeig('state2',s('scoreboard'));
+ for(const i of['wkopf','week','wlegende','ziel'])zeig(i,s('kalender','kalender'));zeig('fort',s('','fort'));zeig('arm',einer&&profil==='arm');zeig('befu',leitung&&b==='befinden');zeig('platz',s('scoreboard'));zeig('state2',s('scoreboard'));
  zeig('phead',!ich_||b==='start');zeig('prog',!einer||profil==='plan'||profil==='kalender');zeig('inhalt',!(ich_&&b==='testing')&&!(einer&&profil==='testing'));
  $('wtitel').textContent=einer?'Kalender von '+cur.name:'Dein Kalender';
  $('profil').hidden=!einer;document.querySelectorAll('#profil button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.u===profil));
@@ -713,7 +725,7 @@ function bereichMalen(){
  zeig('ansicht',leitung&&b==='kalender'&&TEAM.length>0);document.querySelectorAll('#ansicht button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===ansicht));
  document.querySelector('footer').classList.toggle('weg',gymOffen||da&&(admin||b!=='start'));
  if(da)anleitung();
- if(ich_&&b==='start')kachelnMalen();if(leitung&&b==='start')heimMalen();
+ if(ich_&&b==='start')kachelnMalen();if(leitung&&b==='start')heimMalen();if(leitung&&b==='befinden')befuMalen();if(einer&&profil==='arm')armMalen();
 }
 /* Hauptseite des Spielers: unter dem Training ein kurzer Stand aus jedem Bereich */
 function kachelnMalen(){
@@ -731,8 +743,8 @@ function heimMalen(){
  else{
   const l=TEAM.map(p=>({p,n:gymTage(p,0).filter(Boolean).length,z:zielWoche(p,0)})),hier=TEAM.filter(p=>imGym(p,today)),dehn=TEAM.filter(p=>imStretch(p,today)),wer=(l,leer)=>l.length?l.slice(0,3).map(p=>esc(p.name)).join(', ')+(l.length>3?` und noch ${l.length-3}`:''):leer,mit=l.filter(x=>x.z),f=l.filter(x=>!x.n),war=l.length-f.length,c=table(...week(0)).filter(x=>x.platz===1);
   h+=`<div class="kacheln">${kachel('kalender','Heute im Gym',`${hier.length} von ${TEAM.length}`,wer(hier,'Noch niemand'),'','monat')}${kachel('kalender','Heute Stretching',`${dehn.length} von ${TEAM.length}`,wer(dehn,'Noch niemand'),'','dehnen')}${kachel('kalender','Ziel erreicht',mit.length?`${mit.filter(x=>x.n>=x.z).length} von ${mit.length}`:'Noch offen',`${war} Spieler ${war===1?'war':'waren'} diese Woche im Gym`,'','woche')}${kachel('scoreboard','Champion',c.length>1?`${c.length} gleichauf`:c.length?esc(c[0].name):'Noch offen',c.length?`diese Woche, ${inKg(c[0].punkte).replace(' ','\u00a0')}`:'diese Woche')}${testKachel()}</div>`;
-  const bf=TEAM.map(p=>({p,f:fuehlVon(p,today)})).filter(x=>x.f).sort((a,b)=>wehVon(b.f)-wehVon(a.f));
-  h+=`<h3>Befinden heute: ${bf.length} von ${TEAM.length} eingetragen</h3>${bf.length?`<ul class="fb">${bf.map(x=>`<li class="${wehVon(x.f)?'weh':''}"><a href="#${x.p.id}"><b>${esc(x.p.name)}</b><span>${fuehlHtml(x.f)}</span></a></li>`).join('')}</ul>`:''}`;
+  const bs=TEAM.map(armStand),rot=bs.filter(x=>x.rot.length),bn=TEAM.filter(p=>fuehlVon(p,today)).length;
+  h+=`<h3>Schmerzen oder müder Arm (${rot.length})</h3>${rot.length?`<ul class="fb zwei">${rot.map(standHtml).join('')}</ul>`:`<p>${bs.some(x=>x.neu)?'Bei den letzten Einträgen ist niemand auffällig.':'Noch hat niemand etwas eingetragen.'}</p>`}<ul class="fb kurz" style="margin-top:4px"><li><a href="#_befinden"><b>Alle ansehen</b><span>Heute eingetragen: ${bn} von ${TEAM.length}</span></a></li></ul>`;
   if(f.length)h+=`<h3>Diese Woche noch nicht im Gym</h3><ul class="fehlt">${f.slice(0,6).map(x=>`<li><a href="#${x.p.id}"><b>${esc(x.p.name)}</b><span>${x.z?`Ziel ${x.z}-mal`:'Noch kein Ziel'}</span></a></li>`).join('')}${f.length>6?`<li><a class="woche" href="#_kalender"><span>Alle ${f.length} in der Gym-Woche ansehen</span></a></li>`:''}</ul>`}
  if(heimStand!==h){heimStand=h;$('heim').innerHTML=h}}
 let heimStand='';
@@ -743,7 +755,7 @@ $('ansicht').addEventListener('click',e=>{const k=e.target.closest('button');if(
 $('lspieler').addEventListener('click',e=>{const a=e.target.closest('a');if(a?.dataset.b!=='start'||!cur)return;if(iso(day)!==iso(today)){day=today;kw=0;neuWahl=false;list()}scrollTo(0,0)});
 function route(tag){
  today=new Date();day=tag||today;offen=null;kw=0;neuWahl=false;const vorher=cur?.id;cur=gast?null:TEAM.find(p=>fb&&!admin?p.id===ich:'#'+p.id===location.hash)||null; /* Spieler landen immer im eigenen Profil */
- if(cur?.id!==vorher){testWer='';profil='fort'}
+ if(cur?.id!==vorher){testWer='';profil=zumArm?'arm':'fort';armVon=0;armTag=''}zumArm=false;
  $('pwich').hidden=!fb||gast||!cur||cur.id!==ich;$('wechsel').hidden=!!fb&&!admin;$('wechsel').href=admin?'#_spieler':'#start';$('titel').innerHTML=admin?'Spieler':'Youth Program <em>Diving Ducks</em>';$('wechsel').textContent=admin?'Alle Spieler':'Profil wechseln';
  $('login').hidden=!gast;$('intro').textContent=gast?'Melde dich mit deinem Username und Passwort an.':'Wähle dein Profil und starte mit deinem Tagesprogramm.';$('team').hidden=gast;$('raus').hidden=!fb||gast;$('admin').hidden=!admin;$('seed').hidden=!planDa||TEAM.length>0;if(admin)$('intro').textContent='Tippe auf einen Spieler, um Fortschritt und Plan zu sehen.';else if(fb&&!gast)$('intro').textContent=!planDa?'Dein Profil wird geladen.':'Für dich ist noch kein Profil angelegt. Melde dich bei deinem Trainer.';
  $('filter').hidden=!admin||!TEAM.length;$('filter').innerHTML=[['','Alle'],...ROLLEN].map(([k,t])=>`<button data-r="${k}" aria-pressed="${filter===k}">${t} (${TEAM.filter(p=>!k||p.rollen.includes(k)).length})</button>`).join('');
@@ -842,6 +854,56 @@ function wurfHtml(){
  return `<div class="tafel">${frage('ja','Hast du geworfen?',[[1,'Ja'],[0,'Nein']],w.ja,aus)}${w.ja===1?frage('vor','Wie war dein Arm davor?',m,w.vor,aus)+frage('n','Wie viele Würfe?',WUERFE.map((x,i)=>[i,x]),w.n,aus)+frage('prozent','Wie intensiv?',PROZENT.map(x=>[x,x+' %']),w.prozent,aus)+frage('nach','Wie war dein Arm danach?',m,w.nach,aus):''}</div>`}
 /* Einträge der letzten n Tage, neuester zuerst */
 const letzte=(p,n)=>Array.from({length:n},(_,i)=>add(today,-i)).map(d=>({d,w:wurfVon(p,d),f:fuehlVon(p,d)}));
+/* Stand eines Spielers: je Angabe der letzte Eintrag der vergangenen 60 Tage.
+   Rot ist er bei Schmerzen oder wenn der Arm beim letzten Werfen, davor oder danach, bei 4 oder 5 lag.
+   Trägt er an einem späteren Tag beim Arm „Gut“ ein, ist das Werfen davor erledigt. */
+let zumArm=false,armVon=0,armTag='';
+const wann=d=>iso(d)===iso(today)?'heute':iso(d)===iso(add(today,-1))?'gestern':tag(d,{weekday:'short',day:'numeric',month:'short'});
+function armStand(p){
+ const l=letzte(p,60),bei=k=>l.find(x=>x.f?.[k]),k=bei('koerper'),a=bei('arm'),f=l.find(x=>x.f),w=l.find(x=>x.w?.ja&&(x.w.vor||x.w.nach)),wl=l.find(x=>x.w?.ja),rot=[];
+ if(a?.f.arm==='weh')rot.push(`Schmerzen im Arm (${wann(a.d)})`);if(k?.f.koerper==='weh')rot.push(`Schmerzen im Körper (${wann(k.d)})`);
+ if(w&&!(a&&a.d>w.d&&a.f.arm==='gut')){const{vor=0,nach=0}=w.w;if(nach>3)rot.push(`Arm nach dem Werfen ${nach} von 5 (${wann(w.d)})`);else if(vor>3)rot.push(`Arm vor dem Werfen ${vor} von 5 (${wann(w.d)})`)}
+ const neu=[f,wl].filter(Boolean).sort((x,y)=>y.d-x.d)[0];return{p,f,w:wl,rot,neu:neu?.d}}
+const standHtml=x=>`<li class="${x.rot.length?'rot':''}"><a href="#${x.p.id}"><b>${esc(x.p.name)}</b>${x.rot.map(t=>`<em>${t}</em>`).join('')}${x.f?`<span>Befinden ${wann(x.f.d)}: ${fuehlHtml(x.f.f)}</span>`:''}${x.w?`<span>Geworfen ${wann(x.w.d)}: ${wurfText(x.w.w)}</span>`:''}</a></li>`;
+function befuMalen(){
+ let h='';if(!trainDa||!planDa)h='<p>Wird geladen.</p>';else{
+ const l=TEAM.map(armStand).sort((x,y)=>(y.neu||0)-(x.neu||0)),rot=l.filter(x=>x.rot.length),ok=l.filter(x=>!x.rot.length&&x.neu),leer=l.filter(x=>!x.neu);
+ h=`<p>Rot ist ein Spieler, wenn er Schmerzen einträgt oder sein Arm beim letzten Werfen bei 4 oder 5 war. Tippe auf einen Spieler, um den Verlauf zu sehen.</p>`+
+  [[`Schmerzen oder müder Arm`,rot],['Nicht auffällig',ok]].map(([t,x])=>x.length?`<h3>${t} (${x.length})</h3><ul class="fb zwei">${x.map(standHtml).join('')}</ul>`:'').join('')+
+  (leer.length?`<h3>Noch nichts eingetragen (${leer.length})</h3><p>${leer.map(x=>esc(x.p.name)).join(', ')}</p>`:'')}
+ if($('befz').innerHTML!==h)$('befz').innerHTML=h}
+for(const i of['befu','heim'])$(i).addEventListener('click',e=>{if(e.target.closest('.fb a:not([href="#_befinden"])'))zumArm=true});
+/* Verlauf des Arms über 4 Wochen: davor und danach, darunter Würfe, Intensität und das tägliche Befinden des Arms */
+const armTage=n=>Array.from({length:28},(_,i)=>add(today,i-27+28*n)).map(d=>({d,w:wurfVon(cur,d),f:fuehlVon(cur,d)}));
+const mittel=(l,k)=>{const x=l.map(y=>y.w?.ja&&y.w[k]).filter(Boolean);return x.length?x.reduce((a,b)=>a+b,0)/x.length:null},eins=n=>n.toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1});
+function armMalen(){
+ const da=!!fb&&admin&&!!cur;$('arm').hidden=!da;if(!da)return;
+ if(!trainDa){$('arm').innerHTML='<h2>Befinden und Arm</h2><p>Wird geladen.</p>';return}
+ const l=armTage(armVon),vorher=armTage(armVon-1),st=armStand(cur),datum_=d=>tag(d,{day:'numeric',month:'short'}),n=l.filter(x=>x.w?.ja).length;
+ const zahl_=(t,k)=>{const a=mittel(l,k),b=mittel(vorher,k),x=a!=null&&b!=null?Math.round((a-b)*10)/10:null;return `<div><dt>${t}</dt><dd>${a!=null?eins(a):'–'}<small>${x==null?'von 5, im Schnitt':x?`${eins(Math.abs(x))} ${x>0?'müder':'frischer'} als die 4 Wochen davor`:'wie die 4 Wochen davor'}</small></dd></div>`};
+ const pfeil=(i,t,d,aus)=>`<button type="button" id="${i}" aria-label="${t}" ${aus?'disabled':''}><svg viewBox="0 0 12 20" aria-hidden="true"><path d="${d}"/></svg></button>`;
+ const B=Math.max(270,Math.min(736,($('inhalt').clientWidth||360)-2*parseFloat(getComputedStyle($('inhalt')).paddingLeft||16)-24)),L=78,sp=(B-L-6)/28,x=i=>L+sp*(i+.5),y=v=>30+(5-v)*26,W=206,I=276,A=322,br=Math.min(sp-2,14),H=370;
+ let g=`<rect class="zone" x="${L}" y="${y(5)-13}" width="${B-L}" height="52"/><text class="t" x="0" y="11">Müdigkeit im Arm</text>`;
+ for(let v=1;v<6;v++)g+=`<line class="netz" x1="${L}" x2="${B}" y1="${y(v)}" y2="${y(v)}"/><text x="0" y="${y(v)+4}">${v}${{1:' frisch',3:' müde',5:' erschöpft'}[v]||''}</text>`;
+ const wt=l.map((t,i)=>({...t,i})).filter(t=>t.w?.ja),nach=wt.filter(t=>t.w.nach);
+ if(nach.length>1)g+=`<polyline class="linie" points="${nach.map(t=>x(t.i)+','+y(t.w.nach)).join(' ')}"/>`;
+ g+=`<text class="t" x="0" y="${W-36}">Würfe</text><text x="0" y="${W}">bis 100+</text><line class="netz" x1="${L}" x2="${B}" y1="${W}" y2="${W}"/><text class="t" x="0" y="${I-36}">Intensität</text><text x="0" y="${I}">bis 100 %</text><line class="netz" x1="${L}" x2="${B}" y1="${I}" y2="${I}"/><text class="t" x="0" y="${A+4}">Befinden</text>`;
+ for(const t of wt){const{vor,nach:na,n:z,prozent:q}=t.w,X=x(t.i),s_=(b,h)=>`<rect class="saeule" x="${X-br/2}" y="${b-h}" width="${br}" height="${h}" rx="${Math.min(3,br/3)}"/>`;
+  if(vor&&na&&vor!==na)g+=`<line class="weg_" x1="${X}" x2="${X}" y1="${y(vor)}" y2="${y(na)}"/>`;
+  if(vor&&vor!==na)g+=`<circle class="vor" cx="${X}" cy="${y(vor)}" r="4"/>`;if(na)g+=`<circle class="nach ${na>3?'hoch_':''}" cx="${X}" cy="${y(na)}" r="5"/>`;
+  if(z!=null)g+=s_(W,(z+1)*9);if(q)g+=s_(I,q*.45)}
+ l.forEach((t,i)=>{if(t.f?.arm)g+=`<rect class="b-${t.f.arm}" x="${x(i)-br/2}" y="${A-8}" width="${br}" height="16" rx="2"/>`});
+ for(const i of sp<7.5?[0,7,14,27]:[0,7,14,21,27])g+=`<text x="${i===27?B:x(i)}" y="${H-18}" text-anchor="${i===27?'end':i?'middle':'start'}">${l[i].d.getDate()}.${l[i].d.getMonth()+1}.</text>`;
+ const ein=l.filter(t=>t.w||t.f),wahl_=l.findIndex(t=>iso(t.d)===armTag);
+ $('arm').innerHTML=`<h2>Befinden und Arm</h2>${st.rot.length?`<p class="rotbox" style="color:#fff">${st.rot.join('<br>')}</p>`:''}<div class="kmon">${pfeil('av','Vorige 4 Wochen','M10 2L2 10l8 8')}<h3 aria-live="polite">${datum_(l[0].d)} bis ${armVon?datum_(l[27].d):'heute'}</h3>${pfeil('an','Nächste 4 Wochen','M2 2l8 8-8 8',armVon>=0)}</div>
+<dl class="azahl"><div><dt>Tage geworfen</dt><dd>${n}<small>in 4 Wochen</small></dd></div>${zahl_('Arm davor','vor')}${zahl_('Arm danach','nach')}</dl>`+
+ (ein.length?`<div id="abild"><svg viewBox="0 0 ${B} ${H-10}" role="img" aria-label="Verlauf des Arms über 4 Wochen, alle Werte stehen in der Liste darunter">${wahl_>=0?`<rect class="wahl_" x="${x(wahl_)-sp/2-1}" y="14" width="${sp+2}" height="${A}"/>`:''}${g}</svg><div class="aleg"><span><i class="vor"></i>davor</span><span><i></i>danach</span><span><i class="hoch_"></i>danach 4 oder 5</span></div><div class="aleg"><span>Befinden:</span><span><i class="vor"></i>gut</span><span><i style="background:#92979d"></i>müde</span><span><i></i>Muskelkater</span><span><i class="hoch_"></i>Schmerzen</span></div></div>
+<p id="atag" role="status">${wahl_>=0?`<b>${tag(l[wahl_].d,{weekday:'long',day:'numeric',month:'long'})}:</b> ${[l[wahl_].w?wurfText(l[wahl_].w):'',l[wahl_].f?fuehlHtml(l[wahl_].f):''].filter(Boolean).join('. ')}`:'Tippe im Bild auf einen Tag, um die Werte zu sehen.'}</p>
+<h3>Alle Einträge</h3><ul class="fb">${[...ein].reverse().map(t=>`<li class="${wehVon(t.f)||t.w?.ja&&(t.w.nach>3||t.w.vor>3)?'weh':''}"><b>${tag(t.d,{weekday:'short',day:'numeric',month:'short'})}</b>${t.f?`<span>${fuehlHtml(t.f)}</span>`:''}${t.w?`<span>Throwing: ${wurfText(t.w)}</span>`:''}</li>`).join('')}</ul>`:'<p>In diesen 4 Wochen ist nichts eingetragen.</p>')}
+$('arm').addEventListener('click',e=>{const k=e.target.closest('#av,#an');if(k){armVon+=k.id==='av'?-1:1;armTag='';armMalen();($(k.id).disabled?$('av'):$(k.id)).focus({preventScroll:true});return}
+ const v=e.target.closest('#abild svg');if(!v)return;const r=v.getBoundingClientRect(),B=v.viewBox.baseVal.width,i=((e.clientX-r.left)/r.width*B-78)/((B-84)/28)-.5,l=armTage(armVon).map((t,i)=>({...t,i})).filter(t=>t.w||t.f);
+ armTag=iso(l.sort((a,b)=>Math.abs(a.i-i)-Math.abs(b.i-i))[0].d);armMalen()});
+let armBreit=innerWidth;addEventListener('resize',()=>{if(innerWidth!==armBreit){armBreit=innerWidth;if(cur&&admin&&profil==='arm')armMalen()}});
 /* Status eines Felds, das keine Übungen aus dem Plan hat */
 function wurfMalen(){const b=$('f-throwing');if(!b)return;const w=wurfVon(cur,day),fertig=!!w&&(!w.ja||w.n!=null&&!!w.prozent&&!!w.vor&&!!w.nach),fehlt=w?.ja?['n','prozent','vor','nach'].filter(k=>w[k]==null).length:0;
  b.querySelector('.z').textContent=admin?`${letzte(cur,7).filter(x=>x.w?.ja).length}-mal in den letzten 7 Tagen`:iso(day)>iso(today)?'Erst an diesem Tag':!w?'Hast du geworfen?':!w.ja?'Nicht geworfen':fehlt===4?'Geworfen, Angaben fehlen':w.n!=null&&!fehlt?`${WUERFE[w.n]} Würfe, ${w.prozent} %`:`Noch ${fehlt} ${fehlt===1?'Angabe':'Angaben'} offen`;
