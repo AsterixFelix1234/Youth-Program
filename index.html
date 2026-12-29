@@ -257,6 +257,9 @@ dialog fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:
 .fehlt{list-style:none;margin:0;padding:0;display:grid;gap:4px}.fehlt a{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:52px;padding:8px 14px;background:var(--card);border-radius:6px;color:inherit;text-decoration:none}.fehlt a:hover b{text-decoration:underline}.fehlt b{font:700 24px/1 "Barlow Condensed",Barlow,Arial,sans-serif;overflow-wrap:anywhere}.fehlt span{color:var(--soft);flex:none}
 #admin{display:grid;gap:6px;margin-top:18px;max-width:760px}.zeile{font:inherit;font-weight:600;font-size:18px;text-align:left;text-decoration:none;min-height:60px;padding:10px 18px;background:var(--card);color:var(--ink);border:0;border-radius:6px;display:flex;justify-content:space-between;align-items:center;gap:14px}.zeile:hover{box-shadow:inset 0 0 0 2px var(--soft)}.zeile:disabled{opacity:.6}
 .zeile::after{content:"";flex:none;width:9px;height:9px;border:solid var(--soft);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}#admsg:empty{display:none}#admsg{overflow-wrap:anywhere}
+/* Anleitung: als App auf dem Handy speichern */
+#isl{margin:14px 0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:s}#isl li{counter-increment:s;background:var(--card);border-radius:6px;padding:12px 14px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:center}#isl li::before{content:counter(s);font:700 28px/1 "Barlow Condensed",Barlow,Arial,sans-serif;text-align:center}#isl svg{width:20px;height:22px;vertical-align:-4px;margin:0 3px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#isl small{display:block;font-size:15px;color:var(--soft)}
+#ih{outline:0}#ii{background:var(--red);border-color:var(--red);color:#fff;width:100%;min-height:52px;justify-content:center;margin:16px 0}#id .haken{display:flex;align-items:center;gap:12px;min-height:52px;font-weight:600}#id .haken input{width:26px;height:26px;margin:0;flex:none;accent-color:#1e7b34}#id .hinweis{color:var(--soft);font-size:16px}
 .unter{width:100%;max-width:1120px;margin:0 auto;padding:18px max(5vw,16px) 0}.unter .tabs{max-width:560px;margin:0}.unter .tabs button{background:var(--k9);color:var(--ink);padding:6px 2px}.unter .tabs button[aria-pressed=true]{background:var(--k10);color:var(--k11)}
 @media(max-width:480px){.unter .tabs{gap:4px}.unter .tabs button{font-size:15px}}@media(max-width:350px){.unter .tabs button{font-size:13.5px}}
 </style></head><body>
@@ -319,6 +322,8 @@ dialog fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:
 <p id="vm" role="alert"></p>
 <form id="vn" class="eub"><h3>Neuen Plan speichern</h3><p class="hinweis">Übernimmt Gym und Baseballtraining eines Spielers als Vorlage, ohne die Gewichte.</p><label for="vp">Von welchem Spieler?</label><select id="vp"></select><label for="vb">Name des Plans</label><input id="vb" maxlength="40" autocomplete="off" required><div class="reihe"><button class="btn" id="vo">Als Plan speichern</button></div></form>
 <div class="reihe"><button class="btn" type="button" id="vx">Schließen</button></div></dialog>
+<dialog id="id" aria-labelledby="ih"><h2 id="ih" tabindex="-1">Als App aufs Handy</h2><p>So öffnest du den Übungsplan direkt über ein Symbol auf deinem Handy.</p><ol id="isl"></ol><button class="btn ja" type="button" id="ii" hidden>App installieren</button>
+<p class="hinweis">Beim ersten Öffnen über das Symbol musst du dich eventuell noch einmal anmelden.</p><label class="haken"><input type="checkbox" id="ic"> Erledigt, nicht mehr anzeigen</label><div class="reihe"><button class="btn ja" type="button" id="iw">Weiter</button></div></dialog>
 <dialog id="zd" aria-labelledby="zh"><h2 id="zh"></h2><p>Wie oft pro Woche möchtest du in diesem Monat ins Gym gehen?</p><div id="zw" role="group" aria-labelledby="zh"></div><p class="hinweis">Du kannst das Ziel jederzeit ändern. Dein Trainer sieht es auch.</p><div class="reihe"><button class="btn" type="button" id="zx">Später</button></div></dialog>
 <dialog id="od" aria-labelledby="oh"><h2 id="oh"></h2><p>Nur abgehakte Sätze zählen im Scoreboard.</p><ul id="ol"></ul><div class="reihe"><button class="btn ja" type="button" id="oj">Abhaken und beenden</button><button class="btn" type="button" id="oz">Zurück zum Training</button><button class="btn" type="button" id="on">Ohne Abhaken beenden</button></div></dialog>
 <dialog id="bd" aria-labelledby="bh"><form id="bf"><h2 id="bh">Plan bearbeiten</h2><label for="bn">Name des Plans</label><input id="bn" maxlength="40" autocomplete="off" required>
@@ -480,7 +485,7 @@ function zielMalen(){
 <h3>${monat}: ${w.filter(x=>x[1]>=z).length} von ${w.length} Wochen geschafft</h3><ul>${w.map(([m,k])=>{const zk=iso(m)>iso(today),ja=k>=z;return `<li class="${ja?'ja':''}${iso(m)===jetztMo?' nun':''}"><b>${zk?'–':k+'/'+z}</b><span>ab ${m.getDate()}.${m.getMonth()+1}.</span></li>`}).join('')}</ul></div>`}
  if(h!==zielStand){zielStand=h;$('ziel').innerHTML=h}
  /* Einmal pro Besuch fragen, bis ein Ziel gewählt ist. In den letzten Tagen eines Monats nicht mehr, da kommt gleich die Frage für den nächsten. */
- if(!z&&today.getDate()<25&&!gymOffen&&zielGefragt!==ich+zielTag(today)&&!document.querySelector('dialog[open]')){zielGefragt=ich+zielTag(today);zielFragen()}
+ if(!z&&today.getDate()<25&&!gymOffen&&zielGefragt!==ich+zielTag(today)&&!anleitung()&&!document.querySelector('dialog[open]')){zielGefragt=ich+zielTag(today);zielFragen()}
 }
 $('ziel').addEventListener('click',e=>{if(e.target.closest('.zneu')&&zielBereit())zielFragen()});$('zx').addEventListener('click',()=>$('zd').close());
 $('zw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!zielBereit())return;$('zd').close();tagSetzen(cur.id+'_'+zielTag(today),{ziel:+b.dataset.n});draw();$('ziel').querySelector('.zneu')?.focus({preventScroll:true})});
@@ -619,6 +624,28 @@ const BEREICHE={spieler:['kalender','scoreboard','testing'],trainer:['spieler','
 const bereich=()=>{const b=location.hash.slice(2);return location.hash[1]==='_'&&BEREICHE[admin?'trainer':'spieler'].includes(b)&&(admin||b!=='testing'||!$('tst').hidden)?b:'start'};
 const kachel=(z,t,w,s,x='',k='')=>`<a class="kachel ${k}" href="#_${z}"><span>${t}</span><b>${w}</b>${x}<small>${s}</small></a>`;
 const testKachel=()=>$('tst').hidden||testZu||!tests[0]?'':kachel('testing','Letztes Testing',esc(tests[0].name),testTag(tests[0].datum));
+/* Anleitung zum Speichern als App: gleich nach der Anmeldung, vor allem anderen, einmal pro Besuch bis sie abgehakt ist.
+   Der Haken gilt für dieses Gerät. Wer die App schon über das Symbol öffnet oder am Computer sitzt, sieht sie nicht. */
+let anlGezeigt=false,installieren=null;
+const ANL='youth-app-anleitung',IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1,ANDROID=/Android/.test(navigator.userAgent);
+const alsApp=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+const anlFertig=(x=true)=>{try{x?localStorage.setItem(ANL,'1'):localStorage.removeItem(ANL)}catch{}};
+/* Liefert true, solange die Anleitung offen ist */
+function anleitung(){
+ if($('id').open)return true;if(anlGezeigt||!IOS&&!ANDROID||alsApp()||gymOffen||document.querySelector('dialog[open]'))return false;
+ try{if(localStorage.getItem(ANL))return false}catch{}
+ anlGezeigt=true;$('ic').checked=false;anlMalen();$('id').showModal();$('ih').focus({preventScroll:true});return true}
+function anlMalen(){
+ $('ii').hidden=!installieren;$('isl').hidden=!!installieren;$('iw').classList.toggle('ja',!installieren);
+ $('isl').innerHTML=(IOS?['Öffne diese Seite in <b>Safari</b>.','<b>Teilen</b> <svg viewBox="0 0 20 24" aria-hidden="true"><path d="M10 15V2M6 6l4-4 4 4M6 10H2v12h16V10h-4"/></svg> antippen.<small>Nicht zu sehen? Tippe zuerst auf die drei Punkte neben der Adresse.</small>','<b>Zum Home-Bildschirm</b> wählen, dann <b>Hinzufügen</b>.']
+  :['Öffne diese Seite in <b>Chrome</b>.','Tippe oben rechts auf die <b>drei Punkte</b>.','<b>App installieren</b> oder <b>Zum Startbildschirm hinzufügen</b> wählen und bestätigen.']).map(x=>`<li><span>${x}</span></li>`).join('')}
+/* Chrome auf Android kann direkt installieren, dann reicht ein Knopf */
+addEventListener('beforeinstallprompt',e=>{if(!ANDROID)return;e.preventDefault();installieren=e;if($('id').open)anlMalen()});
+addEventListener('appinstalled',()=>{anlFertig();$('id').close()});
+$('ii').addEventListener('click',async()=>{const e=installieren;installieren=null;if(!e)return;e.prompt();await e.userChoice.catch(()=>{});anlMalen()});
+$('ic').addEventListener('change',e=>anlFertig(e.target.checked));
+$('iw').addEventListener('click',()=>$('id').close());
+$('id').addEventListener('close',()=>{if(cur&&!gast)draw()});
 /* Menü am Handy: schließt nach der Auswahl, beim Tippen daneben und mit Escape */
 const schmal=matchMedia('(max-width:999px)');
 function menue(auf){$('leiste').classList.toggle('offen',auf);$('menue').setAttribute('aria-expanded',auf)}
@@ -642,6 +669,7 @@ function bereichMalen(){
  zeig('start',!leitung||b==='spieler');$('heim').hidden=!(leitung&&b==='start');zeig('mehr',leitung&&b==='mehr');zeig('board',!leitung||b==='scoreboard');
  zeig('ansicht',leitung&&b==='kalender'&&TEAM.length>0);document.querySelectorAll('#ansicht button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===ansicht));
  document.querySelector('footer').classList.toggle('weg',gymOffen||da&&(admin||b!=='start'));
+ if(da)anleitung();
  if(ich_&&b==='start')kachelnMalen();if(leitung&&b==='start')heimMalen();
 }
 /* Hauptseite des Spielers: unter dem Training ein kurzer Stand aus jedem Bereich */
@@ -1251,7 +1279,7 @@ async function start(){
   stopp?.();rows={};server={};TEAM=[];eigen={};planDa=standDa=eigenDa=eigenGeht=false;mode='laden';hint='';$('ud').close();$('sd').close();$('pd').close();$('rd').close();filter='';$('admsg').textContent='';
   /* Nur Vorname.DDWN, Admin und Trainer: ältere Konten kommen nicht mehr hinein. */
   if(u&&!LEITUNG.includes(u.email)&&!/^[a-z][a-z0-9-]*\.ddwn@/.test(u.email||'')){alt=true;auth.signOut();return}
-  trainAb?.();trainAb=trainVon=null;training={};trainDa=trainAlles=false;nachgesendet=null;$('gs').textContent='';uhrAus();$('ed').close();$('kd').close();$('bd').close();$('zd').close();$('od').close();zielGefragt='';bAlt=null;$('vd').close();$('tsa').close();$('tsb').close();VORLAGEN=[];woNr=0;
+  trainAb?.();trainAb=trainVon=null;training={};trainDa=trainAlles=false;nachgesendet=null;$('gs').textContent='';uhrAus();$('ed').close();$('kd').close();$('bd').close();$('zd').close();$('od').close();$('id').close();anlGezeigt=false;zielGefragt='';bAlt=null;$('vd').close();$('tsa').close();$('tsb').close();VORLAGEN=[];woNr=0;
   gast=!u;ich=u?(u.email||'').split('@')[0].split('.')[0]:null;admin=!!u&&LEITUNG.includes(u.email);trainer=!!u&&u.email===TRAINER;
   if(admin)paketLaden();
   if(u){$('login').reset();$('pw').type='password';$('fehler').textContent='';verbinden()}
