@@ -8,6 +8,9 @@
 - „Felix Übungen“: die 12 Stretching-Übungen aus `paket.json`. Der Plan wird einmal automatisch als gespeicherter Plan angelegt, danach gilt nur noch die Fassung in der Datenbank. Der Name eines Stretching-Plans steht bei jeder Übung im Feld `plan`.
 - Kalender für Admin und Trainer: Gym-Woche, Stretching-Woche (wer hat sein Stretching gemacht?) und Monat.
 - Testing: Admin und Trainer starten einen Testing-Tag, wählen die Anwesenden und tragen die Ergebnisse ein. Zu den zehn festen Tests können sie eigene ergänzen. Alle Spieler sehen alle Ergebnisse, ändern können sie nichts. Ein Dokument pro Testing in `testing`.
+- Throwing und Befinden: Der Spieler trägt ein, ob und wie viel er geworfen hat (Bereich, Intensität, Arm davor und danach), und über den Knopf oben rechts einmal am Tag, wie es Körper, Arm und Kopf geht. Beides steht als `wurf` und `fuehl` beim Tag in `training`. Lesen können das nur der Spieler selbst, Admin und Trainer. Ins Google Sheet kommt es nicht.
+- Mental Work: eigenes Feld, vorerst leer.
+- Scoreboard: bewegtes Gewicht und Verbesserung in Prozent gegenüber den eigenen 8 Wochen davor. In `punkte` stehen nur diese Summen.
 - Aufbau: Es ist immer nur ein Bereich sichtbar, gewählt über das Menü (Handy: Knopf links oben, Computer: Leiste oben). Spieler: Heute, Kalender, Scoreboard, Testing. Admin und Trainer: Start, Spieler, Kalender, Testing, Mehr. Zuständig ist `bereichMalen` in `index.html`.
 - `sw.js`: speichert Bibliotheken, Schriften und Bilder auf dem Gerät, damit die App schneller startet. Änderungen an der Seite selbst kommen sofort an.
 - Anleitung zum Speichern als App: erscheint am Handy gleich nach der Anmeldung, bis sie abgehakt ist. Der Haken gilt pro Gerät (`youth-app-anleitung` im Browserspeicher).
