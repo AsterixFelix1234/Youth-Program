@@ -152,7 +152,11 @@ service cloud.firestore {
       allow read: if leitung() || selbst(id);
       allow create, update: if (leitung() || (selbst(id) && spieler()))
         && id.matches('[a-z][a-z0-9-]{1,29}')
-        && request.resource.data.keys().hasOnly(['liste'])
+        && request.resource.data.keys().hasOnly(['liste', 'eigen'])
+        // eigen: Namen von Pitches, die der Spieler selbst dazugeschrieben hat
+        && request.resource.data.get('eigen', []) is list
+        && request.resource.data.get('eigen', []).size() <= 6
+        && request.resource.data.get('eigen', ['x']).join('').size() <= 96
         && request.resource.data.liste is list
         && request.resource.data.liste.hasOnly(['ff', 'si', 'ct', 'ch', 'cu', 'sl', 'sp', 'kn']);
       allow delete: if false;

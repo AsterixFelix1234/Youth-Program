@@ -370,7 +370,7 @@ function metricsZeilen(plan, liste) {
   const feld = a => a === 'catch' || a === 'inf' || a === 'of';
   // Bei Infield Throws gibt es kein Ziel, dort steht die Lage des Balls auch als Name des Wurfs
   const wurf = (a, w) => a === 'inf' ? M_BALL[w.r] : M_WOHIN[w.b];
-  const da = (s, w) => w && (feld(s.art) ? M_GUETE[w.q] && wurf(s.art, w) : s.art === 'pull' ? typeof w.g === 'number' && typeof w.v === 'number' : PITCHES[w.a] && typeof w.x === 'number' && typeof w.y === 'number');
+  const da = (s, w) => w && (feld(s.art) ? M_GUETE[w.q] && wurf(s.art, w) : s.art === 'pull' ? typeof w.g === 'number' && typeof w.v === 'number' : pitchName(w.a) && typeof w.x === 'number' && typeof w.y === 'number');
   return liste.filter(s => /^\d{4}-\d\d-\d\d$/.test(s.datum) && M_ARTEN[s.art] && Array.isArray(s.wuerfe) && s.wuerfe.length)
     .sort((a, b) => a.datum < b.datum ? -1 : a.datum > b.datum ? 1 : a.id < b.id ? -1 : 1)
     .map(s => {
@@ -380,8 +380,18 @@ function metricsZeilen(plan, liste) {
       return s.wuerfe.filter(w => da(s, w)).map((w, i) => kopf.concat(s.art === 'pull'
         ? [i + 1, ballName(w.g), '', '', w.v, '', '', '', '', '']
         : feld(s.art) ? [i + 1, wurf(s.art, w), M_GUETE[w.q], '', zahl(w.v), '', '', '', M_BALL[w.r] || '', zahl(w.t)]
-        : [i + 1, PITCHES[w.a], strike(w) ? 'Strike' : 'Ball', stelle(w), zahl(w.v)].concat(ziel(w), '', '')));
+        : [i + 1, alsText(pitchName(w.a)), strike(w) ? 'Strike' : 'Ball', stelle(w), zahl(w.v)].concat(ziel(w), '', '')));
     }).reverse().reduce((a, l) => a.concat(l), []);
+}
+
+/** Eigene Pitches stehen als "e:Name" beim Wurf */
+function pitchName(a) {
+  return PITCHES[a] || (typeof a === 'string' && /^e:.{1,16}$/.test(a) ? a.slice(2) : '');
+}
+
+/** Namen wie "12-6" sollen kein Datum werden */
+function alsText(x) {
+  return /^[^A-Za-z]/.test(x) ? "'" + x : x;
 }
 
 function ballName(g) {
@@ -404,7 +414,7 @@ function metricsWerte(l) {
 
 /** Pitches in fester Reihenfolge, bei Pulldowns der Baseball zuerst und dann nach Gewicht */
 function metricsArten(l) {
-  const reihe = [PITCHES, M_WOHIN, M_BALL].reduce((a, o) => a.concat(Object.keys(o).map(k => o[k])), []), rang = x => reihe.indexOf(x) >= 0 ? reihe.indexOf(x) : x === ballName(5) ? 0 : parseFloat(x.replace(',', '.'));
+  const reihe = [PITCHES, M_WOHIN, M_BALL].reduce((a, o) => a.concat(Object.keys(o).map(k => o[k])), []), rang = x => reihe.indexOf(x) >= 0 ? reihe.indexOf(x) : x === ballName(5) ? 0 : / oz$/.test(x) ? parseFloat(x.replace(',', '.')) : 1000;
   return einmalig(l.map(x => x.was)).sort((a, b) => rang(a) - rang(b));
 }
 

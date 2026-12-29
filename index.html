@@ -498,11 +498,12 @@ body.penlive #penz h3{margin:16px 0 8px}.penart.gew{grid-template-columns:repeat
 /* iPad im Hochformat */
 @media(min-width:700px) and (max-width:999px){#vkz{grid-template-columns:repeat(4,minmax(0,1fr))}body.penlive #pen{padding:20px max(24px,calc(50% - 360px)) 40px}body.penlive #penfeld{height:clamp(300px,calc(100svh - 420px),640px)}body.penlive .pentast button{min-height:60px}body.penlive .penart button{min-height:54px}.mit #team.viele{padding:24px 28px 40px;gap:8px}.mit #team.viele a.p{box-shadow:none;border-radius:var(--rund);background:var(--card)}}
 @media(min-width:1000px) and (max-height:760px){.mit>header>.in.in{padding:10px 8px;gap:6px}.mit header img{width:48px}.mit #leiste>div{gap:0}.mit #leiste a{min-height:44px;padding:4px 2px;gap:3px}.mit #leiste svg{width:20px;height:20px}#leiste hr{margin:3px 8px}.mit header #raus{min-height:44px}}
+.ptneu{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:6px}.ptneu input{margin:0;width:100%;min-width:0}#ptf>label{display:block;margin-top:16px;font-weight:600}.penplusp{display:block;border:0;background:none;color:var(--ink);font:600 15px/1.2 Barlow,Arial,sans-serif;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:6px 0;text-align:left;justify-self:start}
 /* Session am Computer: links Zone oder Auswahl, rechts Pitch, Ziffern und die letzten Würfe */
-@media(min-width:1000px){body.penlive #pen{padding:24px max(28px,calc(50% - 560px)) 40px}body.penlive #penz:has(>.penbar){display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:repeat(5,auto) 1fr;column-gap:32px;align-items:start}
+@media(min-width:1000px){body.penlive #pen{padding:24px max(28px,calc(50% - 560px)) 40px}body.penlive #penz:has(>.penbar){display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:repeat(6,auto) 1fr;column-gap:32px;align-items:start}
 #penz:has(>.penbar)>*{grid-column:2}#penz:has(>.penbar)>.penbar{grid-column:1/-1;grid-row:1;margin-bottom:12px}
-#penz:has(>.penbar)>.penschritt{grid-column:1;grid-row:2;min-height:54px;margin-top:10px}#penz:has(>.penbar)>#penfeld{grid-column:1;grid-row:3/span 4;height:clamp(300px,calc(100svh - 200px),640px)}
-#penz:has(>.pentast)>.penart{grid-row:2}#penz:has(>#penfeld)>.pentast{grid-row:3}#penz:has(>#penfeld)>.penhin{grid-row:4}#penz:has(>#penfeld)>.penliste{grid-row:5}
+#penz:has(>.penbar)>.penschritt{grid-column:1;grid-row:2;min-height:54px;margin-top:10px}#penz:has(>.penbar)>#penfeld{grid-column:1;grid-row:3/span 6;height:clamp(300px,calc(100svh - 200px),640px)}
+body.penlive #penz:has(>#penfeld){grid-template-rows:auto 66px repeat(5,auto) 1fr}#penz:has(>.pentast)>.penart{grid-row:2/span 2}#penz:has(>#penfeld)>.pentast{grid-row:4}#penz:has(>#penfeld)>.penhin{grid-row:5}#penz:has(>#penfeld)>.penplusp{grid-row:6}#penz:has(>#penfeld)>.penliste{grid-row:7;margin-top:4px}
 #penz:has(>.penbar)>.penspalte{grid-column:1;grid-row:2/span 5}#penz:has(>.penspalte)>.pentast{grid-row:2}#penz:has(>.penspalte)>.penhin{grid-row:3}#penz:has(>.penspalte)>.penliste{grid-row:4}
 body.penlive .pentast button{min-height:64px}body.penlive .penart button{min-height:54px}body.penlive .penspalte .penfrage:first-child{margin-top:0}body.penlive .penspalte h3{margin-top:0}body.penlive .pentast{margin-top:10px}body.penlive .pullv{min-height:150px}.penlive .pullv b{font-size:104px}}
 </style></head><body>
@@ -611,6 +612,7 @@ body.penlive .pentast button{min-height:64px}body.penlive .penart button{min-hei
 <h3>Aufgaben dafür</h3><p class="hinweis">Kurz und so genau, dass man sie abhaken kann. Leere Felder kannst du später füllen.</p><div id="mat"></div>
 <p id="maer" role="alert"></p><div class="reihe"><button class="btn ja" id="maw">Speichern und weiter</button><button class="btn" id="mas">Speichern</button><button class="btn" type="button" id="max">Abbrechen</button></div></form></dialog>
 <dialog id="ptd" aria-labelledby="pth"><form id="ptf"><h2 id="pth" tabindex="-1"></h2><p class="hinweis">Nur diese Pitches stehen in der Session zur Auswahl. Spieler und Trainer können das jederzeit ändern.</p><fieldset id="ptl"><legend class="nurton">Pitches</legend></fieldset>
+<label for="pti">Eigener Pitch</label><div class="ptneu"><input id="pti" maxlength="16" autocomplete="off" placeholder="Sweeper"><button type="button" class="btn" id="ptp">Hinzufügen</button></div>
 <p id="pte" role="alert"></p><div class="reihe"><button class="btn ja" id="pts">Speichern</button><button class="btn" type="button" id="ptx">Abbrechen</button></div></form></dialog>
 <dialog id="pd" aria-labelledby="pt"><form id="pf"><h2 id="pt">Passwort ändern</h2><input id="pu" name="username" autocomplete="username" hidden>
 <label for="pa">Aktuelles Passwort</label><input id="pa" type="password" autocomplete="current-password" required>
@@ -1456,7 +1458,7 @@ function verbinden(){
   ab.push((nurIch?db.collection('ziele').where('spieler','==',ich):db.collection('ziele')).onSnapshot(LIVE,q=>{if(q.metadata.fromCache&&!goDa&&!q.docs.length)return;goals=q.docs.map(x=>goRein(x.id,x.data())).filter(Boolean);goDa=true;goZu='';board()},zu));
   const pzu=e=>{penDa=false;penZu=e.code==='permission-denied'?'Das Throwing Metrics Log ist noch nicht freigeschaltet. Veröffentliche dafür die neuen Rules in Firebase.':'Das Throwing Metrics Log ist gerade nicht erreichbar. Lade die Seite neu.';board()};
   ab.push((nurIch?db.collection('metrics').where('spieler','==',ich):db.collection('metrics')).onSnapshot(LIVE,q=>{if(q.metadata.fromCache&&!penDa&&!q.docs.length)return;penNehmen(q.docs.map(x=>penRein(x.id,x.data())).filter(Boolean))},pzu));
-  ab.push((nurIch?db.doc('pitches/'+ich):db.collection('pitches')).onSnapshot(q=>{penArten={};(nurIch?q.exists?[q]:[]:q.docs).forEach(x=>{penArten[x.id]=artRein(x.data().liste)});board()},()=>{}));
+  ab.push((nurIch?db.doc('pitches/'+ich):db.collection('pitches')).onSnapshot(q=>{penArten={};(nurIch?q.exists?[q]:[]:q.docs).forEach(x=>{penArten[x.id]=artDoc(x.id,x.data())});board()},()=>{}));
   if(admin)ab.push(db.doc('schalter/ziele').onSnapshot(q=>{goFrei=q.exists&&q.data().spieler===true;board()},()=>{}),db.doc('schalter/tabelle').onSnapshot(q=>tabelleMalen(q.exists?q.data().url:''),()=>{}))}
  stopp=()=>{clearTimeout(slow);penAus();tabelleMalen('');$('gtd').close();goals=[];goDa=goFrei=false;goZu=goStand='';$('gomsg').textContent='';tests=[];testDa=false;testZu=testWer=testId=testStand='';$('tsmsg').textContent='';clearTimeout(punkteUhr);ab.forEach(x=>x());namen={};standDocs={};geschrieben={};punkteDa=namenDa=false;stopp=null};
 }
@@ -1929,21 +1931,30 @@ $('gowe').addEventListener('click',async()=>{const b=$('gowe'),z=goEdit;if(!z||!
    von links und von oben. Darunter und darüber ist es außerhalb. Pulldowns für alle: wuerfe = [{g:Ballgewicht in oz, v:mph}].
    Throw-Downs (catch), Infield Throws (inf) und Outfield Throws (of): wuerfe = [{b?:'2'|'3'|'h', r?:'l'|'v'|'r', q:'p'|'g'|'s', t?:Sekunden, v?:mph}].
    b ist das Ziel des Wurfs, r wo der Ball war, q die Bewertung, t die Pop Time beim Catcher und sonst die Transfertime.
-   pitches/{spieler} = {liste} sind die Pitches, die ein Spieler hat. Beides lesen und schreiben nur der Spieler selbst, Admin und Trainer.
+   pitches/{spieler} = {liste, eigen?} sind die Pitches, die ein Spieler hat, eigen sind Namen, die er selbst dazugeschrieben hat. Beides lesen und schreiben nur der Spieler selbst, Admin und Trainer.
    Ohne die neuen Rules gibt es den Bereich für Spieler nicht, alles andere läuft weiter. ===== */
 const PITCHES=[['ff','Fastball','FB'],['si','Two-Seam','2S'],['ct','Cutter','CT'],['ch','Changeup','CH'],['cu','Curveball','CB'],['sl','Slider','SL'],['sp','Splitter','SP'],['kn','Knuckleball','KN']],PMAX=200;
-let pens=[],penZahl={},penArten={},penDa=false,penZu='',penStand='',penLive='',penNr=-1,penTyp='',penZif='',penWahl='5',penFilter='',penKreuz=null,penArt='',penGew=5,penGewNeu=false,penEnt={},penSchluss=false,ptDann='',penWach=null,penUhr={};
+let pens=[],penZahl={},penArten={},penDa=false,penZu='',penStand='',penLive='',penNr=-1,penTyp='',penZif='',penWahl='5',penFilter='',penKreuz=null,penArt='',penGew=5,penGewNeu=false,penEnt={},penSchluss=false,ptDann='',ptNeu='',penWach=null,penUhr={};
 let penSicht='pitcher';try{if(localStorage.getItem('youth-metrics-sicht')==='catcher')penSicht='catcher'}catch{}
 /* wk ist der Schlüssel eines Wurfs in der Auswertung: der Pitch oder bei Pulldowns das Gewicht */
 const istPitch=a=>a==='pen'||a==='flat',WURF={catch:{zeit:'Pop Time',ziele:['2','3'],seite:false,von:1,bis:4.99},inf:{zeit:'Transfertime',ziele:[],seite:true,von:.3,bis:3.99},of:{zeit:'Transfertime',ziele:['2','3','h'],seite:true,von:.3,bis:3.99}};
 const WOHIN={2:'to 2nd',3:'to 3rd',h:'to Home'},SEITE=[['l','Links'],['v','Vorne'],['r','Rechts']],GUETE=[['p','Perfekt'],['g','Gut'],['s','Schlecht']],WKFELD=['b2','b3','bh','rl','rv','rr'],feldName=k=>k[0]==='b'?WOHIN[k[1]]:'Ball '+SEITE.find(x=>x[0]===k[1])[1].toLowerCase(),sek=t=>t.toFixed(2).replace('.',','),wortVon=(a,n)=>istPitch(a)?n===1?'Pitch':'Pitches':n===1?'Wurf':'Würfe';
 let penBasis='2';
-const artName=a=>EINHEIT.find(x=>x[0]===a)[1],wk=w=>w.q?w.b?'b'+w.b:'r'+w.r:w.a||'g'+w.g,istG=k=>k[0]==='g',pName=k=>WKFELD.includes(k)?feldName(k):istG(k)?(k==='g5'?'Baseball (5 oz)':komma(+k.slice(1))+' oz'):PITCHES.find(x=>x[0]===k)[1],pKurz=k=>WKFELD.includes(k)?{b2:'2nd',b3:'3rd',bh:'Home',rl:'links',rv:'vorne',rr:'rechts'}[k]:istG(k)?komma(+k.slice(1))+' oz':PITCHES.find(x=>x[0]===k)[2],wkListe=l=>[...WKFELD.filter(k=>l.some(w=>w.q&&wk(w)===k)),...PITCHES.map(x=>x[0]).filter(k=>l.some(w=>w.a===k)),...[...new Set(l.filter(w=>w.g).map(w=>w.g))].sort((a,b)=>(b===5)-(a===5)||a-b).map(g=>'g'+g)];
-const artRein=l=>PITCHES.map(x=>x[0]).filter(x=>Array.isArray(l)&&l.includes(x));
+const artName=a=>EINHEIT.find(x=>x[0]===a)[1],wk=w=>w.q?w.b?'b'+w.b:'r'+w.r:w.a||'g'+w.g,istG=k=>k[0]==='g',pName=k=>WKFELD.includes(k)?feldName(k):istG(k)?(k==='g5'?'Baseball (5 oz)':komma(+k.slice(1))+' oz'):istEigen(k)?k.slice(2):PITCHES.find(x=>x[0]===k)[1],pKurz=k=>WKFELD.includes(k)?{b2:'2nd',b3:'3rd',bh:'Home',rl:'links',rv:'vorne',rr:'rechts'}[k]:istG(k)?komma(+k.slice(1))+' oz':istEigen(k)?eigKurz(k.slice(2)):PITCHES.find(x=>x[0]===k)[2],wkListe=l=>[...WKFELD.filter(k=>l.some(w=>w.q&&wk(w)===k)),...artRein(l.map(w=>w.a)),...[...new Set(l.filter(w=>w.g).map(w=>w.g))].sort((a,b)=>(b===5)-(a===5)||a-b).map(g=>'g'+g)];
+/* Eigene Pitches stehen als 'e:Name' beim Wurf, so kennt jeder den Namen auch ohne die Liste. Erlaubt sind nur Buchstaben, Ziffern, Leerzeichen, Punkt, Plus und Bindestrich. */
+const EIGMAX=6,EIGEN=/^e:[\p{L}\d](?:[\p{L}\d .+-]{0,14}[\p{L}\d.+-])?$/u,istEigen=k=>typeof k==='string'&&EIGEN.test(k);
+const eigKurz=n=>{const w=n.toUpperCase().split(/[ -]+/).filter(Boolean),k=(w.length>1?w.map(x=>x[0]).join(''):w[0]).slice(0,2);return PITCHES.some(x=>x[2]===k)?(w.length>1?w[0].slice(0,2)+w[1][0]:w[0].slice(0,3)):k};
+const artRein=l=>Array.isArray(l)?[...PITCHES.map(x=>x[0]).filter(x=>l.includes(x)),...new Set(l.filter(istEigen))]:[];
+/* Solange die Rules in Firebase das Feld eigen noch nicht erlauben, merkt sich das Gerät die eigenen Pitches. */
+const eigLager=f=>{let o={};try{o=JSON.parse(localStorage.getItem('youth-pitches'))||{}}catch{}if(f){f(o);try{localStorage.setItem('youth-pitches',JSON.stringify(o))}catch{}}return o};
+const artDoc=(id,v)=>{const e=Array.isArray(v.eigen)?v.eigen:eigLager()[id];return artRein([...(Array.isArray(v.liste)?v.liste:[]),...(Array.isArray(e)?e.map(x=>'e:'+x):[])])};
+async function artSichern(id,l){const liste=l.filter(x=>!istEigen(x)),eigen=l.filter(istEigen).map(x=>x.slice(2)),d=db.doc('pitches/'+id);
+ if(eigen.length)try{await d.set({liste,eigen});eigLager(o=>{delete o[id]});return}catch(e){if(!/permission/.test(e.code))throw e}
+ eigLager(o=>{if(eigen.length)o[id]=eigen;else delete o[id]});await d.set({liste})}
 const penRein=(id,v)=>{if(!/^[a-z][a-z0-9-]{1,29}$/.test(v.spieler)||!TAG.test(v.datum)||!id.startsWith(v.spieler+'_'))return null;const z=(x,a,b)=>typeof x==='number'&&x>=a&&x<=b;
  if(!EINHEIT.some(x=>x[0]===v.art))return null;const pull=v.art==='pull',W=WURF[v.art];
  if(W)return{id,spieler:v.spieler,datum:v.datum,art:v.art,von:v.von==='trainer'?'trainer':'spieler',ende:!!v.ende,wuerfe:(Array.isArray(v.wuerfe)?v.wuerfe:[]).slice(0,PMAX).filter(w=>w&&GUETE.some(x=>x[0]===w.q)&&(!W.ziele.length||W.ziele.includes(w.b))&&(!W.seite||SEITE.some(x=>x[0]===w.r))).map(w=>({...(W.ziele.length?{b:w.b}:{}),...(W.seite?{r:w.r}:{}),q:w.q,...(z(w.t,W.von,W.bis)?{t:Math.round(w.t*100)/100}:{}),...(z(w.v,20,119)?{v:Math.round(w.v)}:{})}))};
- return{id,spieler:v.spieler,datum:v.datum,art:v.art,von:v.von==='trainer'?'trainer':'spieler',ende:!!v.ende,wuerfe:(Array.isArray(v.wuerfe)?v.wuerfe:[]).slice(0,PMAX).filter(w=>w&&(pull?z(w.g,1,100)&&z(w.v,20,119):PITCHES.some(x=>x[0]===w.a)&&z(w.x,-1,2)&&z(w.y,-1,2))).map(w=>pull?{g:w.g,v:Math.round(w.v)}:{a:w.a,...(Number.isInteger(w.z)&&w.z>=0&&w.z<17?{z:w.z}:{}),x:w.x,y:w.y,...(z(w.v,20,119)?{v:Math.round(w.v)}:{})})}};
+ return{id,spieler:v.spieler,datum:v.datum,art:v.art,von:v.von==='trainer'?'trainer':'spieler',ende:!!v.ende,wuerfe:(Array.isArray(v.wuerfe)?v.wuerfe:[]).slice(0,PMAX).filter(w=>w&&(pull?z(w.g,1,100)&&z(w.v,20,119):(PITCHES.some(x=>x[0]===w.a)||istEigen(w.a))&&z(w.x,-1,2)&&z(w.y,-1,2))).map(w=>pull?{g:w.g,v:Math.round(w.v)}:{a:w.a,...(Number.isInteger(w.z)&&w.z>=0&&w.z<17?{z:w.z}:{}),x:w.x,y:w.y,...(z(w.v,20,119)?{v:Math.round(w.v)}:{})})}};
 /* Berührt der Ball den Rand, ist es ein Strike: Zone 17 Zoll breit, Ball knapp 3 Zoll */
 const istStrike=w=>w.x>=-.085&&w.x<=1.085&&w.y>=-.063&&w.y<=1.063;
 /* Felder aus Sicht des Catchers: 0 bis 8 in der Zone von links oben nach rechts unten, 9 bis 16 rundherum in der Ballzone.
@@ -2005,11 +2016,11 @@ function penSession(p,s){
  const l=s.wuerfe,k=penListe(p.id,s),aend=penNr>=0&&penNr<l.length,e=penEnt,g=penWerte(l),w=l.at(-1);if(!k.includes(penTyp))penTyp=k[0];
  const typ=e.a||penTyp,n=k.length>4?Math.ceil(k.length/2):k.length,da=e.x!=null,sch=e.z==null?1:da?3:2;
  return `<h2 class="nurton">${artName(s.art)}${admin?' von '+esc(p.name):''}</h2><div class="penbar"><button type="button" class="btn" id="${aend?'penok':'penweg'}">${aend?'Abbrechen':'Zurück'}</button><div><b>${aend?`Pitch ${penNr+1} ändern`:`Pitch ${l.length+1}`}</b><span>${admin?esc(p.name)+', ':''}${l.length?`${g.s} von ${g.n} Strikes`:artName(s.art)}</span></div>${aend?'<button type="button" class="btn" id="pendel">Löschen</button>':'<button type="button" class="btn" id="penend">Beenden</button>'}</div>
-<div class="penart" role="group" aria-label="Pitch" style="--n:${n}">${k.map(a=>`<button type="button" id="pena-${a}" data-a="${a}" aria-pressed="${a===typ}">${pName(a)}</button>`).join('')}</div>
+<div class="penart" role="group" aria-label="Pitch" style="--n:${n}">${k.map(a=>`<button type="button" id="pena-${encodeURIComponent(a)}" data-a="${a}" aria-pressed="${a===typ}">${pName(a)}</button>`).join('')}</div>
 <div class="penschritt" role="status"><b>${sch===1?'Wohin soll der Pitch?':sch===2?'Wo war der Pitch?':`${istStrike(e)?'Strike':'Ball'}, ${getroffen(e)?'Ziel getroffen':'Ziel verfehlt'}`}</b><button type="button" class="btn" id="${sch===1?'pensw':'penziel'}">${sch===1?(penSicht==='pitcher'?'Blick vom Pitcher':'Blick vom Catcher'):'Ziel ändern'}</button></div>
 ${penEingabe()}
 <div class="pentast" role="group" aria-label="Speed in mph, freiwillig">${[1,2,3,4,5].map(z=>`<button type="button" id="penz-${z}" data-z="${z}">${z}</button>`).join('')}<button type="button" class="speed" id="penleer" aria-label="Speed ${e.v?e.v+' mph, löschen':'nicht eingetragen'}"><b>${penZif&&!penFertig(penZif)?penZif+'…':e.v||'–'}</b>mph</button>${[6,7,8,9,0].map(z=>`<button type="button" id="penz-${z}" data-z="${z}">${z}</button>`).join('')}<button type="button" class="hakerl" id="pensave" aria-label="Pitch speichern" ${sch===3?'':'disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></button></div>
-<p class="penhin">${w&&!aend?`Zuletzt gespeichert: ${wurfKurz(w)}`:'Der Speed ist freiwillig.'}</p>${aend?'':penChips(l,-1)}`}
+<p class="penhin">${w&&!aend?`Zuletzt gespeichert: ${wurfKurz(w)}`:'Der Speed ist freiwillig.'}</p>${aend?'':`<button type="button" class="penplusp" id="penpitches">Pitch fehlt? Hinzufügen</button>${penChips(l,-1)}`}`}
 /* Würfe von Catchern, Infieldern und Outfieldern. penEnt ist der Wurf, der noch nicht gespeichert ist, akt das Feld, in das die Ziffern gehen. */
 const penBasisVon=a=>WURF[a].ziele.includes(penBasis)?penBasis:WURF[a].ziele[0],feldBereit=(a,e)=>!!e.q&&(!WURF[a].seite||!!e.r);
 /* Pop Time immer drei Ziffern (205 = 2,05). Bei der Transfertime reichen zwei, wenn es sonst über 4 Sekunden wären (85 = 0,85). */
@@ -2144,7 +2155,7 @@ function penWurf(f){const s=penLaeuft(penSpieler());if(!s)return;const l=[...s.w
 /* Startet eine Session oder setzt die angefangene von heute fort. Ohne festgelegte Pitches kommt erst deren Auswahl. */
 function penStarten(p,a){if(!penDarf(p).includes(a))return;if(istPitch(a)&&!penArten[p.id]?.length){penPitches(p,a);return}
  const da=penOffen(p,a),s=da||{id:p.id+'_m'+testNeueId().slice(1),spieler:p.id,datum:iso(today),art:a,von:admin?'trainer':'spieler',ende:false,wuerfe:[]};
- penLive=s.id;penArt=a;penNr=-1;penZif='';penEnt={};penSchluss=false;penGew=5;penGewNeu=false;penTyp=penArten[p.id]?.[0]||'';penLager(o=>{o.live=s.id});if(!da)pens=[s,...pens];penNeu();scrollTo(0,0)}
+ penLive=s.id;penArt=a;penNr=-1;penZif='';penEnt={};penSchluss=false;penGew=5;penGewNeu=false;penTyp=penArten[p.id]?.includes(ptNeu)?ptNeu:penArten[p.id]?.[0]||'';ptNeu='';penLager(o=>{o.live=s.id});if(!da)pens=[s,...pens];penNeu();scrollTo(0,0)}
 /* Session abschließen. Eine leere verschwindet wieder. */
 function penSchliessen(s){penLive='';penNr=-1;penZif='';penEnt={};penSchluss=false;penLager(o=>{o.live=''});
  if(s.wuerfe.length){penArt=s.art;penWahl=s.id;penFilter='';penAendern({...s,ende:true})}else{pens=pens.filter(x=>x!==s);penLager(o=>{delete o.offen[s.id]});if(penUhr[s.id]){penUhr[s.id]++;db.doc('metrics/'+s.id).delete().catch(()=>{})}penRechnen()}
@@ -2193,10 +2204,17 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&document.
 addEventListener('hashchange',()=>{penNr=-1;penZif='';penEnt={};if(penSchluss){penSchluss=false;if(pens.find(s=>s.id===penLive)?.ende)penLive=''}penFilter=''});
 /* Welche Pitches hat der Spieler? */
 let ptFuer='';
-function penPitches(p,dann=''){ptFuer=p.id;ptDann=dann;$('pts').textContent=dann?'Speichern und starten':'Speichern';const l=penArten[p.id]||[];$('pth').textContent=admin?'Pitches von '+p.name:'Deine Pitches';$('pte').textContent='';$('ptl').innerHTML='<legend class="nurton">Pitches</legend>'+PITCHES.map(([a,t])=>`<label><input type="checkbox" value="${a}" ${l.includes(a)?'checked':''}>${t}</label>`).join('');$('ptd').showModal();$('pth').focus({preventScroll:true})}
+const ptZeile=(a,an)=>`<label><input type="checkbox" value="${a}" ${an?'checked':''}>${pName(a)}</label>`;
+/* Eigene Pitches, die schon geworfen wurden, stehen zur Auswahl, auch wenn sie gerade nicht angehakt sind */
+function penPitches(p,dann=''){ptFuer=p.id;ptDann=dann;ptNeu='';$('pts').textContent=dann?'Speichern und starten':'Speichern';const l=penArten[p.id]||[],k=artRein([...PITCHES.map(x=>x[0]),...l,...penVon(p.id).flatMap(s=>s.wuerfe.map(w=>w.a))]);$('pth').textContent=admin?'Pitches von '+p.name:'Deine Pitches';$('pte').textContent=$('pti').value='';$('ptl').innerHTML='<legend class="nurton">Pitches</legend>'+k.map(a=>ptZeile(a,l.includes(a))).join('');$('ptd').showModal();$('pth').focus({preventScroll:true})}
+function ptDazu(){const n=$('pti').value.trim().replace(/\s+/g,' '),k='e:'+n,m=t=>{$('pte').textContent=t;$('pti').focus();return false},L=[...$('ptl').querySelectorAll('input')];if(!n)return m('Schreib zuerst den Namen des Pitches.');
+ if(!istEigen(k))return m('Der Name darf nur Buchstaben, Ziffern, Leerzeichen, Punkt, Plus und Bindestrich haben.');
+ let i=L.find(x=>pName(x.value).toLowerCase()===n.toLowerCase());if(!i&&L.filter(x=>x.checked&&istEigen(x.value)).length>=EIGMAX)return m(`Mehr als ${EIGMAX} eigene Pitches gehen nicht.`);
+ if(!i){$('ptl').insertAdjacentHTML('beforeend',ptZeile(k,true));i=$('ptl').lastElementChild.querySelector('input')}i.checked=true;ptNeu=i.value;$('pte').textContent=$('pti').value='';i.closest('label').scrollIntoView({block:'nearest'});return true}
+$('ptp').addEventListener('click',()=>{if(ptDazu())$('pti').focus()});$('pti').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ptDazu()}});
 $('ptx').addEventListener('click',()=>$('ptd').close());
-$('ptf').addEventListener('submit',async e=>{e.preventDefault();const liste=[...$('ptl').querySelectorAll('input:checked')].map(x=>x.value);if(!liste.length){$('pte').textContent='Wähle mindestens einen Pitch aus.';return}
- if(await sichern($('pts'),'pte',()=>db.doc('pitches/'+ptFuer).set({liste}))){penArten[ptFuer]=artRein(liste);$('ptd').close();const p=penSpieler();if(ptDann&&p?.id===ptFuer)penStarten(p,ptDann);else penMalen()}});
+$('ptf').addEventListener('submit',async e=>{e.preventDefault();if($('pti').value.trim()&&!ptDazu())return;const liste=[...$('ptl').querySelectorAll('input:checked')].map(x=>x.value);if(liste.filter(istEigen).length>EIGMAX){$('pte').textContent=`Mehr als ${EIGMAX} eigene Pitches gehen nicht.`;return}if(!liste.length){$('pte').textContent='Wähle mindestens einen Pitch aus.';return}
+ if(await sichern($('pts'),'pte',()=>artSichern(ptFuer,liste))){penArten[ptFuer]=artRein(liste);$('ptd').close();if(liste.includes(ptNeu))penTyp=ptNeu;const p=penSpieler();if(ptDann&&p?.id===ptFuer)penStarten(p,ptDann);else penMalen()}});
 /* "Felix Übungen" gibt es von Anfang an als gespeicherten Plan. Angelegt wird er einmal aus paket.json, beim ersten Öffnen durch Admin oder Trainer.
    Ein gelöschter Plan bleibt als leerer Eintrag stehen und kommt deshalb nicht wieder. */
 let planIds=[],felixLaeuft=false;
