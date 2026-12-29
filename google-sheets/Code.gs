@@ -22,15 +22,19 @@ const ZEITRAEUME = ['Diese Woche', 'Dieser Monat', 'Letzte 30 Tage', 'Letzte 90 
 // Wie auf der Website: Darüber ist es ein Tippfehler und zählt im Vergleich nicht.
 const MAX_KG = 500, MAX_WDH = 100;
 const T_ANSICHT = 'Testing ansehen', T_VERGLEICH = 'Testing vergleichen', T_ALLE = 'Alle Testings';
-// [Feld in der Datenbank, Überschrift, Einheit, Bereich]. Bei Zeiten ist weniger besser.
+// Die festen Tests: [Feld in der Datenbank, Überschrift, Einheit, Bereich, besser]. Eigene Tests des Trainers kommen aus der Datenbank dazu.
 const TESTS = [
   ['broad', 'Broad jump', 'cm', 'Power'], ['triple', 'Triple Jump', 'cm', 'Power'],
   ['mbfront', 'Medball front', 'cm', 'Power'], ['mbback', 'Medball back', 'cm', 'Power'],
-  ['rechts', '5 - 10 - 5 Rechts', 'sec', 'Speed'], ['links', '5 - 10 - 5 Links', 'sec', 'Speed'],
+  ['rechts', '5 - 10 - 5 Rechts', 'sec', 'Speed', 'weniger'], ['links', '5 - 10 - 5 Links', 'sec', 'Speed', 'weniger'],
   ['batavg', 'Bat speed avg', 'mph', 'Hitting'], ['batmax', 'Bat speed max', 'mph', 'Hitting'],
   ['exitavg', 'Exit Velo avg', 'mph', 'Speed'], ['exitmax', 'Exit Velo max', 'mph', 'Speed']
 ];
-const T_FORMAT = { cm: 'General', sec: '0.0#', mph: '0.0#' };
+const WENIGER = ', weniger ist besser';
+const T_FORMAT = { sec: '0.0#', mph: '0.0#' };
+const tFormat = x => T_FORMAT[x[2]] || 'General';
+// Tests im Blatt "Alle Testings", wird von testDaten gefüllt
+let tListe = TESTS;
 
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('Diving Ducks')
@@ -326,20 +330,36 @@ function diagramm(blatt, bereich, titel, zeile, farben, legende) {
 
 /** Schreibt die Liste aller Ergebnisse, ein Blatt pro Testing und die beiden Auswertungen */
 function testing(plan, testings) {
+  const datei = SpreadsheetApp.getActiveSpreadsheet();
   const l = testings.filter(t => /^\d{4}-\d\d-\d\d$/.test(t.datum || '')).sort((a, b) => a.datum < b.datum ? -1 : a.datum > b.datum ? 1 : a.id < b.id ? -1 : 1);
-  if (!l.length) return;
-  const zahl = x => typeof x === 'number' && x > 0 ? x : '';
+  // Blätter gelöschter Testings entfernen, erkannt an der Kennung. Eigene Blätter bleiben immer stehen.
+  datei.getSheets().filter(b => b.getDeveloperMetadata().some(m => m.getKey() === 'testing' && !l.some(t => t.id === m.getValue())))
+    .forEach(b => datei.deleteSheet(b));
+  const zahl = x => typeof x === 'number' && x >= 0 ? x : '';
+  // Eigene Tests aller Testings, jeder einmal. Der neueste Name gilt.
+  const eigene = {};
+  const extra = t => (Array.isArray(t.tests) ? t.tests : []).filter(x => x && x.id && x.name && x.einheit)
+    .map(x => [x.id, String(x.name), String(x.einheit), 'Weitere Tests', x.besser === 'weniger' ? 'weniger' : 'mehr']);
+  l.forEach(t => extra(t).forEach(x => { eigene[x[0]] = x; }));
+  const alleTests = TESTS.concat(Object.keys(eigene).map(k => eigene[k]));
   // Alle, die dabei waren, auch wenn noch Ergebnisse fehlen
-  const reihe = t => plan.filter(p => (t.dabei || []).indexOf(p.id) >= 0 || (t.werte || {})[p.id])
-    .map(p => { const w = (t.werte || {})[p.id] || {}; return [text(p.name || p.id), text(w.position)].concat(TESTS.map(x => zahl(w[x[0]])), text(w.notiz)); });
+  const reihe = (t, tests) => plan.filter(p => (t.dabei || []).indexOf(p.id) >= 0 || (t.werte || {})[p.id])
+    .map(p => { const w = (t.werte || {})[p.id] || {}; return [text(p.name || p.id), text(w.position)].concat(tests.map(x => zahl(w[x[0]])), text(w.notiz)); });
 
   const alle = [], formate = { 1: 'dd.mm.yyyy' };
-  TESTS.forEach((x, i) => { formate[5 + i] = T_FORMAT[x[2]]; });
-  l.forEach(t => reihe(t).filter(z => z.slice(2, 12).some(x => x !== ''))
+  alleTests.forEach((x, i) => { formate[5 + i] = tFormat(x); });
+  l.forEach(t => reihe(t, alleTests).filter(z => z.slice(2, -1).some(x => x !== ''))
     .forEach(z => alle.push([datum(t.datum), text(testName(t.name, t.datum))].concat(z))));
-  schreiben(T_ALLE, ['Datum', 'Testing', 'Spieler', 'Position'].concat(TESTS.map(x => x[1] + ' (' + x[2] + ')'), 'Notizen'), alle, formate);
-
-  l.forEach(t => testBlatt(t, reihe(t)));
+  l.forEach(t => { const tests = TESTS.concat(extra(t)); testBlatt(t, reihe(t, tests), tests); });
+  if (!alle.length) {
+    // Noch keine Ergebnisse oder alles gelöscht: keine veralteten Auswertungen stehen lassen
+    if (datei.getSheetByName(T_ALLE)) [T_ALLE, T_ANSICHT, T_VERGLEICH].map(n => datei.getSheetByName(n)).filter(b => b).forEach(b => datei.deleteSheet(b));
+    return;
+  }
+  // Bei eigenen Tests steht die Richtung in der Überschrift, die Auswertungen lesen sie dort wieder heraus
+  schreiben(T_ALLE, ['Datum', 'Testing', 'Spieler', 'Position'].concat(alleTests.map((x, i) => x[1] + ' (' + x[2] + (i >= TESTS.length && x[4] === 'weniger' ? WENIGER : '') + ')'), 'Notizen'), alle, formate);
+  const blatt = datei.getSheetByName(T_ALLE), breite = alleTests.length + 5;
+  if (blatt.getMaxColumns() > breite) blatt.getRange(1, breite + 1, blatt.getMaxRows(), blatt.getMaxColumns() - breite).clearContent().setBackground(null);
   testAnsicht();
   testVergleich();
 }
@@ -349,7 +369,7 @@ function testName(name, tag) {
 }
 
 /** Ein Blatt pro Testing, aufgebaut wie die Vorlage "Testing Data". Erkannt wird es an einer Kennung, nicht am Namen. */
-function testBlatt(t, werte) {
+function testBlatt(t, werte, tests) {
   const datei = SpreadsheetApp.getActiveSpreadsheet(), name = 'Testing ' + t.datum.split('-').reverse().join('.');
   let blatt = datei.getSheets().filter(b => b.getDeveloperMetadata().some(m => m.getKey() === 'testing' && m.getValue() === t.id))[0];
   const neu = !blatt;
@@ -357,29 +377,31 @@ function testBlatt(t, werte) {
     // Fremde Blätter mit demselben Namen bleiben unberührt
     blatt = datei.insertSheet(freierName(name));
     blatt.addDeveloperMetadata('testing', t.id);
-    blatt.setColumnWidth(1, 170).setColumnWidth(2, 80).setColumnWidths(3, 10, 95).setColumnWidth(13, 320);
+    blatt.setColumnWidth(1, 170).setColumnWidth(2, 80);
   } else if (blatt.getName().replace(/ \(\d+\)$/, '') !== name) blatt.setName(freierName(name));
 
-  const start = 6, n = werte.length;
+  const start = 6, n = werte.length, k = tests.length, b = k + 3;
+  if (blatt.getMaxColumns() < b) blatt.insertColumnsAfter(blatt.getMaxColumns(), b - blatt.getMaxColumns());
+  blatt.setColumnWidths(3, k, 95).setColumnWidth(b, 320);
   if (blatt.getMaxRows() < start + n) blatt.insertRowsAfter(blatt.getMaxRows(), start + n - blatt.getMaxRows());
-  blatt.getRange(1, 1, blatt.getMaxRows(), 13).clearContent().setBackground(null).setFontColor(null).setFontWeight('normal');
+  blatt.getRange(1, 1, blatt.getMaxRows(), blatt.getMaxColumns()).clearContent().setBackground(null).setFontColor(null).setFontWeight('normal');
   blatt.getRange('A1:A3').setNumberFormat('@').setValues([['Testing Data'], [text(testName(t.name, t.datum))],
     ['Eingetragen wird auf der Website, Änderungen hier werden überschrieben. Rot: avg ist höher als max, bitte den Eintrag prüfen.']]);
   blatt.getRange('A1').setFontSize(16).setFontWeight('bold').setFontColor('#1f3864');
   blatt.getRange('A2').setFontWeight('bold').setFontColor('#1e7b34');
   blatt.getRange('A3').setFontStyle('italic').setFontColor('#6b6e73');
-  blatt.getRange(4, 3, 1, 10).setValues([TESTS.map(x => x[3])]).setFontStyle('italic').setFontColor('#6b6e73').setHorizontalAlignment('center');
-  blatt.getRange(5, 1, 1, 13).setNumberFormat('@').setValues([['Player', 'Position'].concat(TESTS.map(x => x[1] + ' (' + x[2] + ')'), 'Notes')])
+  blatt.getRange(4, 3, 1, k).setValues([tests.map(x => x[3])]).setFontStyle('italic').setFontColor('#6b6e73').setHorizontalAlignment('center');
+  blatt.getRange(5, 1, 1, b).setNumberFormat('@').setValues([['Player', 'Position'].concat(tests.map(x => x[1] + ' (' + x[2] + ')'), 'Notes')])
     .setFontWeight('bold').setBackground('#1f3864').setFontColor('#ffffff').setWrap(true).setVerticalAlignment('middle');
-  blatt.getRange(5, 2, 1, 11).setHorizontalAlignment('center');
+  blatt.getRange(5, 2, 1, k + 1).setHorizontalAlignment('center');
   blatt.setFrozenRows(5);
   blatt.setFrozenColumns(2);
   if (!n) return;
   blatt.getRange(start, 1, n, 2).setNumberFormat('@');
-  TESTS.forEach((x, i) => blatt.getRange(start, 3 + i, n, 1).setNumberFormat(T_FORMAT[x[2]]));
-  blatt.getRange(start, 13, n, 1).setNumberFormat('@').setWrap(true);
-  blatt.getRange(start, 1, n, 13).setValues(werte).setBackground('#fffae5').setFontColor('#1a1b1d');
-  blatt.getRange(start, 2, n, 11).setHorizontalAlignment('center');
+  tests.forEach((x, i) => blatt.getRange(start, 3 + i, n, 1).setNumberFormat(tFormat(x)));
+  blatt.getRange(start, b, n, 1).setNumberFormat('@').setWrap(true).setHorizontalAlignment('left');
+  blatt.getRange(start, 1, n, b).setValues(werte).setBackground('#fffae5').setFontColor('#1a1b1d');
+  blatt.getRange(start, 2, n, k + 1).setHorizontalAlignment('center');
   werte.forEach((z, i) => [8, 10].forEach(s => {
     if (z[s] !== '' && z[s + 1] !== '' && z[s] > z[s + 1]) blatt.getRange(start + i, s + 1).setBackground('#f8c7cb').setFontColor('#be1622');
   }));
@@ -394,12 +416,19 @@ function freierName(name) {
 
 /** Alle Ergebnisse aus dem Blatt "Alle Testings", ältestes Testing zuerst */
 function testDaten() {
-  return lesen(T_ALLE, 15).map(z => ({ datum: z[0], tag: tagText(z[0]), testing: String(z[1]), wer: String(z[2]), werte: z.slice(4, 14) }));
+  const blatt = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(T_ALLE);
+  if (!blatt || blatt.getLastRow() < 2) return [];
+  const kopf = blatt.getRange(1, 1, 1, blatt.getLastColumn()).getValues()[0].map(String), n = kopf.indexOf('Notizen') - 4;
+  tListe = TESTS.concat(kopf.slice(4 + TESTS.length, 4 + n).map(t => {
+    const w = t.slice(-WENIGER.length - 1) === WENIGER + ')', x = (w ? t.slice(0, -WENIGER.length - 1) + ')' : t).match(/^(.*) \(([^()]*)\)$/) || [t, t, ''];
+    return ['', x[1], x[2], 'Weitere Tests', w ? 'weniger' : 'mehr'];
+  }));
+  return lesen(T_ALLE, 4 + n).map(z => ({ datum: z[0], tag: tagText(z[0]), testing: String(z[1]), wer: String(z[2]), werte: z.slice(4, 4 + n) }));
 }
 
-const besser = (i, a, b) => TESTS[i][2] === 'sec' ? a < b : a > b;
+const besser = (i, a, b) => tListe[i][4] === 'weniger' ? a < b : a > b;
 const runde = x => Math.round(x * 100) / 100;
-const testTitel = i => TESTS[i][1] + ' (' + TESTS[i][2] + ')';
+const testTitel = i => tListe[i][1] + ' (' + tListe[i][2] + ')';
 
 /** Rangliste eines Tests: [{wer, wert, rang}], der beste zuerst. Gleiche Werte teilen sich den Rang. */
 function rangliste(daten, testing, i) {
@@ -448,24 +477,24 @@ function testAnsicht() {
   if (!spieler.length) return;
   const blatt = testAuswahlBlatt(T_ANSICHT, 'Testing ansehen', ['Spieler', 'Test im Diagramm'], [190, 170, 110, 110, 110, 120, 120, 110, 110, 30, 100, 220, 110], 2);
   const wer = feldSetzen(blatt, 'B3', spieler, spieler[0]);
-  const da = TESTS.map((x, i) => i).filter(i => daten.some(x => x.wer === wer && typeof x.werte[i] === 'number'));
+  const da = tListe.map((x, i) => i).filter(i => daten.some(x => x.wer === wer && typeof x.werte[i] === 'number'));
   const was = feldSetzen(blatt, 'B4', da.map(testTitel), testTitel(da[0])), k = da.filter(i => testTitel(i) === was)[0];
   const eigene = i => daten.filter(x => x.wer === wer && typeof x.werte[i] === 'number');
 
-  const verlauf = eigene(k), start = 7, unten = 20;
-  const hoehe = Math.max(start + TESTS.length, unten + 18, start + verlauf.length) + 1;
+  const verlauf = eigene(k), start = 7, unten = start + tListe.length + 3;
+  const hoehe = Math.max(start + tListe.length, unten + 18, start + verlauf.length) + 1;
   if (blatt.getMaxRows() < hoehe) blatt.insertRowsAfter(blatt.getMaxRows(), hoehe - blatt.getMaxRows());
   if (blatt.getMaxColumns() < 13) blatt.insertColumnsAfter(blatt.getMaxColumns(), 13 - blatt.getMaxColumns());
   blatt.getRange(5, 1, blatt.getMaxRows() - 4, 13).clearContent().setBackground(null).setFontColor(null).setFontWeight('normal');
 
   testKopf(blatt, start - 1, 1, ['Test', 'Bereich', 'Erstes Testing', 'Voriges Testing', 'Letztes Testing', 'Veränderung zum vorigen', 'Veränderung seit dem ersten', 'Rang im Team', 'Schnitt im Team']);
-  TESTS.forEach((x, i) => {
+  tListe.forEach((x, i) => {
     const l = eigene(i), z = start + i, n = l.length;
     blatt.getRange(z, 1, 1, 2).setNumberFormat('@').setValues([[testTitel(i), x[3]]]);
     if (!n) return;
     const letzter = l[n - 1], voriger = n > 1 ? l[n - 2].werte[i] : '', erster = l[0].werte[i], wert = letzter.werte[i];
     const rang = rangliste(daten, letzter.testing, i), dv = n > 1 ? runde(wert - voriger) : '', de = n > 1 ? runde(wert - erster) : '';
-    blatt.getRange(z, 3, 1, 3).setNumberFormat(T_FORMAT[x[2]]);
+    blatt.getRange(z, 3, 1, 3).setNumberFormat(tFormat(x));
     blatt.getRange(z, 6, 1, 2).setNumberFormat('+0.0#;-0.0#;0');
     blatt.getRange(z, 8).setNumberFormat('@');
     blatt.getRange(z, 9).setNumberFormat('0.0#');
@@ -474,13 +503,13 @@ function testAnsicht() {
     unterschied(blatt, z, 6, i, dv);
     unterschied(blatt, z, 7, i, de);
   });
-  blatt.getRange(start + TESTS.length, 1).setNumberFormat('@').setFontColor('#6b6e73')
-    .setValue('Grün heißt verbessert. Bei den Zeiten (sec) ist weniger besser. Veränderungen erscheinen ab dem zweiten Testing.');
+  blatt.getRange(start + tListe.length, 1).setNumberFormat('@').setFontColor('#6b6e73')
+    .setValue('Grün heißt verbessert. Bei Zeiten ist weniger besser. Veränderungen erscheinen ab dem zweiten Testing.');
 
   testKopf(blatt, start - 1, 11, ['Datum', 'Testing', was]);
   blatt.getRange(start, 11, verlauf.length, 1).setNumberFormat('dd.mm.yyyy');
   blatt.getRange(start, 12, verlauf.length, 1).setNumberFormat('@');
-  blatt.getRange(start, 13, verlauf.length, 1).setNumberFormat(T_FORMAT[TESTS[k][2]]);
+  blatt.getRange(start, 13, verlauf.length, 1).setNumberFormat(tFormat(tListe[k]));
   blatt.getRange(start, 11, verlauf.length, 3).setValues(verlauf.map(x => [x.datum, text(x.testing), x.werte[k]]));
   testDiagramm(blatt, blatt.getRange(start - 1, 12, verlauf.length + 1, 2), wer + ', ' + was, unten);
 }
@@ -491,7 +520,7 @@ function testVergleich() {
   if (!testings.length) return;
   const blatt = testAuswahlBlatt(T_VERGLEICH, 'Testing vergleichen', ['Spieler (bis zu vier)', 'Testing', 'Test für die Rangliste'], [190, 170, 130, 130, 130, 120, 110, 170, 30, 60, 170, 110, 130], 3);
   const t = feldSetzen(blatt, 'B4', testings, testings[0]);
-  const was = feldSetzen(blatt, 'B5', TESTS.map((x, i) => testTitel(i)), testTitel(0)), k = TESTS.map((x, i) => testTitel(i)).indexOf(was);
+  const was = feldSetzen(blatt, 'B5', tListe.map((x, i) => testTitel(i)), testTitel(0)), k = tListe.map((x, i) => testTitel(i)).indexOf(was);
 
   // Auswahl übernehmen. Leere Felder bleiben leer, doppelte Namen zählen einmal.
   const spieler = einmalig(daten.map(x => x.wer));
@@ -501,33 +530,33 @@ function testVergleich() {
     const feld = blatt.getRange(3, 2 + i).setNumberFormat('@').setBackground('#fde8e9').setFontWeight('bold').setDataValidation(auswahl(spieler));
     if (n) feld.setValue(text(n)); else feld.clearContent();
   });
-  const wer = wahl.filter(n => n), rang = rangliste(daten, t, k), start = 8, unten = 21;
+  const wer = wahl.filter(n => n), rang = rangliste(daten, t, k), start = 8, unten = start + tListe.length + 3;
 
-  const hoehe = Math.max(start + TESTS.length, unten + 18, start + rang.length) + 1;
+  const hoehe = Math.max(start + tListe.length, unten + 18, start + rang.length) + 1;
   if (blatt.getMaxRows() < hoehe) blatt.insertRowsAfter(blatt.getMaxRows(), hoehe - blatt.getMaxRows());
   if (blatt.getMaxColumns() < 13) blatt.insertColumnsAfter(blatt.getMaxColumns(), 13 - blatt.getMaxColumns());
   blatt.getRange(6, 1, blatt.getMaxRows() - 5, 13).clearContent().setBackground(null).setFontColor(null).setFontWeight('normal');
 
   testKopf(blatt, start - 1, 1, ['Test'].concat(wer));
   testKopf(blatt, start - 1, 6, ['Schnitt im Team', 'Bestwert', 'Bester Spieler']);
-  TESTS.forEach((x, i) => {
+  tListe.forEach((x, i) => {
     const l = rangliste(daten, t, i), z = start + i, werte = wer.map(n => (l.filter(y => y.wer === n)[0] || { wert: '' }).wert);
     blatt.getRange(z, 1).setNumberFormat('@').setValue(testTitel(i));
-    blatt.getRange(z, 2, 1, wer.length).setNumberFormat(T_FORMAT[x[2]]).setValues([werte]);
+    blatt.getRange(z, 2, 1, wer.length).setNumberFormat(tFormat(x)).setValues([werte]);
     const da = werte.filter(y => y !== '');
     if (da.length > 1) werte.forEach((y, j) => { if (y !== '' && !da.some(q => besser(i, q, y))) blatt.getRange(z, 2 + j).setFontWeight('bold').setFontColor('#1e7b34'); });
     if (!l.length) return;
     blatt.getRange(z, 6, 1, 2).setNumberFormat('0.0#').setValues([[runde(l.reduce((a, y) => a + y.wert, 0) / l.length), l[0].wert]]);
     blatt.getRange(z, 8).setNumberFormat('@').setValue(text(l.filter(y => y.rang === 1).map(y => y.wer).join(', ')));
   });
-  blatt.getRange(start + TESTS.length, 1).setNumberFormat('@').setFontColor('#6b6e73').setValue('Grün ist der beste Wert der gewählten Spieler. Bei den Zeiten (sec) ist weniger besser.');
+  blatt.getRange(start + tListe.length, 1).setNumberFormat('@').setFontColor('#6b6e73').setValue('Grün ist der beste Wert der gewählten Spieler. Bei Zeiten ist weniger besser.');
 
   testKopf(blatt, start - 1, 10, ['Rang', 'Spieler', was, 'Veränderung zum vorigen']);
   if (rang.length) {
     const df = rang.map(x => { const v = vorherWert(daten, x.wer, t, k); return v === '' ? '' : runde(x.wert - v); });
     blatt.getRange(start, 10, rang.length, 1).setNumberFormat('0');
     blatt.getRange(start, 11, rang.length, 1).setNumberFormat('@');
-    blatt.getRange(start, 12, rang.length, 1).setNumberFormat(T_FORMAT[TESTS[k][2]]);
+    blatt.getRange(start, 12, rang.length, 1).setNumberFormat(tFormat(tListe[k]));
     blatt.getRange(start, 13, rang.length, 1).setNumberFormat('+0.0#;-0.0#;0');
     blatt.getRange(start, 10, rang.length, 4).setValues(rang.map((x, i) => [x.rang, text(x.wer), x.wert, df[i]]));
     df.forEach((x, i) => unterschied(blatt, start + i, 13, k, x));
@@ -685,6 +714,7 @@ function schreiben(name, titel, werte, formate) {
   const datei = SpreadsheetApp.getActiveSpreadsheet();
   const blatt = datei.getSheetByName(name) || datei.insertSheet(name);
   const n = titel.length;
+  if (blatt.getMaxColumns() < n) blatt.insertColumnsAfter(blatt.getMaxColumns(), n - blatt.getMaxColumns());
   if (blatt.getMaxRows() < werte.length + 1) blatt.insertRowsAfter(blatt.getMaxRows(), werte.length + 1 - blatt.getMaxRows());
   blatt.getRange(1, 1, blatt.getMaxRows(), n).clearContent();
   blatt.getRange(1, 1, 1, n).setValues([titel]).setFontWeight('bold').setBackground('#be1622').setFontColor('#ffffff');
