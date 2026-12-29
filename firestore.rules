@@ -138,7 +138,7 @@ service cloud.firestore {
           && d.spieler is string && d.spieler.matches('[a-z][a-z0-9-]{1,29}')
           && id.matches(d.spieler + '_m[a-z0-9]{6,30}')
           && d.datum is string && d.datum.matches('20[0-9]{2}-[0-9]{2}-[0-9]{2}')
-          && d.art in ['pen', 'flat', 'pull']
+          && d.art in ['pen', 'flat', 'catch', 'inf', 'of', 'pull']
           && d.von in ['spieler', 'trainer'] && d.ende is bool
           && d.wuerfe is list && d.wuerfe.size() <= 200;
       }
