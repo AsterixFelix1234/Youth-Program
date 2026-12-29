@@ -157,12 +157,16 @@ service cloud.firestore {
         && request.resource.data.liste.hasOnly(['ff', 'si', 'ct', 'ch', 'cu', 'sl', 'sp', 'kn']);
       allow delete: if false;
     }
-    // Schalter: Freischalten für die Spieler kann nur der Admin
+    // Schalter: Lesen nur Admin und Trainer, ändern nur der Admin
     match /schalter/{id} {
       allow read: if leitung();
+      // ziele: Freischalten für die Spieler. tabelle: Link zur Google-Tabelle
       allow create, update: if request.auth != null && mail() == 'admin.00@youth-program.example'
-        && id == 'ziele' && request.resource.data.keys().hasOnly(['spieler'])
-        && request.resource.data.spieler is bool;
+        && ((id == 'ziele' && request.resource.data.keys().hasOnly(['spieler'])
+            && request.resource.data.spieler is bool)
+          || (id == 'tabelle' && request.resource.data.keys().hasOnly(['url'])
+            && request.resource.data.url is string && request.resource.data.url.size() <= 300
+            && request.resource.data.url.matches('https://docs[.]google[.]com/spreadsheets/.*')));
       allow delete: if false;
     }
   }
