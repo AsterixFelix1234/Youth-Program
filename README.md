@@ -8,6 +8,7 @@
 - Testing: Admin und Trainer starten einen Testing-Tag, wählen die Anwesenden und tragen die Ergebnisse ein. Zu den zehn festen Tests können sie eigene ergänzen. Alle Spieler sehen alle Ergebnisse, ändern können sie nichts. Ein Dokument pro Testing in `testing`.
 - Aufbau: Es ist immer nur ein Bereich sichtbar, gewählt über das Menü (Handy: Knopf links oben, Computer: Leiste oben). Spieler: Heute, Kalender, Scoreboard, Testing. Admin und Trainer: Start, Spieler, Kalender, Testing, Mehr. Zuständig ist `bereichMalen` in `index.html`.
 - `sw.js`: speichert Bibliotheken, Schriften und Bilder auf dem Gerät, damit die App schneller startet. Änderungen an der Seite selbst kommen sofort an.
+- Anleitung zum Speichern als App: erscheint am Handy gleich nach der Anmeldung, bis sie abgehakt ist. Der Haken gilt pro Gerät (`youth-app-anleitung` im Browserspeicher).
 - `config.js`: Verbindung zu Firebase
 - `firestore.rules`: Schutzregeln, in der Firebase-Konsole unter Firestore, Rules einfügen
 - `fonts/`: Schrift Barlow, frei nutzbar (SIL Open Font License)
