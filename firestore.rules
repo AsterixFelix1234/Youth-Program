@@ -76,6 +76,18 @@ service cloud.firestore {
         && request.resource.data.verlegt is map && request.resource.data.verlegt.size() <= 1000;
       allow delete: if false;
     }
+    // Testing: Alle Spieler sehen die Ergebnisse von allen, eintragen nur Admin und Trainer
+    match /testing/{id} {
+      allow read: if leitung() || spieler();
+      allow create, update: if leitung() && id.matches('t[a-z0-9]{6,30}')
+        && request.resource.data.keys().hasOnly(['datum', 'name', 'dabei', 'werte'])
+        && request.resource.data.get('dabei', []) is list && request.resource.data.get('dabei', []).size() <= 200
+        && request.resource.data.keys().hasAll(['datum', 'name', 'werte'])
+        && request.resource.data.datum is string && request.resource.data.datum.matches('20[0-9]{2}-[0-9]{2}-[0-9]{2}')
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 60
+        && request.resource.data.werte is map && request.resource.data.werte.size() <= 200;
+      allow delete: if false;
+    }
     // Gewichte im Gym: Lesen nur der Spieler selbst, Admin und Trainer
     match /training/{id} {
       allow read: if leitung() || selbst(resource.data.spieler);
