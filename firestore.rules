@@ -26,7 +26,7 @@ service cloud.firestore {
         && request.resource.data.reihe is number
         && request.resource.data.uebungen is list && request.resource.data.uebungen.size() <= 300
         && request.resource.data.get('rollen', []) is list
-        && request.resource.data.get('rollen', []).hasOnly(['position', 'pitcher', 'infield', 'outfield', 'catcher'])
+        && request.resource.data.get('rollen', []).hasOnly(['position', 'pitcher', 'infield', 'outfield', 'catcher', 'utility'])
         && request.resource.data.get('rollen', []).size() <= 3;
       allow delete: if false;
     }

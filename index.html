@@ -118,7 +118,7 @@ a.p:hover .bar i{background:#fff}
 .list li.gr{background:none;padding:16px 2px 4px}.list li.gr:first-child{padding-top:6px}.gr h3{font:700 26px/1.1 "Barlow Condensed",Barlow,Arial,sans-serif}.gr p{color:var(--soft);margin:4px 0 0}.list li.gr{display:block}.gr h3{margin:0}.list small:empty{display:none}
 #filter{position:relative;max-width:700px;margin:18px 0 0;flex-wrap:wrap}#filter button{flex:1 1 100px;padding:6px 8px;line-height:1.2}
 .schnell{display:flex;flex-wrap:wrap;gap:8px;width:100%;margin-bottom:6px}.schnell button{min-height:44px;padding:6px 12px;border:2px solid var(--line);border-radius:6px;background:none;color:inherit;font-weight:600}
-#rt{width:100%;border-collapse:collapse;margin-bottom:12px}#rt th{text-align:left;font-weight:600}#rt thead th+th,#rt td{text-align:center;width:54px}#rd .hinweis{color:var(--soft)}#rt th[scope=row]{overflow-wrap:anywhere}#rt tr{border-bottom:1px solid var(--line)}#rt thead th{padding:6px 0;vertical-align:bottom;line-height:1.2}#rt td label{display:flex;align-items:center;justify-content:center;min-height:44px}#rt input{width:22px;height:22px;accent-color:#be1622}
+#rt{width:100%;border-collapse:collapse;margin-bottom:12px}#rt th{text-align:left;font-weight:600}#rt thead th+th,#rt td{text-align:center;width:44px}#rd .hinweis{color:var(--soft)}#rt th[scope=row]{overflow-wrap:anywhere}#rt tr{border-bottom:1px solid var(--line)}#rt thead th{padding:6px 0;vertical-align:bottom;line-height:1.2}#rt td label{display:flex;align-items:center;justify-content:center;min-height:44px}#rt input{width:22px;height:22px;accent-color:#be1622}
 
 .oben{display:flex;flex-wrap:wrap;gap:10px}
 .list li.ein{padding:18px 16px;margin-top:10px;background:var(--k5);color:#fff;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}.list li.ein:first-child{margin-top:0}
@@ -303,7 +303,7 @@ dialog fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:
 <p class="hinweis">Für eine ganz andere Übung bitte die alte entfernen und eine neue hinzufügen. So bleiben die Gewichte bei der richtigen Übung.</p>
 <div id="bl"></div>
 <div class="fuss"><p id="be" role="alert"></p><div class="reihe"><button class="btn ja" id="bs">Speichern</button><button class="btn" type="button" id="bx">Abbrechen</button></div></div></form></dialog>
-<dialog id="rd" aria-labelledby="rh"><form id="rf"><h2 id="rh">Positionen zuordnen</h2><p class="hinweis">Bis zu drei pro Spieler. P: Pitcher, IF: Infield, OF: Outfield, C: Catcher</p><table id="rt"><thead><tr><th scope="col">Spieler</th><th scope="col">P</th><th scope="col">IF</th><th scope="col">OF</th><th scope="col">C</th></tr></thead><tbody></tbody></table>
+<dialog id="rd" aria-labelledby="rh"><form id="rf"><h2 id="rh">Positionen zuordnen</h2><p class="hinweis">Bis zu drei pro Spieler. P: Pitcher, IF: Infield, OF: Outfield, C: Catcher, UTL: Utility</p><table id="rt"><thead><tr><th scope="col">Spieler</th><th scope="col">P</th><th scope="col">IF</th><th scope="col">OF</th><th scope="col">C</th><th scope="col">UTL</th></tr></thead><tbody></tbody></table>
 <p id="re" role="alert"></p><div class="reihe"><button class="btn ja" id="rs">Speichern</button><button class="btn" type="button" id="rx">Abbrechen</button></div></form></dialog>
 <dialog id="tsb" aria-labelledby="tsbh"><form id="tsbf" autocomplete="off"><h2 id="tsbh" tabindex="-1"></h2><p class="hinweis">Trag nur den besten Versuch ein. Was nicht getestet wurde, bleibt leer.</p>
 <label for="tspos">Position</label><input id="tspos" maxlength="20" placeholder="P/OF"><div class="tsf" id="tsf"></div>
@@ -337,7 +337,7 @@ dialog fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:
    einheit: Name des Gym-Plans, zum Beispiel "Upper Body 1". Gibt es mehrere, wählt der Spieler für jeden Tag einen aus.
    Feste Wochentage gibt es nicht, ein altes Feld tage wird nicht mehr beachtet. ab / bis: erster / letzter Tag. Beendete Übungen bleiben gespeichert, damit alte Einträge ihren Namen behalten. */
 /* Bis zu drei Positionen pro Spieler. Der frühere Eintrag 'position' war keine genaue Position, wer ihn hat, gilt als noch nicht zugeordnet. */
-const ROLLEN=[['pitcher','Pitcher','P'],['infield','Infield','IF'],['outfield','Outfield','OF'],['catcher','Catcher','C']],MAXROLLEN=3,rollenKurz=p=>ROLLEN.filter(x=>p?.rollen.includes(x[0])).map(x=>x[2]).join('/');let filter='';
+const ROLLEN=[['pitcher','Pitcher','P'],['infield','Infield','IF'],['outfield','Outfield','OF'],['catcher','Catcher','C'],['utility','Utility','UTL']],MAXROLLEN=3,rollenKurz=p=>ROLLEN.filter(x=>p?.rollen.includes(x[0])).map(x=>x[2]).join('/');let filter='';
 const FELDER=[['stretching','Stretching'],['gym','Gym'],['baseball','Baseballtraining']];
 let ARCHIV=[]; /* Kennungen mit reihe 9998: nicht mehr als Spieler angezeigt, alle Einträge bleiben in der Datenbank */
 let VORLAGEN=[]; /* Trainingspläne zum Verteilen, plan/vorlage-… , sieht nur der Admin */
