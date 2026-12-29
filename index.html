@@ -116,9 +116,9 @@ a.p:hover .bar i{background:#fff}
 .feld span{grid-column:1/-1}.feld .bar{background:#ffffff38;margin-top:8px}.feld .bar i{background:#fff}
 #lt{outline:0}#vor{margin-top:8px;color:var(--soft)}
 .list li.gr{background:none;padding:16px 2px 4px}.list li.gr:first-child{padding-top:6px}.gr h3{font:700 26px/1.1 "Barlow Condensed",Barlow,Arial,sans-serif}.gr p{color:var(--soft);margin:4px 0 0}.list li.gr{display:block}.gr h3{margin:0}.list small:empty{display:none}
-#filter{position:relative;max-width:560px;margin:18px 0 0}#filter button{padding:6px 8px;line-height:1.2}
+#filter{position:relative;max-width:700px;margin:18px 0 0;flex-wrap:wrap}#filter button{flex:1 1 100px;padding:6px 8px;line-height:1.2}
 .schnell{display:flex;flex-wrap:wrap;gap:8px;width:100%;margin-bottom:6px}.schnell button{min-height:44px;padding:6px 12px;border:2px solid var(--line);border-radius:6px;background:none;color:inherit;font-weight:600}
-#rt{width:100%;border-collapse:collapse;margin-bottom:12px}#rt th{text-align:left;font-weight:600}#rt thead th+th,#rt td{text-align:center;width:88px}#rt tr{border-bottom:1px solid var(--line)}#rt thead th{padding:6px 0;vertical-align:bottom;line-height:1.2}#rt td label{display:flex;align-items:center;justify-content:center;min-height:44px}#rt input{width:22px;height:22px;accent-color:#be1622}
+#rt{width:100%;border-collapse:collapse;margin-bottom:12px}#rt th{text-align:left;font-weight:600}#rt thead th+th,#rt td{text-align:center;width:54px}#rd .hinweis{color:var(--soft)}#rt th[scope=row]{overflow-wrap:anywhere}#rt tr{border-bottom:1px solid var(--line)}#rt thead th{padding:6px 0;vertical-align:bottom;line-height:1.2}#rt td label{display:flex;align-items:center;justify-content:center;min-height:44px}#rt input{width:22px;height:22px;accent-color:#be1622}
 
 .oben{display:flex;flex-wrap:wrap;gap:10px}
 .list li.ein{padding:18px 16px;margin-top:10px;background:var(--k5);color:#fff;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}.list li.ein:first-child{margin-top:0}
@@ -239,6 +239,7 @@ dialog fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) #tsdab .voll span{color:#7fdc98}}:root[data-theme=dark] #tsdab .voll span{color:#7fdc98}
 .oben:has(#tszu:not([hidden])){margin-bottom:18px}#tsbf .hinweis,#tsaf .hinweis{color:var(--soft);font-size:16px}
 .tsf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px;align-items:end}.tsf label{display:block;line-height:1.25;margin-bottom:5px}.tsf input[aria-invalid=true]{border-color:var(--red)}
+.tsneu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;align-items:end;margin-bottom:12px}.tsneu>:first-child,.tsneu>.btn,.tsneu>p{grid-column:1/-1}.tsneu label{display:block;margin-bottom:5px}.tsneu .btn{justify-self:start}
 #tsm{display:grid;gap:8px;margin:4px 0 8px}#tsm label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;overflow-wrap:anywhere}#tsm select{margin:0}
 </style></head><body>
 <header><div class="in"><a href="#start"><img src="logo.png" width="72" alt="Logo der Diving Ducks"><span><b>Diving Ducks</b><small>Übungsplan<span class="ort"> · Wiener Neustadt</span></small></span></a><button class="btn" id="raus" hidden>Abmelden</button></div></header>
@@ -280,7 +281,7 @@ dialog fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:
 <label for="uo">Abschnitt (freiwillig)</label><input id="uo" maxlength="140" list="ugl" placeholder="Unterkörper: Supersatz, 1 Durchgang"><datalist id="ugl"></datalist>
 <label for="up">Gym-Plan (freiwillig)</label><input id="up" maxlength="60" list="upl" placeholder="Upper Body 1"><datalist id="upl"></datalist>
 <label for="ua">Feld</label><select id="ua"><option value="stretching">Stretching</option><option value="gym">Gym</option><option value="baseball">Baseballtraining</option></select>
-<fieldset id="uw"><legend>Für wen?</legend><div class="schnell" id="wahl"><button type="button" data-r="">Alle</button><button type="button" data-r="position">Position Player</button><button type="button" data-r="pitcher">Pitcher</button></div></fieldset>
+<fieldset id="uw"><legend>Für wen?</legend><div class="schnell" id="wahl"><button type="button" data-r="">Alle</button><button type="button" data-r="pitcher">Pitcher</button><button type="button" data-r="infield">Infield</button><button type="button" data-r="outfield">Outfield</button><button type="button" data-r="catcher">Catcher</button></div></fieldset>
 <p id="ue" role="alert"></p><div class="reihe"><button class="btn ja" id="us">Speichern</button><button class="btn" type="button" id="ux">Abbrechen</button><button class="btn" type="button" id="ul">Übung entfernen</button></div></form></dialog>
 <dialog id="sd" aria-labelledby="st"><form id="sf"><h2 id="st">Spieler hinzufügen</h2><label for="sn">Vornamen, einer pro Zeile</label><textarea id="sn" rows="6" maxlength="1500" autocomplete="off" spellcheck="false" required></textarea>
 <label for="sq">Übungen übernehmen</label><select id="sq"></select>
@@ -302,7 +303,7 @@ dialog fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:
 <p class="hinweis">Für eine ganz andere Übung bitte die alte entfernen und eine neue hinzufügen. So bleiben die Gewichte bei der richtigen Übung.</p>
 <div id="bl"></div>
 <div class="fuss"><p id="be" role="alert"></p><div class="reihe"><button class="btn ja" id="bs">Speichern</button><button class="btn" type="button" id="bx">Abbrechen</button></div></div></form></dialog>
-<dialog id="rd" aria-labelledby="rh"><form id="rf"><h2 id="rh">Positionen zuordnen</h2><table id="rt"><thead><tr><th scope="col">Spieler</th><th scope="col">Position Player</th><th scope="col">Pitcher</th></tr></thead><tbody></tbody></table>
+<dialog id="rd" aria-labelledby="rh"><form id="rf"><h2 id="rh">Positionen zuordnen</h2><p class="hinweis">Bis zu drei pro Spieler. P: Pitcher, IF: Infield, OF: Outfield, C: Catcher</p><table id="rt"><thead><tr><th scope="col">Spieler</th><th scope="col">P</th><th scope="col">IF</th><th scope="col">OF</th><th scope="col">C</th></tr></thead><tbody></tbody></table>
 <p id="re" role="alert"></p><div class="reihe"><button class="btn ja" id="rs">Speichern</button><button class="btn" type="button" id="rx">Abbrechen</button></div></form></dialog>
 <dialog id="tsb" aria-labelledby="tsbh"><form id="tsbf" autocomplete="off"><h2 id="tsbh" tabindex="-1"></h2><p class="hinweis">Trag nur den besten Versuch ein. Was nicht getestet wurde, bleibt leer.</p>
 <label for="tspos">Position</label><input id="tspos" maxlength="20" placeholder="P/OF"><div class="tsf" id="tsf"></div>
@@ -311,9 +312,11 @@ dialog fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:
 <dialog id="tsa" aria-labelledby="tsah"><form id="tsaf" autocomplete="off"><h2 id="tsah"></h2><label for="tsdat">Datum</label><input type="date" id="tsdat" required>
 <label for="tsnam">Bezeichnung</label><input id="tsnam" maxlength="60" placeholder="Nach der Season" required>
 <fieldset id="tswer"><legend>Wer ist dabei?</legend><div class="schnell"><button type="button" id="tsalle">Alle</button><button type="button" id="tskeine">Keine</button></div></fieldset>
+<fieldset id="tsext"><legend>Weitere Tests</legend></fieldset><p class="hinweis" id="tsexth"></p>
+<div class="tsneu"><div><label for="tsxn">Eigener Test (freiwillig)</label><input id="tsxn" maxlength="40" placeholder="Sprint 30 m"></div><div><label for="tsxe">Einheit</label><input id="tsxe" maxlength="10" list="tsxl" placeholder="sec"><datalist id="tsxl"><option value="cm"><option value="m"><option value="sec"><option value="mph"><option value="kg"><option value="Wdh."></datalist></div><div><label for="tsxb">Besser ist</label><select id="tsxb"><option value="mehr">mehr</option><option value="weniger">weniger</option></select></div><p id="tsxf" role="alert"></p><button type="button" class="btn" id="tsxp">Test hinzufügen</button></div>
 <label for="tstab">Ergebnisse aus einer Tabelle einfügen (freiwillig)</label><textarea id="tstab" rows="3" spellcheck="false" aria-describedby="tstabh"></textarea>
 <p class="hinweis" id="tstabh">In der Google-Tabelle die Zeilen von Player bis Notes markieren, kopieren und hier einfügen.</p><div id="tsm"></div>
-<p id="tsae" role="alert"></p><div class="reihe"><button class="btn ja" id="tsas">Speichern</button><button class="btn" type="button" id="tsax">Abbrechen</button></div></form></dialog>
+<p id="tsae" role="alert"></p><div class="reihe"><button class="btn ja" id="tsas">Speichern</button><button class="btn" type="button" id="tsax">Abbrechen</button><button class="btn" type="button" id="tsaw">Testing löschen</button></div></form></dialog>
 <dialog id="pd" aria-labelledby="pt"><form id="pf"><h2 id="pt">Passwort ändern</h2><input id="pu" name="username" autocomplete="username" hidden>
 <label for="pa">Aktuelles Passwort</label><input id="pa" type="password" autocomplete="current-password" required>
 <label for="pn">Neues Passwort, mindestens 8 Zeichen</label><input id="pn" type="password" autocomplete="new-password" minlength="8" maxlength="100" required>
@@ -333,8 +336,8 @@ dialog fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:
 /* Eine Übung: {id, art: 'stretching'|'gym'|'baseball', name, menge, info, ab?, bis?, gruppe?, einheit?}
    einheit: Name des Gym-Plans, zum Beispiel "Upper Body 1". Gibt es mehrere, wählt der Spieler für jeden Tag einen aus.
    Feste Wochentage gibt es nicht, ein altes Feld tage wird nicht mehr beachtet. ab / bis: erster / letzter Tag. Beendete Übungen bleiben gespeichert, damit alte Einträge ihren Namen behalten. */
-/* Ein Spieler kann beides sein. Ohne Zuordnung zählt er zu beiden Gruppen. */
-const ROLLEN=[['position','Position Player'],['pitcher','Pitcher']];let filter='';
+/* Bis zu drei Positionen pro Spieler. Der frühere Eintrag 'position' war keine genaue Position, wer ihn hat, gilt als noch nicht zugeordnet. */
+const ROLLEN=[['pitcher','Pitcher','P'],['infield','Infield','IF'],['outfield','Outfield','OF'],['catcher','Catcher','C']],MAXROLLEN=3,rollenKurz=p=>ROLLEN.filter(x=>p?.rollen.includes(x[0])).map(x=>x[2]).join('/');let filter='';
 const FELDER=[['stretching','Stretching'],['gym','Gym'],['baseball','Baseballtraining']];
 let ARCHIV=[]; /* Kennungen mit reihe 9998: nicht mehr als Spieler angezeigt, alle Einträge bleiben in der Datenbank */
 let VORLAGEN=[]; /* Trainingspläne zum Verteilen, plan/vorlage-… , sieht nur der Admin */
@@ -805,7 +808,7 @@ async function push(k,spieler,datum){
 function lokal(){mode='lokal';rows={};try{const o=JSON.parse(localStorage.getItem(KEY))||{};for(const k in o)rows[k]=clean(o[k])}catch{}paint()}
 let stopp=null;
 const text=(x,n)=>typeof x==='string'?x.slice(0,n):'';
-const pruef=(id,v)=>({id,name:text(v.name,40)||id,reihe:+v.reihe||999,rollen:Array.isArray(v.rollen)?ROLLEN.map(x=>x[0]).filter(x=>v.rollen.includes(x)):ROLLEN.map(x=>x[0]),uebungen:(Array.isArray(v.uebungen)?v.uebungen:[]).filter(u=>u&&/^[\w-]{1,60}$/.test(u.id)&&FELDER.some(x=>x[0]===u.art)).map(u=>{
+const pruef=(id,v)=>({id,name:text(v.name,40)||id,reihe:+v.reihe||999,rollen:Array.isArray(v.rollen)&&!v.rollen.includes('position')?ROLLEN.map(x=>x[0]).filter(x=>v.rollen.includes(x)):[],uebungen:(Array.isArray(v.uebungen)?v.uebungen:[]).filter(u=>u&&/^[\w-]{1,60}$/.test(u.id)&&FELDER.some(x=>x[0]===u.art)).map(u=>{
  const o={id:u.id,art:u.art,name:text(u.name,80),menge:text(u.menge,80),info:text(u.info,600)};
  if(u.gruppe)o.gruppe=text(u.gruppe,140);if(u.einheit&&u.art==='gym')o.einheit=text(u.einheit,60);for(const k of['ab','bis'])if(/^\d{4}-\d\d-\d\d$/.test(u[k]))o[k]=u[k];return o})});
 /* Auch reine Statuswechsel melden: Liegen die Daten schon im Speicher, kommt die Bestätigung vom Server sonst nie an. */
@@ -849,7 +852,7 @@ function verbinden(){
    if(!q.metadata.fromCache)namenDa=true;board();punkteSpaeter()},ohne))}
  if(fb)ab.push(db.collection('testing').onSnapshot(LIVE,q=>{
   if(q.metadata.fromCache&&!testDa&&!q.docs.length)return;
-  tests=q.docs.map(x=>{const v=x.data(),w={};for(const k in v.werte||{})if(/^[a-z][a-z0-9-]{1,29}$/.test(k))w[k]=testRein(v.werte[k]);return{id:x.id,datum:v.datum,name:text(v.name,60),dabei:clean(v.dabei),werte:w}}).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x.datum)).sort((a,b)=>b.datum.localeCompare(a.datum)||b.id.localeCompare(a.id));
+  tests=q.docs.map(x=>{const v=x.data(),w={},extra=extraRein(v.tests);for(const k in v.werte||{})if(/^[a-z][a-z0-9-]{1,29}$/.test(k))w[k]=testRein(v.werte[k],extra);return{id:x.id,datum:v.datum,name:text(v.name,60),dabei:clean(v.dabei),extra,werte:w}}).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x.datum)).sort((a,b)=>b.datum.localeCompare(a.datum)||b.id.localeCompare(a.id));
   testDa=true;testZu='';testMalen()},e=>{tests=[];testDa=false;testZu=e.code==='permission-denied'?'Das Testing ist noch nicht freigeschaltet. Veröffentliche dafür die neuen Rules in Firebase.':'Das Testing ist gerade nicht erreichbar. Lade die Seite neu.';testMalen()}));
  stopp=()=>{clearTimeout(slow);tests=[];testDa=false;testZu=testWer=testId=testStand='';$('tsmsg').textContent='';clearTimeout(punkteUhr);ab.forEach(x=>x());namen={};standDocs={};punkteDa=namenDa=false;stopp=null};
 }
@@ -911,6 +914,7 @@ $('filter').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 $('wahl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)$('uw').querySelectorAll('input').forEach(i=>{i.checked=TEAM.some(p=>p.id===i.value&&(!b.dataset.r||p.rollen.includes(b.dataset.r)))})});
 $('rollen').addEventListener('click',()=>{$('re').textContent='';$('rt').tBodies[0].innerHTML=TEAM.map(p=>`<tr><th scope="row">${esc(p.name)}</th>${ROLLEN.map(([k,t])=>`<td><label><input type="checkbox" data-p="${p.id}" value="${k}" aria-label="${esc(p.name)}: ${t}" ${p.rollen.includes(k)?'checked':''}></label></td>`).join('')}</tr>`).join('');$('rd').showModal()});
 $('rx').addEventListener('click',()=>$('rd').close());
+$('rt').addEventListener('change',e=>{const l=$('rt').querySelectorAll(`input[data-p="${e.target.dataset.p}"]:checked`);$('re').textContent='';if(l.length>MAXROLLEN){e.target.checked=false;$('re').textContent='Mehr als drei Positionen pro Spieler gehen nicht. Nimm zuerst eine andere weg.'}});
 $('rf').addEventListener('submit',async e=>{e.preventDefault();
  if(await sichern($('rs'),'re',()=>{const b=db.batch();TEAM.forEach(p=>{const k=[...$('rt').querySelectorAll(`input[data-p="${p.id}"]`)];if(k.length)b.update(db.doc('plan/'+p.id),{rollen:k.filter(x=>x.checked).map(x=>x.value)})});return b.commit()})){$('rd').close();$('admsg').textContent='Positionen gespeichert.'}});
 /* ===== Trainingspläne verteilen: Vorlagen aus Gym und Baseballtraining ===== */
@@ -1052,14 +1056,17 @@ $('sf').addEventListener('submit',async e=>{e.preventDefault();
   for(const x of d)if((await t.get(x)).exists)throw Error('vergeben');
   d.forEach((x,i)=>t.set(x,{name:neu[i].name,reihe:start+i,uebungen}))}))){$('sd').close();
   $('admsg').textContent=`Angelegt: ${neu.map(n=>n.name).join(', ')}. Zum Anmelden braucht jeder noch ein Konto in Firebase, zum Beispiel ${neu[0].id}.ddwn${MAIL}`}});
-/* ===== Testing: testing/{id} = {datum, name, dabei:[vorname], werte:{vorname:{position, notiz, broad, …}}}, ein Dokument pro Testing.
+/* ===== Testing: testing/{id} = {datum, name, dabei:[vorname], tests?:[{id, name, einheit, besser}], werte:{vorname:{position, notiz, broad, …}}}, ein Dokument pro Testing.
+   tests: vom Trainer ergänzte Tests, besser ist 'mehr' oder 'weniger'. Dieselbe id in mehreren Testings ist derselbe Test.
    Lesen dürfen alle Spieler, eintragen nur Admin und Trainer. Ohne Freigabe in den Rules bleibt der Bereich bei den Spielern verborgen. ===== */
 const TESTS=[['broad','Broad jump','cm','Power'],['triple','Triple jump','cm','Power'],['mbfront','Medball front','cm','Power'],['mbback','Medball back','cm','Power'],['rechts','5-10-5 rechts','sec','Speed'],['links','5-10-5 links','sec','Speed'],['batavg','Bat speed avg','mph','Hitting'],['batmax','Bat speed max','mph','Hitting'],['exitavg','Exit velo avg','mph','Speed'],['exitmax','Exit velo max','mph','Speed']];
 const TGRENZE={cm:[20,3000],sec:[2,30],mph:[10,150]},TPAARE=[['batavg','batmax','Bat speed'],['exitavg','exitmax','Exit velo']];
 let tests=[],testDa=false,testZu='',testWer='',testId='',testStand='',tEdit=null,tAlt={},tZeilen=[];
-const testRein=v=>{const o={};for(const[k]of TESTS)if(typeof v?.[k]==='number'&&v[k]>0)o[k]=v[k];const p=text(v?.position,20),n=text(v?.notiz,600);if(p)o.position=p;if(n)o.notiz=n;return o};
-const testText=(x,e)=>e==='cm'?komma(x):x.toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:2});
-const testZahl=(t,e)=>{t=t.trim();if(/^\d{1,3}(\.\d{3})+,\d+$/.test(t))t=t.replace(/\./g,'');t=t.replace(',','.');return /^\d+(\.\d+)?$/.test(t)&&+t>=TGRENZE[e][0]&&+t<=TGRENZE[e][1]?Math.round(t*100)/100:null};
+const testListe=t=>[...TESTS,...t.extra.map(x=>[x.id,x.name,x.einheit,'Weitere Tests',x.besser])];
+const extraRein=l=>(Array.isArray(l)?l:[]).filter(x=>x&&/^x[a-z0-9]{4,30}$/.test(x.id)&&text(x.name,40)&&text(x.einheit,10)).slice(0,30).map(x=>({id:x.id,name:text(x.name,40),einheit:text(x.einheit,10),besser:x.besser==='weniger'?'weniger':'mehr'}));
+const testRein=(v,extra)=>{const o={};for(const[k]of testListe({extra}))if(typeof v?.[k]==='number'&&v[k]>=0)o[k]=v[k];const p=text(v?.position,20),n=text(v?.notiz,600);if(p)o.position=p;if(n)o.notiz=n;return o};
+const testText=(x,e)=>e!=='sec'&&e!=='mph'?komma(x):x.toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:2});
+const testZahl=(t,e,eigen)=>{const g=eigen?[0,100000]:TGRENZE[e];t=t.trim();if(/^\d{1,3}(\.\d{3})+,\d+$/.test(t))t=t.replace(/\./g,'');t=t.replace(',','.');return /^\d+(\.\d+)?$/.test(t)&&+t>=g[0]&&+t<=g[1]?Math.round(t*100)/100:null};
 const testTag=t=>new Date(t+'T12:00').toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'});
 const testHoch=w=>TPAARE.filter(([a,m])=>w[a]>w[m]);
 const testTeam=()=>admin?TEAM.map(p=>[p.id,p.name]):Object.entries({...Object.fromEntries(TEAM.map(p=>[p.id,p.name])),...namen}).sort((a,b)=>a[1].localeCompare(b[1]));
@@ -1069,14 +1076,14 @@ const testJetzt=()=>tests.find(x=>x.id===testId)||tests[0];
 function testMalen(){
  const l=testTeam(),da=!!fb&&!gast&&!gymOffen&&planDa&&l.length>0&&(admin?testDa||!!testZu:testDa&&tests.length>0&&!!cur);
  $('tst').hidden=!da;$('zumTst').hidden=!da||!!cur;$('tszu').hidden=!da||!cur;if(!da){testStand='';return}
- const t=testJetzt(),wer=l.some(x=>x[0]===testWer)?testWer:cur&&l.some(x=>x[0]===cur.id)?cur.id:l[0][0],w=t?.werte[wer]||{},hoch=testHoch(w).flat();
+ const t=testJetzt(),wer=l.some(x=>x[0]===testWer)?testWer:cur&&l.some(x=>x[0]===cur.id)?cur.id:l[0][0],w=t?.werte[wer]||{},alleT=t?testListe(t):TESTS,hoch=testHoch(w).flat();
  let h='';
  if(testZu)h=`<p>${esc(testZu)}</p>`;
  else if(!t)h='<p>Es gibt noch kein Testing. Starte den ersten Testing-Tag und wähle aus, wer dabei ist.</p>';
  else if(!Object.keys(w).length)h=`<p>${testDabei(t).some(x=>x[0]===wer)?'Hier sind noch keine Ergebnisse eingetragen.':'War bei diesem Testing nicht dabei.'}</p>`;
- else h=[...new Set(TESTS.map(x=>x[3]))].map((g,i)=>`<h3>${g}${!i&&w.position?`<span>Position ${esc(w.position)}</span>`:''}</h3><dl>${TESTS.filter(x=>x[3]===g).map(([k,n,e])=>`<div class="${w[k]?'':'null'}${admin&&hoch.includes(k)?' pruef':''}"><dt>${n}</dt><dd>${w[k]?`${testText(w[k],e)} <small>${e}</small>`:'–'}</dd></div>`).join('')}</dl>`).join('')+(admin&&hoch.length?`<p class="tsw1">Bitte prüfen: ${testHoch(w).map(x=>x[2]).join(' und ')}, avg ist höher als max.</p>`:'')+(w.notiz?`<p class="tsn">${esc(w.notiz)}</p>`:'');
+ else h=[...new Set(alleT.map(x=>x[3]))].map((g,i)=>`<h3>${g}${!i&&w.position?`<span>Position ${esc(w.position)}</span>`:''}</h3><dl>${alleT.filter(x=>x[3]===g).map(([k,n,e])=>`<div class="${w[k]!=null?'':'null'}${admin&&hoch.includes(k)?' pruef':''}"><dt>${esc(n)}</dt><dd>${w[k]!=null?`${testText(w[k],e)} <small>${esc(e)}</small>`:'–'}</dd></div>`).join('')}</dl>`).join('')+(admin&&hoch.length?`<p class="tsw1">Bitte prüfen: ${testHoch(w).map(x=>x[2]).join(' und ')}, avg ist höher als max.</p>`:'')+(w.notiz?`<p class="tsn">${esc(w.notiz)}</p>`:'');
  const op=l.map(([i,n])=>`<option value="${esc(i)}" ${i===wer?'selected':''}>${esc(n)}</option>`).join(''),od=tests.map(x=>`<option value="${esc(x.id)}" ${x===t?'selected':''}>${esc(x.name)}, ${testTag(x.datum)}</option>`).join('');
- const db_=admin&&t&&!testZu?testDabei(t):[],hd=db_.length?`<h3>Ergebnisse eintragen</h3><ul>${db_.map(([i,n])=>{const k=TESTS.filter(x=>t.werte[i]?.[x[0]]).length;return `<li><button type="button" data-p="${esc(i)}" class="${k===TESTS.length?'voll':''}"><b>${esc(n)}</b><span>${k===TESTS.length?'✓ Alle Tests eingetragen':`${k} von ${TESTS.length} Tests`}</span></button></li>`}).join('')}</ul>`:'';
+ const db_=admin&&t&&!testZu?testDabei(t):[],hd=db_.length?`<h3>Ergebnisse eintragen</h3><ul>${db_.map(([i,n])=>{const k=alleT.filter(x=>t.werte[i]?.[x[0]]!=null).length;return `<li><button type="button" data-p="${esc(i)}" class="${k===alleT.length?'voll':''}"><b>${esc(n)}</b><span>${k===alleT.length?'✓ Alle Tests eingetragen':`${k} von ${alleT.length} Tests`}</span></button></li>`}).join('')}</ul>`:'';
  const s=[h,op,od,hd,admin].join('\n');if(s===testStand)return;testStand=s;const fokus=document.activeElement?.closest?.('#tsdab button')?.dataset.p;$('tsdab').innerHTML=hd;if(fokus)$('tsdab').querySelector(`[data-p="${fokus}"]`)?.focus({preventScroll:true});
  $('tserg').innerHTML=h;$('tsp').innerHTML=op;$('tsd').innerHTML=od;$('tswahl').hidden=!t||!!testZu;
  $('tstun').hidden=!admin||!!testZu;$('tsaend').hidden=!t}
@@ -1085,23 +1092,41 @@ $('tsd').addEventListener('change',e=>{testId=e.target.value;$('tsmsg').textCont
 ['zumTst','tszu'].forEach(i=>$(i).addEventListener('click',()=>{$('tst').scrollIntoView({block:'start'});$('tsh').focus({preventScroll:true})}));
 const testNeueId=()=>'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 /* Ergebnisse eines Spielers. Gesendet wird nur, was sich geändert hat, damit zwei Trainer gleichzeitig eintragen können. */
-$('tsf').innerHTML=TESTS.map(([k,n,e])=>`<div><label for="tsi-${k}">${n} (${e})</label><input id="tsi-${k}" data-k="${k}" data-e="${e}" inputmode="decimal" maxlength="7"></div>`).join('');
 function testEintragen(id,wer){const t=tests.find(x=>x.id===id),l=t?testDabei(t):[],i=l.findIndex(x=>x[0]===wer);if(i<0||!admin)return;const w=t.werte[wer]||{};tEdit={id,wer,weiter:l[i+1]?.[0]};tAlt=w;testWer=wer;
- $('tsbh').textContent=l[i][1];$('tsbw2').hidden=!tEdit.weiter;$('tsbs').classList.toggle('ja',!tEdit.weiter);$('tspos').value=w.position||tests.find(x=>x.werte[wer]?.position)?.werte[wer].position||'';$('tsnot').value=w.notiz||'';
- $('tsf').querySelectorAll('input').forEach(i=>{const x=w[i.dataset.k];i.value=x?testText(x,i.dataset.e):'';i.removeAttribute('aria-invalid')});$('tsbe').textContent=$('tsbw').textContent='';if(!$('tsb').open)$('tsb').showModal();$('tsb').scrollTop=0}
+ $('tsbh').textContent=l[i][1];$('tsbw2').hidden=!tEdit.weiter;$('tsbs').classList.toggle('ja',!tEdit.weiter);
+ $('tsf').innerHTML=testListe(t).map(([k,n,e],j)=>`<div><label for="tsi-${k}">${esc(n)} (${esc(e)})</label><input id="tsi-${k}" data-k="${k}" data-e="${esc(e)}" data-n="${esc(n)}" ${j<TESTS.length?'':'data-eigen="1"'} inputmode="decimal" maxlength="9"></div>`).join('');$('tspos').value=w.position||rollenKurz(TEAM.find(p=>p.id===wer))||tests.find(x=>x.werte[wer]?.position)?.werte[wer].position||'';$('tsnot').value=w.notiz||'';
+ $('tsf').querySelectorAll('input').forEach(i=>{const x=w[i.dataset.k];i.value=x!=null?testText(x,i.dataset.e):'';i.removeAttribute('aria-invalid')});$('tsbe').textContent=$('tsbw').textContent='';if(!$('tsb').open)$('tsb').showModal();$('tsb').scrollTop=0}
 $('tsdab').addEventListener('click',e=>{const b=e.target.closest('button');if(b)testEintragen(testJetzt().id,b.dataset.p)});
 $('tsbx').addEventListener('click',()=>$('tsb').close());
-const testForm=()=>{const o={},f=[];$('tsf').querySelectorAll('input').forEach(i=>{if(!i.value.trim()){i.removeAttribute('aria-invalid');return}const z=testZahl(i.value,i.dataset.e);if(z==null){f.push(i);i.setAttribute('aria-invalid','true')}else{o[i.dataset.k]=z;i.removeAttribute('aria-invalid')}});return[o,f]};
+const testForm=()=>{const o={},f=[];$('tsf').querySelectorAll('input').forEach(i=>{if(!i.value.trim()){i.removeAttribute('aria-invalid');return}const z=testZahl(i.value,i.dataset.e,i.dataset.eigen);if(z==null){f.push(i);i.setAttribute('aria-invalid','true')}else{o[i.dataset.k]=z;i.removeAttribute('aria-invalid')}});return[o,f]};
 $('tsf').addEventListener('change',()=>{const l=testHoch(testForm()[0]);$('tsbw').textContent=l.length?`Bitte prüfen: ${l.map(x=>x[2]).join(' und ')}, avg ist höher als max.`:''});
 $('tsf').addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.matches('input'))return;e.preventDefault();const l=[...$('tsf').querySelectorAll('input')],n=l[l.indexOf(e.target)+1];n?n.focus():$('tsnot').focus()});
 $('tsbf').addEventListener('submit',async e=>{e.preventDefault();const[neu,falsch]=testForm(),{id,wer,weiter}=tEdit,mehr=weiter&&e.submitter===$('tsbw2'),knopf=mehr?$('tsbw2'):$('tsbs'),weg=fb.firestore.FieldValue.delete();
- if(falsch.length){$('tsbe').textContent='Diese Werte passen nicht: '+falsch.map(i=>TESTS.find(x=>x[0]===i.dataset.k)[1]).join(', ')+'.';falsch[0].focus();return}
+ if(falsch.length){$('tsbe').textContent='Diese Werte passen nicht: '+falsch.map(i=>i.dataset.n).join(', ')+'.';falsch[0].focus();return}
  if($('tspos').value.trim())neu.position=$('tspos').value.trim();if($('tsnot').value.trim())neu.notiz=$('tsnot').value.trim();
  const o={};for(const k of new Set([...Object.keys(tAlt),...Object.keys(neu)]))if(tAlt[k]!==neu[k])o[k]=neu[k]??weg;
  if(!Object.keys(o).length||await sichern(knopf,'tsbe',()=>db.doc('testing/'+id).set({werte:{[wer]:o}},{merge:true}))){if(mehr){testMalen();testEintragen(id,weiter);$('tsbh').focus();return}$('tsb').close();$('tsmsg').textContent='Gespeichert.';testMalen()}});
+/* Eigene Tests: Früher angelegte stehen zur Auswahl, neue kommen dazu. Was schon Ergebnisse hat, lässt sich nicht abwählen. */
+let tExtra=[];
+const extraMalen=()=>{const hat=x=>!!tEdit&&Object.values(tEdit.werte).some(w=>w[x.id]!=null);kaesten('tsext',tExtra.map(x=>[x.id,`${x.name} (${x.einheit}, ${x.besser} ist besser)`,x.an]));
+ $('tsext').querySelectorAll('input').forEach(i=>i.disabled=hat(tExtra.find(x=>x.id===i.value)));$('tsext').hidden=!tExtra.length;$('tsexth').textContent=`Die ${TESTS.length} festen Tests sind immer dabei.`};
+$('tsext').addEventListener('change',e=>{const x=tExtra.find(x=>x.id===e.target.value);if(x)x.an=e.target.checked});
+function extraDazu(){const name=$('tsxn').value.trim(),einheit=$('tsxe').value.replace(/[()]/g,'').trim(),f=x=>{$('tsxf').textContent=x;return !x};
+ if(!name||!einheit)return f(name?'Bitte auch die Einheit eintragen, zum Beispiel cm oder sec.':'Bitte einen Namen für den Test eintragen.');
+ if(TESTS.some(x=>norm(x[1])===norm(name)))return f('Diesen Test gibt es schon bei den festen Tests.');
+ const da=tExtra.find(x=>norm(x.name)===norm(name));if(da&&norm(da.einheit)!==norm(einheit))return f(`Diesen Test gibt es schon mit der Einheit ${da.einheit}. Nimm dafür einen anderen Namen.`);
+ if(!da&&tExtra.length>=30)return f('Mehr als 30 eigene Tests sind nicht möglich.');
+ if(da)da.an=true;else tExtra.push({id:'x'+testNeueId(),name,einheit,besser:$('tsxb').value,an:true});
+ $('tsxn').value=$('tsxe').value='';$('tsxb').value='mehr';extraMalen();return f('')}
+$('tsxp').addEventListener('click',()=>{$(extraDazu()||!$('tsxn').value.trim()?'tsxn':'tsxe').focus()});
+['tsxn','tsxe'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('tsxp').click()}}));
 /* Testing anlegen oder ändern, dabei auf Wunsch Zeilen aus einer Tabelle übernehmen */
-function testAnlegen(t){tEdit=t||null;tZeilen=[];$('tsah').textContent=t?'Testing bearbeiten':'Testing-Tag starten';$('tsas').textContent=t?'Speichern':'Starten';kaesten('tswer',TEAM.map(p=>[p.id,p.name,!t||t.dabei.includes(p.id)||t.werte[p.id]]));$('tswer').querySelectorAll('input').forEach(i=>i.disabled=!!t?.werte[i.value]);$('tswer').hidden=false;$('tsdat').value=t?.datum||iso(new Date());$('tsnam').value=t?.name||'';$('tstab').value='';$('tsm').innerHTML='';$('tsae').textContent='';$('tsa').showModal();$('tsa').scrollTop=0}
+function testAnlegen(t){tEdit=t||null;tZeilen=[];$('tsah').textContent=t?'Testing bearbeiten':'Testing-Tag starten';$('tsas').textContent=t?'Speichern':'Starten';$('tsaw').hidden=!t;$('tsaw').textContent='Testing löschen';kaesten('tswer',TEAM.map(p=>[p.id,p.name,!t||t.dabei.includes(p.id)||t.werte[p.id]]));$('tswer').querySelectorAll('input').forEach(i=>i.disabled=!!t?.werte[i.value]);$('tswer').hidden=false;
+ {const m=new Map();for(const x of[...(t?[t]:[]),...tests])for(const y of x.extra)if(!m.has(y.id))m.set(y.id,{...y,an:(t||tests[0]).extra.some(z=>z.id===y.id)});tExtra=[...m.values()];extraMalen();$('tsxn').value=$('tsxe').value=$('tsxf').textContent='';$('tsxb').value='mehr'}$('tsdat').value=t?.datum||iso(new Date());$('tsnam').value=t?.name||'';$('tstab').value='';$('tsm').innerHTML='';$('tsae').textContent='';$('tsa').showModal();$('tsa').scrollTop=0}
 $('tsneu').addEventListener('click',()=>admin&&testAnlegen());$('tsaend').addEventListener('click',()=>admin&&testJetzt()&&testAnlegen(testJetzt()));$('tsax').addEventListener('click',()=>$('tsa').close());
+$('tsaw').addEventListener('click',async()=>{const t=tEdit,b=$('tsaw');if(!t||!admin)return;
+ if(b.textContent!=='Endgültig löschen?'){const n=Object.keys((tests.find(x=>x.id===t.id)||t).werte).length;b.textContent='Endgültig löschen?';$('tsae').textContent=`${t.name} vom ${testTag(t.datum)}: ${n?`Die Ergebnisse von ${n===1?'1 Spieler':n+' Spielern'} gehen verloren.`:'Hier sind noch keine Ergebnisse eingetragen.'} Das lässt sich nicht rückgängig machen.`;return}
+ if(await sichern(b,'tsae',()=>db.doc('testing/'+t.id).delete())){testId='';$('tsa').close();$('tsmsg').textContent=`${t.name} vom ${testTag(t.datum)} ist gelöscht.`;testMalen()}});
 [['tsalle',true],['tskeine',false]].forEach(([k,x])=>$(k).addEventListener('click',()=>$('tswer').querySelectorAll('input:not(:disabled)').forEach(i=>{i.checked=x})));
 /* Kopierte Tabellenzellen: Tab trennt Spalten, Zellen mit Zeilenumbruch stehen in Anführungszeichen */
 function tabelle(t){const r=[[]];let z='',q=false,neu=true;t=t.replace(/\r\n?/g,'\n');
@@ -1122,9 +1147,11 @@ $('tsaf').addEventListener('submit',async e=>{e.preventDefault();const datum=$('
  $('tsm').querySelectorAll('select').forEach(s=>{if(!s.value)return;if(werte[s.value])doppelt.push(s.selectedOptions[0].textContent);werte[s.value]=tZeilen[+s.dataset.i].w});
  if(doppelt.length){$('tsae').textContent='Doppelt ausgewählt: '+doppelt.join(', ')+'.';return}
  const dabei=[...new Set([...(alt||!tZeilen.length?gewaehlt('tswer'):[]),...Object.keys(werte)])];if(!dabei.length){$('tsae').textContent='Wähle mindestens einen Spieler aus.';return}
+ if($('tsxn').value.trim()&&!extraDazu()){$('tsxe').focus();return} /* eingetippt, aber noch nicht hinzugefügt */
+ const extra=tExtra.filter(x=>x.an).map(({an,...x})=>x);
  const n=Object.keys(werte).length,offen=tZeilen.length-n;
  /* Ein leeres werte würde bei einem vorhandenen Testing alles löschen */
- if(await sichern($('tsas'),'tsae',()=>db.doc('testing/'+id).set({datum,name,dabei,...(n||!alt?{werte}:{})},{merge:true}))){testId=id;$('tsa').close();$('tsmsg').textContent=(alt?name+' ist gespeichert.':name+' ist gestartet. Tippe auf einen Spieler, um Ergebnisse einzutragen.')+(n?` Ergebnisse übernommen: ${n}.`:'')+(offen?` Nicht übernommen: ${offen}.`:'');testMalen()}});
+ if(await sichern($('tsas'),'tsae',()=>db.doc('testing/'+id).set({datum,name,dabei,...(extra.length||alt?.extra.length?{tests:extra}:{}),...(n||!alt?{werte}:{})},{merge:true}))){testId=id;$('tsa').close();$('tsmsg').textContent=(alt?name+' ist gespeichert.':name+' ist gestartet. Tippe auf einen Spieler, um Ergebnisse einzutragen.')+(n?` Ergebnisse übernommen: ${n}.`:'')+(offen?` Nicht übernommen: ${offen}.`:'');testMalen()}});
 let paket=null;
 /* paket.json: {kennung, titel, uebungen:[…]}. Gilt für alle, denen das Paket fehlt. Ergänzt nur, vorhandene Übungen bleiben unverändert. */
 const paketFehlt=()=>paket?TEAM.filter(p=>!p.uebungen.some(u=>u.id.startsWith(paket.kennung))):[];

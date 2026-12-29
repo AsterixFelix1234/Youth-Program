@@ -26,7 +26,8 @@ service cloud.firestore {
         && request.resource.data.reihe is number
         && request.resource.data.uebungen is list && request.resource.data.uebungen.size() <= 300
         && request.resource.data.get('rollen', []) is list
-        && request.resource.data.get('rollen', []).hasOnly(['position', 'pitcher']);
+        && request.resource.data.get('rollen', []).hasOnly(['position', 'pitcher', 'infield', 'outfield', 'catcher'])
+        && request.resource.data.get('rollen', []).size() <= 3;
       allow delete: if false;
     }
     // Username Vorname.DDWN: Der Teil vor dem Punkt muss zum Spieler passen
@@ -80,13 +81,14 @@ service cloud.firestore {
     match /testing/{id} {
       allow read: if leitung() || spieler();
       allow create, update: if leitung() && id.matches('t[a-z0-9]{6,30}')
-        && request.resource.data.keys().hasOnly(['datum', 'name', 'dabei', 'werte'])
+        && request.resource.data.keys().hasOnly(['datum', 'name', 'dabei', 'tests', 'werte'])
+        && request.resource.data.get('tests', []) is list && request.resource.data.get('tests', []).size() <= 30
         && request.resource.data.get('dabei', []) is list && request.resource.data.get('dabei', []).size() <= 200
         && request.resource.data.keys().hasAll(['datum', 'name', 'werte'])
         && request.resource.data.datum is string && request.resource.data.datum.matches('20[0-9]{2}-[0-9]{2}-[0-9]{2}')
         && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 60
         && request.resource.data.werte is map && request.resource.data.werte.size() <= 200;
-      allow delete: if false;
+      allow delete: if leitung();
     }
     // Gewichte im Gym: Lesen nur der Spieler selbst, Admin und Trainer
     match /training/{id} {
