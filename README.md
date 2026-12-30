@@ -2,7 +2,7 @@
 
 Übungsplan mit Scoreboard, Kalender und Tagesübungen. Die Seite läuft über GitHub Pages.
 
-- `index.html`: die ganze Seite. Feste Wochentage gibt es nicht, jeder Spieler trägt selbst ein, was er an einem Tag macht. Spieler und Übungen liegen in der Datenbank und werden als Admin oder Trainer auf der Seite bearbeitet.
+- `index.html`: die ganze Seite. Jeder Spieler trägt selbst ein, was er an einem Tag macht. Admin und Trainer können einen Gym-Plan des Spielers zusätzlich auf Tage in seinem Kalender legen (`tage` bei den Übungen im Plan, `vorgabe` im Code), der Spieler kann trotzdem etwas anderes wählen. Spieler und Übungen liegen in der Datenbank und werden als Admin oder Trainer auf der Seite bearbeitet.
 - Für Admin und Trainer zeigt sie zusätzlich die Gym-Woche, den Fortschritt pro Spieler und gespeicherte Trainingspläne. Eine Änderung am gespeicherten Plan gilt gleich bei allen Spielern, die ihn haben.
 - Spieler wählen jeden Monat ein Wochenziel fürs Gym. Es steht in `training` beim Ersten des Monats als `ziel`.
 - „Felix Übungen“: fertiger Übungssatz mit den 12 Stretching-Übungen aus `paket.json`, nur für Admin und Trainer unter „Trainingspläne“. Er wird einmal automatisch als gespeicherter Plan angelegt, danach gilt nur noch die Fassung in der Datenbank. Bei den Spielern heißt es nur „Stretching“.
