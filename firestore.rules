@@ -21,13 +21,17 @@ service cloud.firestore {
       allow read: if leitung() || selbst(id);
       allow create, update: if leitung()
         && id.matches('[a-z][a-z0-9-]{1,29}')
-        && request.resource.data.keys().hasOnly(['name', 'reihe', 'uebungen', 'rollen'])
+        && request.resource.data.keys().hasOnly(['name', 'reihe', 'uebungen', 'rollen', 'klassen'])
         && request.resource.data.name is string && request.resource.data.name.size() <= 40
         && request.resource.data.reihe is number
         && request.resource.data.uebungen is list && request.resource.data.uebungen.size() <= 300
         && request.resource.data.get('rollen', []) is list
         && request.resource.data.get('rollen', []).hasOnly(['position', 'pitcher', 'infield', 'outfield', 'catcher', 'utility'])
-        && request.resource.data.get('rollen', []).size() <= 3;
+        && request.resource.data.get('rollen', []).size() <= 3
+        // Altersklassen: U16, U18 und 2te Liga, bis zu drei pro Spieler
+        && request.resource.data.get('klassen', []) is list
+        && request.resource.data.get('klassen', []).hasOnly(['u16', 'u18', 'liga2'])
+        && request.resource.data.get('klassen', []).size() <= 3;
       allow delete: if false;
     }
     // Username Vorname.DDWN: Der Teil vor dem Punkt muss zum Spieler passen
