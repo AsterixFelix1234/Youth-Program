@@ -2194,11 +2194,13 @@ $('penz').addEventListener('click',async e=>{
  const p=penSpieler(),feld=e.target.closest('#penfeld');
  if(feld){const m=feld.getScreenCTM().inverse(),q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);penKreuz=null;penSetzen(q.x,q.y);return}
  const a=e.target.closest('a[data-id]');if(a){e.preventDefault();penWahl=a.dataset.id;penMalen();$('penwahl').scrollIntoView({block:'center'});return}
- const b=e.target.closest('button');if(!b||!p)return;const d=b.dataset;
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ /* Die Reiter gibt es auch in der Übersicht des Trainers, dort ist noch kein Spieler gewählt */
+ if(d.t){penArt=d.t;penWahl='5';penFilter='';penMalen();return}
+ if(!p)return;
  if(b.closest('#penarm')){if(eintragBereit()){tagSetzen(key(p,today),{wurf:{...wurfRoh(p,today),ja:1,[d.k]:+d.v}});wurfMalen()}return}
  if(d.a){if(penNr>=0)penEnt={...penEnt,a:d.a};else penTyp=d.a;penMalen()}
  else if(d.start)penStarten(p,d.start);
- else if(d.t){penArt=d.t;penWahl='5';penFilter='';penMalen()}
  else if(d.g){penGewNeu=false;if(penNr>=0)penWurf(w=>({...w,g:+d.g}));else{penGew=+d.g;penMalen()}}
  else if(b.id==='pengn'){penGewNeu=!penGewNeu;penMalen();$('pengi')?.focus()}
  else if(d.b){penBasis=d.b;penEnt={...penEnt,b:d.b};penMalen()}
