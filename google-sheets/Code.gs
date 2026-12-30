@@ -12,7 +12,9 @@
  * Im Blatt "Testing vergleichen" vergleichst du bis zu vier Spieler und siehst die Rangliste zu einem Test.
  * Im Blatt "Metrics ansehen" siehst du einen Spieler und eine Art von Session: Bullpen, Flat Ground, Throw-Downs, Infield Throws, Outfield Throws oder Pulldowns.
  * Im Blatt "Metrics vergleichen" stellst du bis zu vier Spieler nebeneinander. Jeder einzelne Wurf steht im Blatt "Throwing Metrics".
- * Die Blätter Gewichte, Fortschritt, Erledigt, Pläne, Throwing Metrics, Alle Testings und die Blätter der einzelnen Testings werden jedes Mal neu geschrieben.
+ * Mental Work: "Meditation" zählt die Abende pro Spieler. "Journal Training", "Journal Spiele" und "Routinen" zeigen nur,
+ * was ein Spieler mit dem Trainer geteilt hat. Private Einträge lädt das Skript nicht. Nimmt er das Teilen zurück, ist der Eintrag beim nächsten Aktualisieren weg.
+ * Die Blätter Gewichte, Fortschritt, Erledigt, Pläne, Meditation, Journal, Routinen, Throwing Metrics, Alle Testings und die Blätter der einzelnen Testings werden jedes Mal neu geschrieben.
  * Eigene Notizen und Diagramme deshalb bitte in ein eigenes Blatt.
  */
 const PROJEKT = 'youth-program-ea907';
@@ -39,6 +41,17 @@ const M_ARTEN = { pen: 'Bullpen', flat: 'Flat Ground', catch: 'Throw-Downs', inf
 const M_ZEIT = { 'Throw-Downs': 'Pop Time', 'Infield Throws': 'Transfertime', 'Outfield Throws': 'Transfertime' };
 const M_WOHIN = { 2: 'to 2nd', 3: 'to 3rd', h: 'to Home' }, M_BALL = { l: 'Ball links', v: 'Ball vorne', r: 'Ball rechts' }, M_GUETE = { p: 'Perfekt', g: 'Gut', s: 'Schlecht' };
 const PITCHES = { ff: 'Fastball', si: 'Two-Seam', ct: 'Cutter', ch: 'Changeup', cu: 'Curveball', sl: 'Slider', sp: 'Splitter', kn: 'Knuckleball' };
+// Mental Work: Blätter und Fragen. [Feld in der Datenbank, Überschrift, Art: n = Zahl, j = Ja oder Nein, t = Text]
+const J_MEDITATION = 'Meditation', J_TRAINING = 'Journal Training', J_SPIELE = 'Journal Spiele', J_ROUTINEN = 'Routinen';
+const J_WAS = { gym: 'Gym', baseball: 'Baseball', throwing: 'Throwing' };
+const J_FRAGEN = [
+  ['pitch', 'Pitching', [['inn', 'Innings', 'n'], ['zuf', 'zufrieden', 'j'], ['walks', 'viele Walks', 'j'], ['so', 'viele Strikeouts', 'j'], ['go', 'viele Ground Outs', 'j'],
+    ['app', 'Approach', 't'], ['fok', 'konzentriert auf', 't'], ['gut', 'hat funktioniert', 't'], ['nicht', 'hat nicht funktioniert', 't']]],
+  ['hit', 'Am Schlag', [['ab', 'wie oft', 'n'], ['qab', 'Quality At-Bats', 'n'], ['zuf', 'zufrieden', 'j'], ['zone', 'auf gute Pitches geschwungen', 'j'], ['so', 'viele Strikeouts', 'j'],
+    ['app', 'Approach', 't'], ['gut', 'hat funktioniert', 't'], ['nicht', 'hat nicht funktioniert', 't']]],
+  ['def', 'Defense', [['zuf', 'zufrieden', 'j'], ['bereit', 'vor jedem Pitch bereit', 'j'], ['block', 'gut geblockt', 'j'], ['gb', 'Ground Balls sauber', 'j'], ['weg', 'erster Schritt richtig', 'j'],
+    ['err', 'Fehler gemacht', 'j'], ['weiter', 'Fehler schnell abgehakt', 'j'], ['gut', 'gelungener Spielzug', 't'], ['nicht', 'besser machen', 't']]]
+];
 const WENIGER = ', weniger ist besser';
 const T_FORMAT = { sec: '0.0#', mph: '0.0#' };
 const tFormat = x => T_FORMAT[x[2]] || 'General';
@@ -64,6 +77,7 @@ function aktualisieren() {
   // Vorlagen für Trainingspläne sind keine Spieler.
   const plan = laden('plan').filter(p => !/^vorlage-/.test(p.id));
   const daten = zeilen(plan, laden('training'), laden('monate'), laden('eigen'));
+  const mental = mentalZeilen(plan, laden('mental'), geteilteEintraege());
   const testings = laden('testing'), metrics = metricsZeilen(plan, laden('metrics'));
 
   schreiben('Gewichte', ['Datum', 'Spieler', 'Plan', 'Übung', 'Satz', 'Gewicht (kg)', 'Wiederholungen', 'Sekunden', 'Abgehakt'],
@@ -74,6 +88,7 @@ function aktualisieren() {
     daten.erledigt, { 1: 'dd.mm.yyyy' });
   schreiben('Pläne', ['Spieler', 'Feld', 'Plan', 'Abschnitt', 'Übung', 'Sätze und Wiederholungen', 'Erklärung', 'Tage'],
     daten.plaene, {});
+  mentalSchreiben(mental);
   if (metrics.length || SpreadsheetApp.getActiveSpreadsheet().getSheetByName(M_ALLE)) {
     schreiben(M_ALLE, ['Datum', 'Spieler', 'Art', 'Session', 'Nr.', 'Pitch, Ball oder Wurf', 'Ergebnis', 'Stelle (Blick vom Catcher)', 'Speed (mph)', 'Ziel (Blick vom Catcher)', 'Ziel getroffen', 'Abstand zum Ziel (cm, ungefähr)', 'Wo war der Ball', 'Pop Time oder Transfertime (Sek.)'],
       metrics, { 1: 'dd.mm.yyyy', 4: '0', 5: '0', 9: '0', 12: '0', 14: '0.00' });
@@ -341,6 +356,65 @@ function diagramm(blatt, bereich, titel, zeile, farben, legende) {
     .setOption('title', titel).setOption('width', 860).setOption('height', 320).setOption('interpolateNulls', true)
     .setOption('pointSize', 7).setOption('colors', farben || ['#be1622']).setOption('legend', { position: legende || 'none' });
   if (da) blatt.updateChart(bau.build()); else blatt.insertChart(bau.build());
+}
+
+/* ===== Mental Work: Meditation und geteilte Einträge aus dem Journal ===== */
+
+/** Fragt nur geteilte Einträge ab. Private Einträge kommen gar nicht erst aus der Datenbank. */
+function geteilteEintraege() {
+  const antwort = abrufen('https://firestore.googleapis.com/v1/projects/' + PROJEKT + '/databases/(default)/documents:runQuery',
+    { structuredQuery: { from: [{ collectionId: 'journal' }], where: { fieldFilter: { field: { fieldPath: 'teilen' }, op: 'EQUAL', value: { booleanValue: true } } } } });
+  return antwort.filter(x => x.document)
+    .map(x => Object.assign({ id: x.document.name.split('/').pop() }, wert({ mapValue: { fields: x.document.fields } })))
+    .filter(x => x.teilen === true);
+}
+
+function mentalZeilen(plan, mental, eintraege) {
+  const name = {}, reihe = {};
+  plan.slice().sort((a, b) => (a.reihe || 999) - (b.reihe || 999)).forEach((p, i) => { name[p.id] = p.name || p.id; reihe[p.id] = i; });
+  const wer = id => text(name[id] || id), rang = id => id in reihe ? reihe[id] : 999;
+  const istTag = t => /^\d{4}-\d\d-\d\d$/.test(t);
+  const zelle = (v, art) => art === 't' ? text(v) : typeof v !== 'number' ? '' : art === 'n' ? v : v ? 'ja' : 'nein';
+
+  const woche = zeitraumAb('Diese Woche'), monat = zeitraumAb('Letzte 30 Tage');
+  const meditation = mental.filter(m => m.id in name).sort((a, b) => rang(a.id) - rang(b.id)).map(m => {
+    const tage = Object.keys(m.ruhe || {}).filter(t => istTag(t) && m.ruhe[t]).sort(), ab = t => tage.filter(x => x >= t).length;
+    return [wer(m.id), ab(woche), Array.isArray(m.abende) ? m.abende.length : 0, ab(monat), tage.length, tage.length ? datum(tage[tage.length - 1]) : ''];
+  });
+
+  const liste = art => eintraege.filter(e => e.art === art && istTag(e.datum))
+    .sort((a, b) => a.datum < b.datum ? 1 : a.datum > b.datum ? -1 : rang(a.spieler) - rang(b.spieler));
+  const schritte = l => text((Array.isArray(l) ? l : []).filter(x => x).map((x, i) => (i + 1) + '. ' + x).join('\n'));
+  return {
+    meditation,
+    training: liste('training').map(e => [datum(e.datum), wer(e.spieler), (Array.isArray(e.was) ? e.was : []).map(x => J_WAS[x]).filter(x => x).join(', '), text(e.gut), text(e.nicht), text(e.next)]),
+    spiele: liste('spiel').map(e => [datum(e.datum), wer(e.spieler)]
+      .concat(J_FRAGEN.reduce((a, f) => a.concat(f[2].map(q => zelle((e[f[0]] || {})[q[0]], q[2]))), []), text(e.next))),
+    routinen: liste('routine').sort((a, b) => rang(a.spieler) - rang(b.spieler)).map(e => [wer(e.spieler), schritte(e.pitch), schritte(e.hit), text(e.wort)])
+  };
+}
+
+function mentalSchreiben(m) {
+  mentalBlatt(J_MEDITATION, ['Spieler', 'Abende diese Woche', 'Geplant pro Woche', 'Abende in 30 Tagen', 'Abende gesamt', 'Zuletzt'],
+    m.meditation, { 2: '0', 3: '0', 4: '0', 5: '0', 6: 'dd.mm.yyyy' }, [150, 150, 150, 150, 130, 110]);
+  mentalBlatt(J_TRAINING, ['Datum', 'Spieler', 'Was trainiert', 'Was war gut?', 'Was war schlecht?', 'Was machst du beim nächsten Mal?'],
+    m.training, { 1: 'dd.mm.yyyy' }, [90, 130, 150, 320, 320, 320]);
+  const fragen = J_FRAGEN.reduce((a, f) => a.concat(f[2].map(q => [f[1] + ': ' + q[1], q[2]])), []), formate = { 1: 'dd.mm.yyyy' };
+  fragen.forEach((q, i) => { if (q[1] === 'n') formate[i + 3] = '0'; });
+  mentalBlatt(J_SPIELE, ['Datum', 'Spieler'].concat(fragen.map(q => q[0]), 'Fürs nächste Spiel'),
+    m.spiele, formate, [90, 130].concat(fragen.map(q => q[1] === 't' ? 260 : 110), 260));
+  mentalBlatt(J_ROUTINEN, ['Spieler', 'Vor jedem Pitch', 'Vor jedem Pitch am Schlag', 'Stichwort nach einem Fehler'],
+    m.routinen, {}, [130, 300, 300, 220]);
+}
+
+/** Legt ein Blatt erst an, wenn es etwas zu zeigen gibt. Danach wird es jedes Mal ganz neu geschrieben, auch wenn nichts mehr geteilt ist. */
+function mentalBlatt(name, titel, werte, formate, breiten) {
+  const datei = SpreadsheetApp.getActiveSpreadsheet(), neu = !datei.getSheetByName(name);
+  if (neu && !werte.length) return;
+  schreiben(name, titel, werte, formate);
+  const blatt = datei.getSheetByName(name);
+  if (neu) breiten.forEach((b, i) => blatt.setColumnWidth(i + 1, b));
+  blatt.getRange(1, 1, werte.length + 1, titel.length).setWrap(true).setVerticalAlignment('top');
 }
 
 /* ===== Throwing Metrics Log: Bullpen, Flat Ground, Würfe der anderen Positionen und Pulldowns ===== */
@@ -923,10 +997,12 @@ function laden(sammlung) {
   return liste;
 }
 
-function abrufen(url) {
+/** Mit abfrage wird eine Suche geschickt, sonst nur gelesen */
+function abrufen(url, abfrage) {
+  const dazu = abfrage ? { method: 'post', contentType: 'application/json', payload: JSON.stringify(abfrage) } : {};
   const kopf = { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() };
-  let r = UrlFetchApp.fetch(url, { headers: Object.assign({ 'X-Goog-User-Project': PROJEKT }, kopf), muteHttpExceptions: true });
-  if (r.getResponseCode() === 403) r = UrlFetchApp.fetch(url, { headers: kopf, muteHttpExceptions: true });
+  let r = UrlFetchApp.fetch(url, Object.assign({ headers: Object.assign({ 'X-Goog-User-Project': PROJEKT }, kopf), muteHttpExceptions: true }, dazu));
+  if (r.getResponseCode() === 403) r = UrlFetchApp.fetch(url, Object.assign({ headers: kopf, muteHttpExceptions: true }, dazu));
   if (r.getResponseCode() !== 200) {
     throw new Error('Die Datenbank hat nicht geantwortet (' + r.getResponseCode() + '): ' + r.getContentText().slice(0, 400));
   }
